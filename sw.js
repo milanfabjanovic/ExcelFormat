@@ -1,9 +1,10 @@
-const CACHE_NAME = 'planillas-pro-v2.10';
+const CACHE_NAME = 'planillas-pro-v2.12';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
 ];
 
