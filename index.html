@@ -1,0 +1,1890 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordenador de Planillas Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f9fafb; --fg:#111827; --muted:#4b5563; --line:#e5e7eb;
+  --accent:#0f766e; --accent-hover:#0d5f59; --accent-fg:#ffffff; --accent-soft:#ccfbf1; --accent-border:#5eead4;
+  --ok:#15803d; --ok-soft:#dcfce7; --warn:#b45309; --warn-soft:#fef3c7; --bad:#b91c1c; --bad-soft:#fee2e2;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --radius:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f172a; --surface:#1e293b; --surface-2:#162032; --fg:#f1f5f9; --muted:#94a3b8; --line:#334155;
+  --accent:#2dd4bf; --accent-hover:#14b8a6; --accent-fg:#042f2e; --accent-soft:#134e4a; --accent-border:#0f766e;
+  --ok:#4ade80; --ok-soft:#14532d; --warn:#fbbf24; --warn-soft:#451a03; --bad:#f87171; --bad-soft:#450a0a;
+  --shadow:0 2px 6px rgba(0,0,0,.3); color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5;margin:0;padding:24px 16px 64px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-family:var(--head);font-size:26px;line-height:1.15;margin:0;letter-spacing:-.02em}
+.badge-ver{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;margin-left:8px}
+.lead{color:var(--muted);max-width:68ch;margin-top:6px;font-size:14px}
+
+/* Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.step-title{display:flex;align-items:center;gap:10px}
+.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-family:var(--head);font-weight:700;font-size:13px;flex:none}
+h2{font-family:var(--head);font-size:17px;margin:0;font-weight:700}
+h3{font-family:var(--head);font-size:15px;margin:0;font-weight:700}
+.hint{color:var(--muted);font-size:13px}
+
+/* Dropzone */
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;cursor:pointer;background:var(--surface-2);transition:.15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop-left{display:flex;gap:14px;align-items:center}
+.drop-icon{width:42px;height:42px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:700}
+
+/* Mode Selector Cards */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mode-card{border:2px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;background:var(--surface-2);transition:.15s;display:flex;flex-direction:column;gap:6px;text-align:left}
+.mode-card:hover{border-color:var(--accent)}
+.mode-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.mode-card strong{font-family:var(--head);font-size:15.5px;display:flex;align-items:center;justify-content:space-between}
+.mode-card span{font-size:13px;color:var(--muted)}
+.mode-card.active span{color:var(--fg)}
+
+/* Buttons & Inputs */
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.12s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-fg)}
+button.sm{padding:4px 10px;font-size:12.5px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=number],select,textarea{font:inherit;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:7px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--muted)}
+label.ck{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+label.ck input{margin-top:3px;accent-color:var(--accent);width:15px;height:15px}
+label.ck small{display:block;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px}
+
+/* Detected brands bar */
+.detect-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:13px}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{background:var(--surface);border:1px solid var(--accent-border);color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
+.stat b{display:block;font-family:var(--head);font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.good b{color:var(--ok)} .stat.warn b{color:var(--warn)} .stat.bad b{color:var(--bad)}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:6px 12px;font-size:12.5px;border-radius:999px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+
+/* Tables */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:540px}
+.tablewrap.short{max-height:260px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+table.catalog{min-width:1420px}
+th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);z-index:2;white-space:nowrap}
+td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--surface-2)}
+td.orig{color:var(--muted);max-width:300px;font-size:12.5px}
+td.n{color:var(--muted);font-variant-numeric:tabular-nums;width:42px;text-align:center}
+td input{background:transparent;border-color:transparent;padding:5px 7px;border-radius:5px;font-size:13px}
+td input:hover,td input:focus{background:var(--surface);border-color:var(--line)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+
+/* Collapsible & Accordions */
+details.box{border:1px solid var(--line);border-radius:8px;background:var(--surface-2);padding:12px 14px}
+details.box>summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::after{content:"▾";font-size:14px;color:var(--muted)}
+details.box[open]>summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+details.box[open]>summary::after{content:"▴"}
+
+/* Visual Dictionary Table */
+.dict-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.dict-grid{grid-template-columns:1fr}}
+.dict-box{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px}
+.dict-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.dict-list{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.dict-row{display:grid;grid-template-columns:1fr 1fr 32px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line);font-size:12.5px}
+.dict-row:last-child{border-bottom:none}
+.dict-row code{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.del-btn{padding:2px 6px;border:none;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
+.del-btn:hover{color:var(--bad)}
+
+/* Free tools accordion */
+.toollist{display:flex;flex-direction:column;gap:10px}
+.tool{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tool.on{border-color:var(--accent)}
+.tl-head{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+.tl-body{display:flex;flex-direction:column;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--surface-2)}
+.tl-body[hidden]{display:none}
+.sw{flex:none;width:44px;height:24px;border-radius:999px;padding:0;position:relative;background:var(--muted);border:none;margin-top:2px;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--accent)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.pick{border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.pick .pl{display:flex;flex-wrap:wrap;gap:6px;max-height:130px;overflow:auto}
+.pick label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.pick label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.col{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--surface)}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:999px}
+.toast{font-size:13px;color:var(--muted)} .toast.err{color:var(--bad);font-weight:500} .toast.good{color:var(--ok);font-weight:500}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <h1>Ordenador de Planillas <span class="badge-ver">v2.10 Inteligente</span></h1>
+      <p class="lead">Sube tu Excel de productos. Detecta automáticamente marcas, códigos pegados, medidas en mm/pulgadas, categorías y grupos de variantes.</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="sm" id="btnSample">Cargar ejemplo de prueba</button>
+    </div>
+  </header>
+
+  <!-- PASO 1: CARGA -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="step-title"><span class="step-num">1</span><h2>Sube tu archivo Excel o CSV</h2></div>
+      <span class="hint" id="fileInfo">Ningún archivo cargado</span>
+    </div>
+    <div class="drop" id="drop" tabindex="0" role="button">
+      <div class="drop-left">
+        <div class="drop-icon">📄</div>
+        <div>
+          <strong>Haz clic para elegir archivo o arrástralo aquí</strong>
+          <div class="hint">Soporta .xlsx, .xls, .xlsm y .csv (lee automáticamente la hoja con más datos).</div>
+        </div>
+      </div>
+      <button class="primary" type="button" id="pick">Seleccionar archivo</button>
+      <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+    </div>
+    <div class="toast" id="loadMsg"></div>
+    <div id="rawWrap" hidden>
+      <div class="panel-head" style="margin-bottom:6px">
+        <span class="hint">Vista previa de tu archivo original (primeras 5 filas):</span>
+      </div>
+      <div class="tablewrap short"><table id="rawTable"></table></div>
+    </div>
+  </section>
+
+  <!-- PASO 2: MODO DE TRABAJO -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="step-title"><span class="step-num">2</span><h2>¿Qué necesitas hacer con esta planilla?</h2></div>
+    </div>
+    <div class="mode-grid">
+      <button type="button" class="mode-card active" id="modeCatalog" data-mode="catalog">
+        <strong>🛒 Preparar Catálogo para Buscador <span>✓ Recomendado</span></strong>
+        <span>Genera la plantilla de 20+ columnas: extrae códigos del proveedor (incluso pegados a la medida), limpia textos, calcula medidas (mm, pulgadas, encastres) y agrupa variantes.</span>
+      </button>
+      <button type="button" class="mode-card" id="modeClean" data-mode="clean">
+        <strong>🧹 Limpieza Libre de Excel <span>Herramientas sueltas</span></strong>
+        <span>Conserva tus columnas originales y aplica solo lo que necesites: quitar vacíos, limpiar espacios, reemplazar palabras, quitar duplicados u ordenar.</span>
+      </button>
+    </div>
+
+    <!-- VISTA MODO CATÁLOGO -->
+    <div id="viewCatalog" style="display:flex;flex-direction:column;gap:16px">
+      <div class="detect-bar" id="brandBar">
+        <div>
+          <strong>Marcas detectadas en el archivo:</strong>
+          <span class="tag-list" id="detectedTags" style="display:inline-flex;margin-left:6px"><span class="hint">Sube un archivo para detectar...</span></span>
+        </div>
+        <div class="actions">
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px">
+            Marca principal por defecto:
+            <input type="text" id="defBrand" value="SATA" style="width:130px;padding:4px 8px;background:var(--surface)">
+          </label>
+        </div>
+      </div>
+
+      <details class="box" id="advCatalog">
+        <summary>⚙️ Ajustes finos de columnas, marcas y reglas (opcional)</summary>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="grid">
+            <label class="f">Columna Descripción<select id="descCol"></select></label>
+            <label class="f">Columna Código MF (codigo2)<select id="mfCol"></select></label>
+            <label class="f">Columna Código Interno<select id="intCol"></select></label>
+            <label class="f">Columna Código Proveedor (si ya existe)<select id="provCol"></select></label>
+          </div>
+          <div class="grid">
+            <label class="f">Lista de marcas conocidas (separadas por coma)
+              <input type="text" id="brands" value="SATA, NICHOLSON, LUFKIN, TRAMONTINA, DIAGER, RHODIUS, MAKITA, SILIMAX, SAFEMAX, WELDMAX, L&W, GLADIATOR, ENERGY, HARDE, SMARTOOLS, CRESCENT, DOLEX, INDIA, WELLER, STANLEY">
+            </label>
+            <label class="f">Símbolo [ ] en herramientas
+              <select id="cuadMode">
+                <option value="word">Cambiar por CUADRANTE</option>
+                <option value="remove">Quitar símbolo [ ]</option>
+                <option value="keep">Dejar igual</option>
+              </select>
+            </label>
+            <label class="f">Formato de texto del nombre
+              <select id="caseMode">
+                <option value="upper">MAYÚSCULAS</option>
+                <option value="sentence">Solo primera letra en mayúscula</option>
+                <option value="title">Todas las Palabras Capitalizadas</option>
+                <option value="lower">minúsculas</option>
+              </select>
+            </label>
+            <label class="f">Mínimo productos por categoría
+              <input type="number" id="minCat" value="3" min="1" max="50">
+            </label>
+          </div>
+          <div class="grid">
+            <label class="ck"><input type="checkbox" id="optClean" checked><span>Quitar código del final del nombre</span></label>
+            <label class="ck"><input type="checkbox" id="optExpand" checked><span>Expandir abreviaturas (C/M, S/M, PTA...)</span></label>
+            <label class="ck"><input type="checkbox" id="optAccents" checked><span>Corregir tildes (NEUMATICA → NEUMÁTICA)</span></label>
+            <label class="ck"><input type="checkbox" id="optMeas" checked><span>Calcular medidas automáticamente</span></label>
+            <label class="ck"><input type="checkbox" id="optGroup" checked><span>Agrupar variantes por medida</span></label>
+            <label class="ck"><input type="checkbox" id="optStripBrand"><span>Quitar marcas del nombre limpio</span></label>
+            <label class="ck"><input type="checkbox" id="optKeepPrefix"><span>Mantener prefijo marca en código numérico</span></label>
+            <label class="ck"><input type="checkbox" id="optGnSingle"><span>Poner nombre de grupo incluso sin variantes</span></label>
+            <label class="ck"><input type="checkbox" id="optRubro" checked><span>Completar etiquetas de rubro automáticamente</span></label>
+            <label class="ck"><input type="checkbox" id="optInstr"><span>Incluir hoja «Instrucciones» al descargar</span></label>
+          </div>
+          <div class="grid">
+            <label class="f">Patrón imagen (ej: {interno}-{proveedor}-1.jpg)<input type="text" id="imgPattern" placeholder="Opcional"></label>
+            <label class="f">Logo marca (1ra fila)<input type="text" id="logoVal" placeholder="LOGO.png"></label>
+            <label class="f">Color marca (ej: #0f766e)<input type="text" id="colorVal" placeholder="#73bf45"></label>
+          </div>
+          <div class="actions">
+            <label class="ck"><input type="checkbox" id="recMed"><span>Forzar recálculo de medidas</span></label>
+            <label class="ck"><input type="checkbox" id="recCat"><span>Forzar recálculo de categoría</span></label>
+            <label class="ck"><input type="checkbox" id="recRubro"><span>Forzar recálculo de etiquetas de rubro</span></label>
+            <label class="ck"><input type="checkbox" id="recGrp"><span>Forzar recálculo de grupos</span></label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Resumen y Tabla Editable del Catálogo -->
+      <div class="stats" id="stats"></div>
+
+      <div class="panel-head">
+        <div class="tabs" id="tabs">
+          <button type="button" data-v="all" aria-pressed="true">Todas</button>
+          <button type="button" data-v="none" aria-pressed="false">⚠️ Sin código</button>
+          <button type="button" data-v="diff" aria-pressed="false" title="Filas donde el código extraído no coincide con el final del Código MF">🔍 Revisar Cód. vs MF</button>
+          <button type="button" data-v="nomeas" aria-pressed="false">📏 Sin medida</button>
+          <button type="button" data-v="otros" aria-pressed="false">📦 Categoría Otros</button>
+          <button type="button" data-v="ctl" aria-pressed="false">❗ Revisar obligatorios</button>
+        </div>
+        <input type="text" id="searchBox" placeholder="Filtrar en la tabla por texto o código..." style="max-width:280px">
+      </div>
+
+      <div class="tablewrap">
+        <table class="catalog">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Descripción original</th>
+              <th>Marca</th>
+              <th>Nombre limpio (editable)</th>
+              <th>Cód. Proveedor</th>
+              <th>Categoría</th>
+              <th>Medida 1</th>
+              <th>Medida 2</th>
+              <th>Más medidas</th>
+              <th>Grupo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="actions" style="justify-content:space-between">
+        <div class="actions">
+          <button type="button" id="more" hidden>Mostrar 300 filas más</button>
+          <span class="hint" id="shown"></span>
+        </div>
+        <span class="hint">💡 Haz clic en cualquier celda para corregirla a mano antes de exportar.</span>
+      </div>
+
+      <div id="unres" hidden>
+        <h3 style="margin-bottom:4px">Abreviaturas con «/» detectadas sin traducir</h3>
+        <p class="hint" style="margin-bottom:8px">Haz clic en cualquiera para agregar su significado al diccionario:</p>
+        <div class="chips" id="unresChips"></div>
+      </div>
+    </div>
+
+    <!-- VISTA MODO LIMPIEZA LIBRE -->
+    <div id="viewClean" hidden style="display:flex;flex-direction:column;gap:12px">
+      <p class="hint">Enciende solo las herramientas que quieras aplicar sobre tu planilla original:</p>
+      <div class="toollist" id="toolList">
+        <section class="tool" data-id="empty">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_empty"></button>
+            <div><h3>Quitar filas y columnas vacías</h3><p class="hint">Elimina filas o columnas completamente en blanco.</p></div></div>
+          <div class="tl-body" hidden>
+            <label class="ck"><input type="checkbox" id="e_rows" checked><span>Quitar filas vacías</span></label>
+            <label class="ck"><input type="checkbox" id="e_cols" checked><span>Quitar columnas vacías</span></label>
+            <label class="ck"><input type="checkbox" id="e_head"><span>Quitar columnas que solo tienen encabezado</span></label>
+            <div class="toast" id="res_empty"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="text">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_text"></button>
+            <div><h3>Limpiar espacios y formato de texto</h3><p class="hint">Elimina espacios dobles, saltos de línea y caracteres invisibles.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="pick" data-tool="text"></div>
+            <label class="ck"><input type="checkbox" id="t_trim" checked><span>Quitar espacios extra al inicio, final y dobles</span></label>
+            <label class="ck"><input type="checkbox" id="t_nl" checked><span>Reemplazar saltos de línea por espacio</span></label>
+            <label class="ck"><input type="checkbox" id="t_weird" checked><span>Limpiar caracteres invisibles de web</span></label>
+            <label class="ck"><input type="checkbox" id="t_acc"><span>Quitar tildes (conserva la ñ)</span></label>
+            <label class="f">Mayúsculas / Minúsculas
+              <select id="t_case"><option value="">No cambiar</option><option value="upper">MAYÚSCULAS</option><option value="lower">minúsculas</option><option value="sentence">Tipo oración</option><option value="title">Tipo Título</option></select>
+            </label>
+            <div class="toast" id="res_text"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="find">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_find"></button>
+            <div><h3>Buscar y reemplazar masivo</h3><p class="hint">Aplica múltiples reemplazos línea por línea (ej: GALV = GALVANIZADO).</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="pick" data-tool="find"></div>
+            <textarea id="f_rules" rows="4" class="mono" placeholder="GALV = GALVANIZADO&#10;pulg. = &quot;"></textarea>
+            <select id="f_mode"><option value="inside">Dentro del texto</option><option value="word">Solo palabra completa</option><option value="cell">Celda exacta</option></select>
+            <label class="ck"><input type="checkbox" id="f_case"><span>Distinguir mayúsculas/minúsculas</span></label>
+            <div class="toast" id="res_find"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="abbr">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_abbr"></button>
+            <div><h3>Completar abreviaturas</h3><p class="hint">Usa tu diccionario de abreviaturas en las columnas elegidas.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="pick" data-tool="abbr"></div>
+            <label class="ck"><input type="checkbox" id="a_acc" checked><span>Corregir tildes comunes</span></label>
+            <div class="toast" id="res_abbr"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="code">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_code"></button>
+            <div><h3>Extraer código del proveedor a columna nueva</h3><p class="hint">Separa el código del final de la descripción.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="grid">
+              <label class="f">Columna descripción<select id="c_src" data-colsel></select></label>
+              <label class="f">Nombre columna nueva<input type="text" id="c_name" value="Código Proveedor"></label>
+              <label class="f">Marcas (separadas por coma)<input type="text" id="c_brands" value="SATA, NICHOLSON, LUFKIN, TRAMONTINA, DIAGER, RHODIUS, MAKITA, SILIMAX, SAFEMAX, WELDMAX, L&W, GLADIATOR, ENERGY, HARDE, SMARTOOLS, CRESCENT, DOLEX, INDIA, WELLER, STANLEY"></label>
+            </div>
+            <label class="ck"><input type="checkbox" id="c_remove" checked><span>Quitar código de la descripción original</span></label>
+            <label class="ck"><input type="checkbox" id="c_prefix"><span>Conservar marca delante de códigos numéricos</span></label>
+            <div class="toast" id="res_code"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="dedupe">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_dedupe"></button>
+            <div><h3>Eliminar o marcar filas repetidas</h3><p class="hint">Compara las columnas seleccionadas ignorando mayúsculas y espacios.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="pick" data-tool="dedupe"></div>
+            <select id="d_mode"><option value="remove">Eliminar duplicados</option><option value="mark">Marcar en columna nueva</option></select>
+            <div class="toast" id="res_dedupe"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="sort">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_sort"></button>
+            <div><h3>Ordenar filas</h3><p class="hint">Orden alfabético o numérico natural.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="grid">
+              <label class="f">Ordenar por<select id="s_col" data-colsel></select></label>
+              <label class="f">Dirección<select id="s_dir"><option value="asc">Ascendente (A-Z / 1-9)</option><option value="desc">Descendente (Z-A / 9-1)</option></select></label>
+            </div>
+            <div class="toast" id="res_sort"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="columns">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_columns"></button>
+            <div><h3>Reordenar, renombrar o quitar columnas</h3><p class="hint">Elige exactamente qué columnas descargar.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="cols" id="colsTool"></div>
+            <div class="toast" id="res_columns"></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="cleanPrevWrap" hidden>
+        <h3 style="margin-bottom:6px">Vista previa del resultado (primeras 50 filas)</h3>
+        <div class="tablewrap short"><table id="outTable"></table></div>
+      </div>
+    </div>
+
+    <!-- DICCIONARIO VISUAL -->
+    <details class="box" id="rulesPanel">
+      <summary>📖 Diccionario visual de abreviaturas y categorías (se guarda automáticamente)</summary>
+      <div class="dict-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <div class="dict-box">
+          <strong>Abreviaturas y reemplazos</strong>
+          <div class="dict-add">
+            <input type="text" id="newAbbrK" placeholder="Abrev. (ej: C/M)">
+            <input type="text" id="newAbbrV" placeholder="Significado (ej: CON MANGO)">
+            <button type="button" class="primary sm" id="addAbbrBtn">+ Agregar</button>
+          </div>
+          <input type="text" id="filterAbbr" placeholder="Buscar abreviatura...">
+          <div class="dict-list" id="abbrList"></div>
+          <div class="actions" style="justify-content:space-between">
+            <button type="button" class="sm" id="dictReset">Restaurar fábrica</button>
+            <button type="button" class="sm" id="toggleRawDict">Editar como texto plano</button>
+          </div>
+          <textarea id="dictText" rows="6" class="mono" hidden></textarea>
+        </div>
+
+        <div class="dict-box">
+          <strong>Reglas de Categoría (Palabra → Categoría)</strong>
+          <div class="dict-add">
+            <input type="text" id="newCatK" placeholder="Palabra o ~contiene">
+            <input type="text" id="newCatV" placeholder="Categoría (ej: Alicates y Tenazas)">
+            <button type="button" class="primary sm" id="addCatBtn">+ Agregar</button>
+          </div>
+          <input type="text" id="filterCat" placeholder="Buscar regla de categoría...">
+          <div class="dict-list" id="catList"></div>
+          <div class="actions" style="justify-content:space-between">
+            <button type="button" class="sm" id="catsReset">Restaurar fábrica</button>
+            <button type="button" class="sm" id="toggleRawCat">Editar como texto plano</button>
+          </div>
+          <textarea id="catsText" rows="6" class="mono" hidden></textarea>
+        </div>
+
+        <div class="dict-box">
+          <strong>Etiquetas y Colores (Palabra → etiqueta=color)</strong>
+          <div class="dict-add">
+            <input type="text" id="newTagK" placeholder="Palabra (ej: DADO)">
+            <input type="text" id="newTagV" placeholder="Etiqueta=color (ej: automotriz=cafe)">
+            <button type="button" class="primary sm" id="addTagBtn">+ Agregar</button>
+          </div>
+          <input type="text" id="filterTag" placeholder="Buscar palabra o etiqueta...">
+          <div class="dict-list" id="tagList"></div>
+          <div class="actions" style="justify-content:space-between">
+            <button type="button" class="sm" id="tagsReset">Restaurar fábrica</button>
+            <button type="button" class="sm" id="toggleRawTag">Editar como texto plano</button>
+          </div>
+          <textarea id="tagsText" rows="6" class="mono" hidden></textarea>
+        </div>
+
+        <div class="dict-box">
+          <strong>Complementos (Producto → Relacionados separados por |)</strong>
+          <div class="dict-add">
+            <input type="text" id="newCompK" placeholder="Producto (ej: ALICATE)">
+            <input type="text" id="newCompV" placeholder="Relacionados (ej: BOLSO, MALETA, CARRO)">
+            <button type="button" class="primary sm" id="addCompBtn">+ Agregar</button>
+          </div>
+          <input type="text" id="filterComp" placeholder="Buscar producto o complemento...">
+          <div class="dict-list" id="compList"></div>
+          <div class="actions" style="justify-content:space-between">
+            <button type="button" class="sm" id="compsReset">Restaurar fábrica</button>
+            <button type="button" class="sm" id="toggleRawComp">Editar como texto plano</button>
+          </div>
+          <textarea id="compsText" rows="6" class="mono" hidden></textarea>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- PASO 3: DESCARGA -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="step-title"><span class="step-num">3</span><h2>Descargar planilla lista</h2></div>
+      <span class="hint" id="outInfo"></span>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="dlXlsx" disabled>⬇️ Descargar Excel (.xlsx)</button>
+      <button type="button" id="dlCsv" disabled>Descargar CSV (UTF-8)</button>
+      <span class="toast" id="dlMsg"></span>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* ================= DICCIONARIOS BASE ================= */
+const DEFAULT_DICT = `P/ = PARA
+C/ = CON
+T/ = TIPO
+M/ = MANGO
+E/ = EXTRA
+D/ = DOBLE
+S/M = SIN MANGO
+C/M = CON MANGO
+X/L = EXTRA LARGO
+M/CAÑA = MEDIA CAÑA
+M/CANA = MEDIA CAÑA
+P/C = PUNTA CORONA
+A/R = ACERO RÁPIDO
+S/ESP = SIN ESPIGA
+DTE = DIENTE
+DTES = DIENTES
+TEMPL = TEMPLADO
+ASERR = ASERRADERO
+FOREST = FORESTAL
+PARAL = PARALELA
+CIRC = CIRCULAR
+PTA/PTA = PUNTA-PUNTA
+COR/COR = CORONA-CORONA
+A/ESTATIC = ANTIESTÁTICO
+APERT/NEUM = APERTURA NEUMÁTICA
+T/SERIES = T/SERIES
+G/SERIES = G/SERIES
+P/SERIES = P/SERIES
+T/PROOF = T/PROOF
+T/C = T/C
+P-S/ECONOMICO = P-S/ECONOMICO
+ZN = ZINCADO
+GALV = GALVANIZADO
+PTA = PUNTA
+COR = CORONA
+JGO = JUEGO
+SM = SIN MANGO
+CM = CON MANGO
+MANG, MGO = MANGO
+MAD = MADERA
+GOM = GOMA
+CAB = CABEZA
+RED = REDONDA
+FLEX = FLEXIBLE
+HERRTA = HERRAMIENTA
+HERRTAS, HERRTS = HERRAMIENTAS
+PZ, PZS, PZA, PZAS = PIEZAS
+DTS = DIENTES
+PROF = PROFESIONAL
+STANDAR = ESTÁNDAR
+COMB = COMBINADA
+POLIG, POL = POLIGONAL
+METR, METRI, METRIC = MÉTRICO
+PULG = PULGADAS
+INVERT = INVERTIDA
+ABOC = ABOCINADA
+AISLAC = AISLACIÓN
+DELANT = DELANTERO
+DESLIZ = DESLIZABLE
+DIAG = DIAGONAL
+FOSTAT = FOSFATADO
+HVY = HEAVY
+IND, INDUSTR = INDUSTRIAL
+ING = INGLÉS
+RECARG = RECARGABLE
+TRAPEZ = TRAPEZOIDAL
+POS = POSICIONES
+CAJ = CAJONES
+CUB = CUBIERTA
+ERGON, ERGONOM, ERGONOMIC = ERGONÓMICO
+PLA, PLAS, PLAST, PLASTIC = PLÁSTICO
+DOBCRIQUE = DOBLE CRIQUE
+EXTENCION = EXTENSIÓN
+EXTRATOR = EXTRACTOR
+EXTRATORES = EXTRACTORES
+FRONAL = FRONTAL
+SUSPECION = SUSPENSIÓN
+PHILLPS, PHILIPS = PHILLIPS`;
+
+const MASTER_CATEGORIES = [
+  "Alicates y Tenazas",
+  "Llaves",
+  "Dados y Chicharras",
+  "Atornilladores",
+  "Medición y Trazado",
+  "Set de Herramientas",
+  "Martillos y Percusión",
+  "Carpintería",
+  "Cuchillos y Tijeras",
+  "Pintura y Limpieza",
+  "Prensas y Sujeción",
+  "Fijación y Sellado",
+  "Plomería",
+  "Protección Personal",
+  "Almacenamiento y Transporte",
+  "Brocas y Cinceles",
+  "Puntas",
+  "Sierras Copa y Accesorios",
+  "Discos y Gratas"
+];
+
+const DEFAULT_TAG_RULES = `# Palabra o término = etiqueta=color
+DADO, CHICHARRA, CRIQUE, TORQUE, BUJIA, FILTRO, ROTULA, MOTOR, AUTOMOTRIZ, ACEITE = automotriz=cafe
+MECANIC, TORNO, FRESA, PRECISION, CALIBRADOR, MICROMETRO, MAQUINA, TALLER = mecánica=verde
+ALICATE, PINZA, TENAZA, CORTE, DIAGONAL, UNIVERSAL, PRENSA, MORDAZA, CAIMAN = construccion=amarillo
+SIERRA, SERRUCHO, BROCA, MECHA, CINCEL, DISCO, MARTILLO, MAZO, NIVEL, ESCUADRA, HUINCHA, FLEXOMETRO = construccion=amarillo
+PLOMERIA, CORTATUBO, TERRAJA, REMACHADORA, ENGRAPADORA = construccion=amarillo
+PROF, PRO, INDUSTRIAL, HEAVY, DUTY, ALTO APALANCAMIENTO, BIMETAL, SDS, VDE, AISLADO = profesional=verde
+DESTORNILLADOR, ATORNILLADOR, CUCHILLO, CARTONERO, TIJERA, BROCHA, RODILLO, ESPATULA = hogar=azul
+CARRO, BOLSO, MOCHILA, CAJA, MALETA, ORGANIZADOR, ESTUCHE, GUANTE, CASCO, LENTE = uso general=celeste`;
+
+function parseTagRules(text){
+  const contains=[], words=new Map();
+  for(const line of String(text||'').split(/\r?\n/)){
+    const t=line.trim(); if(!t||t[0]==='#') continue;
+    const i=t.indexOf('='); if(i<1) continue;
+    const tagVal=t.slice(i+1).trim(); if(!tagVal) continue;
+    const left=t.slice(0,i).trim();
+    if(left[0]==='~'){ const k=left.slice(1).trim().toUpperCase(); if(k) contains.push([k,tagVal]); }
+    else for(const k of left.split(',')){
+      const kk=k.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(kk){
+        if(kk.includes(' ')) contains.push([kk,tagVal]);
+        else words.set(kk,tagVal);
+      }
+    }
+  }
+  return {contains, words};
+}
+
+const DEFAULT_COMP_RULES = `# Producto o término = ProductoComplemento1, ProductoComplemento2 (separa los códigos resultantes con |)
+ALICATE = BOLSO, MALETA, CARRO
+CUCHILLO CARTONERO = HOJA, REPUESTO
+SIERRA COPA = ARBOL, SOPORTE, BROCA
+DADO = CHICHARRA, EXTENSION, BARROTE`;
+
+function parseCompRules(text){
+  const contains=[], words=new Map();
+  for(const line of String(text||'').split(/\r?\n/)){
+    const t=line.trim(); if(!t||t[0]==='#') continue;
+    const i=t.indexOf('='); if(i<1) continue;
+    const targets=t.slice(i+1).split(',').map(x=>x.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')).filter(Boolean);
+    if(!targets.length) continue;
+    const left=t.slice(0,i).trim();
+    if(left[0]==='~'){
+      const k=left.slice(1).trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(k) contains.push([k,targets]);
+    } else {
+      for(const k of left.split(',')){
+        const kk=k.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        if(kk){
+          if(kk.includes(' ')) contains.push([kk,targets]);
+          else words.set(kk,targets);
+        }
+      }
+    }
+  }
+  return {contains, words};
+}
+
+function matchesTargetTerms(itemNormText, targetTerms){
+  const toks = itemNormText.match(/\p{L}+/gu) || [];
+  const stems = new Set(toks.map(w=>w.replace(/(ES|S)$/,'')).filter(w=>w.length>=3));
+  for(const term of targetTerms){
+    if(new RegExp('(?<![\\p{L}])'+escRe(term)+'(?![\\p{L}])','u').test(itemNormText)) return true;
+    const tStem = term.replace(/(ES|S)$/,'');
+    if(tStem.length>=3 && stems.has(tStem)) return true;
+  }
+  return false;
+}
+
+function computeComplementos(itemsMeta, compRulesObj){
+  if(!compRulesObj || (!compRulesObj.contains.length && !compRulesObj.words.size)) {
+    return itemsMeta.map(()=>'');
+  }
+  const normTexts = itemsMeta.map(it => (' ' + String(it.nameUp||'') + ' ' + String(it.cat||'') + ' ').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+  const codes = itemsMeta.map(it => String(it.code||'').trim());
+
+  return itemsMeta.map((it, idx) => {
+    const txt = normTexts[idx];
+    const matchedTargets = [];
+    const addTargets = (arr) => {
+      for(const t of arr) if(!matchedTargets.includes(t)) matchedTargets.push(t);
+    };
+
+    for(const [phrase, targets] of compRulesObj.contains){
+      if(new RegExp('(?<![\\p{L}])'+escRe(phrase)+'(?![\\p{L}])','u').test(txt)) addTargets(targets);
+    }
+    const toks = txt.match(/\p{L}+/gu) || [];
+    for(const tok of toks){
+      if(compRulesObj.words.has(tok)) addTargets(compRulesObj.words.get(tok));
+      else {
+        const st = tok.replace(/(ES|S)$/,'');
+        if(st.length>=3){
+          for(const [wk, wv] of compRulesObj.words.entries()){
+            if(wk.replace(/(ES|S)$/,'')===st) addTargets(wv);
+          }
+        }
+      }
+    }
+
+    if(!matchedTargets.length) return '';
+
+    const relatedCodes = [];
+    for(let j=0; j<itemsMeta.length; j++){
+      if(j===idx) continue;
+      const c = codes[j];
+      if(!c || relatedCodes.includes(c)) continue;
+      if(matchesTargetTerms(normTexts[j], matchedTargets)){
+        relatedCodes.push(c);
+      }
+    }
+    return relatedCodes.join('|');
+  });
+}
+
+const DEFAULT_CATS = `# === CATEGORÍAS MAESTRAS (Nombre de la Categoría) ===
+~SIERRA COPA = Sierras Copa y Accesorios
+~SOPORTE SIERRA = Sierras Copa y Accesorios
+~ARBOL SIERRA = Sierras Copa y Accesorios
+~HOJA SIERRA = Sierras Copa y Accesorios
+~HOJA DE SIERRA = Sierras Copa y Accesorios
+SIERRA, SERRUCHO, ARCO = Sierras Copa y Accesorios
+ALICATE, PINZA, TENAZA = Alicates y Tenazas
+LLAVE, CRIQUE, CHICHARRA = Llaves
+DADO, TUBO, EXTENSION, BARROTE, ADAPTADOR, CARDAN = Dados y Chicharras
+ATORNILLADOR, DESTORNILLADOR, PERILLERO = Atornilladores
+HUINCHA, FLEXOMETRO, NIVEL, ESCUADRA, REGLA, CALIBRADOR, PIE DE METRO, MICROMETRO, MEDIDOR, PROBADOR = Medición y Trazado
+JGO, JUEGO, SET, COMBO, KIT = Set de Herramientas
+MARTILLO, MAZO, COMBO, MACETA, PUNZON, BOTADOR = Martillos y Percusión
+FORMON, CEPILLO, ESCOFINA, LIMA, SARGENTO = Carpintería
+CUCHILLO, CARTONERO, TIJERA, CORTADOR, CORTA = Cuchillos y Tijeras
+BROCHA, RODILLO, ESPATULA, CEPILLO ACERO, LIMPIA = Pintura y Limpieza
+PRENSA, TORNILLO DE BANCO, MORDAZA, CAIMAN = Prensas y Sujeción
+REMACHADORA, ENGRAPADORA, CORCHETERA, PISTOLA SILICONA = Fijación y Sellado
+CORTATUBO, LLAVE STILSON, LLAVE DE TUBO, TERRAJA, ABOCARDADOR = Plomería
+GUANTE, CASCO, LENTE, ANTIPARRA, PROTECTOR, MASCARA, RESPIRADOR, ARNES, ZAPATO = Protección Personal
+CARRO, BOLSO, MOCHILA, CINTURON, PORTA HERRAMIENTAS, CAJA, MALETA, ORGANIZADOR, ESTUCHE = Almacenamiento y Transporte
+BROCA, MECHA, CINCEL, PUNTA SDS = Brocas y Cinceles
+PUNTA, PUNTAS, ADAPTADOR MAGNETICO = Puntas
+DISCO, GRATA, LIJA, PIEDRA ESMERIL, COPA DESBASTE = Discos y Gratas`;
+
+const ACCENTS_RAW = `NEUMATICA=NEUMÁTICA,NEUMATICO=NEUMÁTICO,NEUMATICOS=NEUMÁTICOS,NEUMATICAS=NEUMÁTICAS,METALICO=METÁLICO,METALICA=METÁLICA,METALICOS=METÁLICOS,MAGNETICO=MAGNÉTICO,MAGNETICA=MAGNÉTICA,ELECTRICO=ELÉCTRICO,ELECTRICA=ELÉCTRICA,ELECTRONICO=ELECTRÓNICO,ELECTRONICA=ELECTRÓNICA,MECANICO=MECÁNICO,MECANICA=MECÁNICA,MECANICAS=MECÁNICAS,HIDRAULICO=HIDRÁULICO,AUTOMATICO=AUTOMÁTICO,ERGONOMICO=ERGONÓMICO,ERGONOMICA=ERGONÓMICA,ECONOMICO=ECONÓMICO,TECNICO=TÉCNICO,BASICO=BÁSICO,PLASTICO=PLÁSTICO,PLASTICA=PLÁSTICA,METRICO=MÉTRICO,METRICA=MÉTRICA,CONICA=CÓNICA,CARDANICA=CARDÁNICA,ALEMAN=ALEMÁN,PRECISION=PRECISIÓN,PRESION=PRESIÓN,REPARACION=REPARACIÓN,MANTENCION=MANTENCIÓN,AISLACION=AISLACIÓN,EXTENSION=EXTENSIÓN,DIRECCION=DIRECCIÓN,SUSPENSION=SUSPENSIÓN,TENSION=TENSIÓN,RAPIDA=RÁPIDA,RAPIDO=RÁPIDO,LAMPARA=LÁMPARA,VALVULAS=VÁLVULAS,RETRACTIL=RETRÁCTIL,AVIACION=AVIACIÓN,AUTOMOVILES=AUTOMÓVILES,CAJON=CAJÓN,LAPIZ=LÁPIZ,ESTANDAR=ESTÁNDAR,ESTATICA=ESTÁTICA`;
+
+/* ================= UTILIDADES Y PARSERS ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const str=v=>v==null?'':String(v).trim();
+const fmtN=s=>String(s).replace(',','.');
+const lim=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const norm=s=>String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const isBlank=v=>v==null||(typeof v==='string'&&!v.trim());
+
+function parseDict(text){
+  const map=new Map();
+  for(const line of String(text).split(/\r?\n/)){
+    const t=line.trim(); if(!t||t[0]==='#') continue;
+    const i=t.indexOf('='); if(i<1) continue;
+    const val=t.slice(i+1).trim(); if(!val) continue;
+    for(const k of t.slice(0,i).split(',')){const key=k.trim().toUpperCase(); if(key) map.set(key,val);}
+  }
+  return map;
+}
+const ACC = parseDict(ACCENTS_RAW.split(',').join('\n'));
+
+function parseCats(text){
+  const contains=[], first=new Map();
+  for(const line of String(text).split(/\r?\n/)){
+    const t=line.trim(); if(!t||t[0]==='#') continue;
+    const i=t.indexOf('='); if(i<1) continue;
+    const cat=t.slice(i+1).trim(); if(!cat) continue;
+    const left=t.slice(0,i).trim();
+    if(left[0]==='~'){ const k=left.slice(1).trim().toUpperCase(); if(k) contains.push([k,cat]); }
+    else for(const k of left.split(',')){const kk=k.trim().toUpperCase(); if(kk) first.set(kk,cat);}
+  }
+  return {contains, first};
+}
+
+/* ================= DETECCIÓN UNIVERSAL DE MARCAS Y CÓDIGOS ================= */
+const BRAND_ALIASES = {
+  'NOCHOLSON':'NICHOLSON', 'LUKIN':'LUFKIN', 'CRESENT':'CRESCENT',
+  'SMARTOOL':'SMARTOOLS', 'LYW':'L&W', 'L & W':'L&W', 'L-W':'L&W',
+  'TRAMONT':'TRAMONTINA', 'WELD MAX':'WELDMAX', 'SAFE MAX':'SAFEMAX', 'SILI MAX':'SILIMAX'
+};
+const NON_BRANDS = new Set([
+  'MM','CM','MTS','MT','PZS','PZAS','PZA','PZ','PIEZA','PIEZAS','UN','UND','SET','JGO','JUEGO',
+  'ACERO','INOX','PLANA','FINA','DOBLE','MEDIA','CANA','CAÑA','MANGO','REDONDA','BIMETAL',
+  'TEMPL','TEMPLADO','ESP','CRIQUE','FLEX','PROF','PRO','STD','ESTANDAR','EXTRA','LARGO','CORTA',
+  'NEGRO','AZUL','ROJO','VERDE','AMARILLO','GRIS','BLANCO','HEAVY','DUTY','PLUS','MAX','MINI',
+  'SUPER','ULTRA','MULTI','ALTA','BAJA','GRANDE','CHICO','MEDIANO','REFORZADO','INDUSTRIAL',
+  'MANUAL','ELECTRICO','NEUMATICO','HIDRAULICO','MAGNETICO','UNIVERSAL','COMPLETO','REPUESTO',
+  'PARA','CON','SIN','TIPO','USO','MOD','MODELO','SERIE','SERIES','COD','CODIGO','REF','ART'
+]);
+
+function normalizeBrandName(b){
+  const u = String(b||'').toUpperCase().replace(/\s+/g,' ').trim();
+  return BRAND_ALIASES[u] || u;
+}
+
+function autoDetectBrands(rows, descCol){
+  const counts = new Map();
+  // 1. Escanea palabras que anteceden a un código al final de la descripción (ej: MARCA-12345, L&W 4501, MAKITA D-1234)
+  rows.slice(0, 3000).forEach(r => {
+    const d = str(r[descCol]); if(!d) return;
+    // Busca bloque final: [PALABRA_MARCA] [- o espacio] [CODIGO]
+    const m = d.match(/(?:^|[\s"0-9)])([A-ZÁÉÍÓÚÑ][A-Z0-9&./-]{1,18}?)\s*-\s*([A-Z0-9][A-Z0-9./\-]{2,})\s*$/i)
+           || d.match(/(?:^|[\s"0-9)])([A-ZÁÉÍÓÚÑ][A-Z&]{2,15})\s+([A-Z0-9]*\d[A-Z0-9./\-]{2,})\s*$/i);
+    if(m){
+      const rawB = m[1].toUpperCase();
+      // Si es marca compuesta tipo NICHOLSON-LUFKIN, toma ambas
+      rawB.split('-').forEach(part => {
+        const cleanB = normalizeBrandName(part);
+        if(cleanB.length >= 2 && !NON_BRANDS.has(cleanB) && !/^\d/.test(cleanB)){
+          counts.set(cleanB, (counts.get(cleanB)||0) + 1);
+        }
+      });
+    }
+  });
+  // Devuelve las marcas que aparecen al menos 1 vez acompañadas de un patrón de código
+  return [...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([b])=>b);
+}
+
+function extractCode(desc, brands, keepPrefix, mfHint){
+  let d = String(desc==null?'':desc).replace(/\s+/g,' ').trim();
+  let raw = '', brand = '';
+
+  // Expande lista de marcas + alias conocidos (L&W / LYW, CRESCENT / CRESENT, SMARTOOLS / SMARTOOL, etc.)
+  const brandSet = new Set(brands.map(b=>b.toUpperCase()));
+  Object.entries(BRAND_ALIASES).forEach(([alias, canonical]) => {
+    if(brandSet.has(canonical) || brandSet.has(alias)){
+      brandSet.add(alias);
+      brandSet.add(canonical);
+    }
+  });
+  const allBrands = [...brandSet].sort((a,b)=>b.length-a.length);
+
+  // 1. Coincidencia por marca conocida (incluso pegada tras comilla/número: 7"TRAMONTINA-43210, L&W-1020, MAKITA GA4530)
+  if(allBrands.length){
+    const bPat = allBrands.map(escRe).join('|');
+    const re = new RegExp('(?:^|\\s|(?<=[0-9")]))((?:'+bPat+')(?:\\s*-\\s*(?:'+bPat+'))?)\\s*-?\\s*([A-Z0-9][A-Z0-9./\\-]*)\\s*$','i');
+    const m = d.match(re);
+    if(m && !brandSet.has(m[2].toUpperCase()) && !brandSet.has(normalizeBrandName(m[2])) && (/\d/.test(m[2])) && (/[A-Z]/i.test(m[2]) || m[2].replace(/\D/g,'').length >= 3)){
+      raw = m[2].replace(/-+$/,'').toUpperCase();
+      const firstPart = m[1].toUpperCase().split(/\s*-\s*/)[0];
+      brand = normalizeBrandName(firstPart);
+      d = d.slice(0, m.index).trim();
+    }
+  }
+
+  // 2. Detección estructural universal (SIN necesitar la marca en la lista):
+  // Detecta patrón "... MARCA-CODIGO" o "... MARCA CODIGO_CON_NUMEROS" al final
+  // IMPORTANTE: candCode debe contener al menos 1 dígito o no ser una marca/palabra común (evita que NICHOLSON-LUFKIN tome LUFKIN como código)
+  if(!raw){
+    const mUniv = d.match(/(?:^|\s|(?<=[0-9")]))([A-ZÁÉÍÓÚÑ][A-Z&]{1,14})\s*-\s*([A-Z0-9][A-Z0-9./\-]{2,})\s*$/i)
+               || d.match(/(?:^|\s|(?<=[0-9")]))([A-ZÁÉÍÓÚÑ][A-Z&]{2,14})\s+([A-Z0-9]*\d[A-Z0-9./\-]{3,})\s*$/i);
+    if(mUniv){
+      const candBrand = normalizeBrandName(mUniv[1]);
+      const candCode = mUniv[2].replace(/-+$/,'').toUpperCase();
+      const candCodeNorm = normalizeBrandName(candCode);
+      const isAnotherBrand = brandSet.has(candCode) || brandSet.has(candCodeNorm);
+      const hasDigit = /\d/.test(candCode);
+      if(!NON_BRANDS.has(candBrand) && !/^\d/.test(candBrand) && !isAnotherBrand && hasDigit && candCode.replace(/\D/g,'').length >= 3){
+        brand = candBrand;
+        raw = candCode;
+        d = d.slice(0, mUniv.index).trim();
+      }
+    }
+  }
+
+  // 3. Código alfanumérico suelto al final sin marca explícita (ej: ST09003SJ, GA4530, D-12345)
+  if(!raw){
+    const m = d.match(/(?:^|\s)([A-Z]{1,4}-?\d{3,}[A-Z0-9./\-]*)$/i);
+    if(m){ raw = m[1].toUpperCase(); d = d.slice(0, m.index).trim(); }
+  }
+
+  // 4. Respaldo inteligente cruzando con Código MF (si existe en la planilla)
+  if(!raw && mfHint){
+    const mfNorm = norm(mfHint);
+    const m = d.match(/(?:^|[\s-])([A-Z0-9./-]{4,})\s*$/i);
+    if(m && mfNorm.length > norm(m[1]).length && mfNorm.endsWith(norm(m[1]))){
+      raw = m[1].toUpperCase();
+      d = d.slice(0, m.index).replace(/[\s-]+$/,'').trim();
+    }
+  }
+
+  // 5. Limpia marca huérfana al final sin código (ej: "... TRAMONTINA" o "... NICHOLSON-LUFKIN")
+  if(!raw && allBrands.length){
+    const bPat = allBrands.map(escRe).join('|');
+    const mb = d.match(new RegExp('(?:^|\\s|(?<=[0-9")]))((?:'+bPat+')(?:\\s*-\\s*(?:'+bPat+'))?)\\s*$','i'));
+    if(mb){
+      const firstPart = mb[1].toUpperCase().split(/\s*-\s*/)[0];
+      brand = normalizeBrandName(firstPart);
+      d = d.slice(0, mb.index).trim();
+    }
+  }
+
+  d = d.replace(/[\s\-]+$/,'');
+  let code = raw;
+  if(raw && brand && keepPrefix && /^\d/.test(raw)) code = brand + '-' + raw;
+  return {desc:d, code, raw, brand};
+}
+
+function mfMatches(mf, raw){ const a=norm(mf), b=norm(raw); return !a||!b||a.endsWith(b); }
+
+/* ================= EXPANSIÓN DE TEXTO Y TILDES ================= */
+function expandCore(core, D){
+  if(!core) return core;
+  const U=core.toUpperCase();
+  if(D.has(U)) return D.get(U);
+  // Separa prefijos pegados a medidas como C/M10" -> C/M + 10"
+  const mMed = U.match(/^([A-Z\/]+?)(\d+(?:[.,\/]\d+)?["']?)$/);
+  if(mMed && D.has(mMed[1])) return D.get(mMed[1]) + ' ' + mMed[2];
+
+  const i=U.search(/[\/\-+]/);
+  if(i<=0) return core;
+  const first=U.slice(0,i), delim=U[i], rest=core.slice(i+1);
+  if(delim==='/'){
+    const pre = D.has(first+'/') ? D.get(first+'/') : D.get(first);
+    if(pre!==undefined){ const r=rest?expandCore(rest,D):''; return r? pre+' '+r : pre; }
+  }
+  let changed=false;
+  const out=core.split(/([\/\-+])/).map((p,idx)=>{
+    if(idx%2||!p) return p;
+    const v=D.get(p.toUpperCase());
+    if(v!==undefined){changed=true; return v;}
+    return p;
+  });
+  return changed? out.join('') : core;
+}
+function expandText(text, D){
+  // Separa comillas pegadas a palabras siguientes: 10"P/SIERRA -> 10" P/SIERRA
+  text = text.replace(/(\d")([A-ZÁÉÍÓÚÑ])/gi, '$1 $2');
+  const toks=text.split(/\s+/).filter(Boolean), out=[];
+  for(let k=0;k<toks.length;k++){
+    const m=toks[k].match(/^([("'\[]*)(.*?)([,;:.)"'\]]*)$/);
+    let pre=m[1], core=m[2], post=m[3];
+    const isCm = core.toUpperCase()==='CM' && k>0 && /\d$/.test(toks[k-1]);
+    if(core && !isCm) core=expandCore(core,D);
+    out.push(pre+core+post);
+  }
+  return out.join(' ');
+}
+function applyAccents(text){ return text.replace(/\p{L}+/gu, w=>{const v=ACC.get(w.toUpperCase()); return v!==undefined?v:w;}); }
+
+const KEEP=new Set(['MM','NM','RPM','CFM','PSI','LBS','LB','GR','GRS','KG','MT','MTS','VDE','PVC','LED','ABS','CR','XL','PH','PL','CM','KK','LM','CC','DPP']);
+const SMALL=new Set(['de','del','para','con','sin','y','en','el','la','los','las','por','o','u']);
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function applyCase(s, mode, brandSet){
+  if(mode==='upper') return s.toUpperCase();
+  if(mode==='lower') return s.toLowerCase();
+  const low=s.toLowerCase();
+  return low.replace(/\p{L}+/gu,(w,off,str)=>{
+    const W=w.toUpperCase(), prev=str[off-1]||'', next=str[off+w.length]||'';
+    if(/\d/.test(prev)||/\d/.test(next)||KEEP.has(W)||brandSet.has(W)) return W;
+    if(w.length===1) return (w==='y'||w==='o')? w : W;
+    if(SMALL.has(w) && off>0) return w;
+    if(mode==='sentence') return off===0? cap(w): w;
+    return cap(w);
+  });
+}
+
+function processDesc(desc, o, D, mfHint){
+  const ext=extractCode(desc, o.brands, o.keepPrefix, mfHint);
+  let d=ext.desc;
+  if(o.cuadMode==='word') d=d.replace(/\[\s*\]\s*/g,'CUADRANTE ');
+  else if(o.cuadMode==='remove') d=d.replace(/\[\s*\]\s*/g,'');
+  if(o.stripBrand && o.brands.length) d=d.replace(new RegExp('(^|\\s)('+o.brands.map(escRe).join('|')+')(?=\\s|$)','gi'),'$1');
+  if(o.expand){
+    d=d.replace(/(\d)(PZS|PZAS|PZA|PZ|PIEZAS|DTES|DTE)(?![\\p{L}])/giu,'$1 $2');
+    d=expandText(d,D);
+  }
+  if(o.accents) d=applyAccents(d);
+  d=d.replace(/\s+/g,' ').trim();
+  d=applyCase(d,o.caseMode,o.brandSet);
+  return {desc:d, code:ext.code, raw:ext.raw, brand:ext.brand};
+}
+
+/* ================= CATEGORÍAS, MEDIDAS Y GRUPOS MEJORADOS ================= */
+function stripTrailingMf(s){
+  return String(s||'').replace(/(?:\s+|-)?\bmf\b\s*$/i, '').trim();
+}
+function toCategoryTitleCase(strCat){
+  const cleaned = stripTrailingMf(strCat);
+  const minor = new Set(['y','e','o','u','de','del','la','las','el','los','en','con','sin','para','por','a']);
+  return cleaned.split(/\s+/).filter(Boolean).map((w, idx)=>{
+    const lw = w.toLowerCase();
+    if(idx > 0 && minor.has(lw)) return lw;
+    return lw.charAt(0).toUpperCase() + lw.slice(1);
+  }).join(' ');
+}
+
+function pluralize(w){
+  w=w.toLowerCase();
+  if(/s$/.test(w)) return toCategoryTitleCase(w);
+  if(/z$/.test(w)) return toCategoryTitleCase(w.slice(0,-1)+'ces');
+  if(/[aeiou]$/.test(w)) return toCategoryTitleCase(w+'s');
+  return toCategoryTitleCase(w+'es');
+}
+
+function normCat(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function findClosestMasterCategory(textUp, firstWord, masterList){
+  const tNorm = normCat(textUp);
+  const wNorm = normCat(firstWord);
+  const wStem = wNorm.replace(/(es|s)$/,'');
+
+  // 1. Coincidencia exacta o por raíz con alguna palabra de las categorías maestras
+  for(const mc of masterList){
+    const mcNorm = normCat(mc);
+    if(mcNorm === wNorm || mcNorm === normCat(pluralize(firstWord))) return mc;
+    const mcWords = mcNorm.split(' ').filter(w=>w.length>=4 && !['para','con','sin','los','las','del'].includes(w));
+    for(const mw of mcWords){
+      const mwStem = mw.replace(/(es|s)$/,'');
+      if(wStem.length>=4 && (wStem === mwStem || tNorm.split(' ').some(tw=>tw.replace(/(es|s)$/,'')===mwStem))){
+        return mc;
+      }
+    }
+  }
+  return null;
+}
+
+function assignCategories(rawDescs, cats, minCount){
+  // Construye lista completa de categorías existentes (maestras + las definidas en el editor)
+  const existingCats = [...new Set([...MASTER_CATEGORIES, ...cats.contains.map(x=>x[1]), ...cats.first.values()])];
+  const createdCats = new Map(); // evita crear duplicados singular/plural para categorías nuevas
+
+  const res = rawDescs.map(d=>{
+    const U = String(d==null?'':d).toUpperCase();
+    // 1. Reglas explícitas por frase (~CONTENIDO)
+    for(const [k,c] of cats.contains){
+      if(new RegExp('(?<!\\p{L})'+escRe(k)+'(?!\\p{L})','u').test(U)) return {cat:c, explicit:true};
+    }
+    const m = U.match(/\p{L}+/u);
+    const w = m ? m[0] : '';
+    if(!w) return {cat:'Otros', explicit:true};
+
+    // 2. Reglas explícitas por primera palabra
+    if(cats.first.has(w)) return {cat:cats.first.get(w), explicit:true};
+
+    // 3. Busca la categoría más parecida en el listado existente antes de crear una nueva
+    const closest = findClosestMasterCategory(U, w, existingCats);
+    if(closest) return {cat:closest, explicit:true};
+
+    // 4. Solo si NO existe ninguna parecida, crea una nueva categoría normalizada (sin duplicar singular/plural)
+    const cand = pluralize(w);
+    const stemKey = normCat(cand).replace(/(es|s)$/,'');
+    if(createdCats.has(stemKey)) return {cat:createdCats.get(stemKey), explicit:false};
+    createdCats.set(stemKey, cand);
+    return {cat:cand, explicit:false};
+  });
+
+  const cnt = new Map();
+  res.forEach(r=>{ if(!r.explicit) cnt.set(r.cat, (cnt.get(r.cat)||0)+1); });
+  return res.map(r=> (r.explicit || (cnt.get(r.cat)>=minCount)) ? toCategoryTitleCase(r.cat) : 'Otros');
+}
+
+const CATS_ENC=new Set(['Dados','Chicharras','Extensiones','Adaptadores','Herramientas Neumaticas','Barrotes','Llaves','Soportes Sierra Copa']);
+const CATS_LEN=new Set(['Alicates','Limas','Cortadores','Serruchos','Niveles','Tijeras','Formones','Pinzas','Cuchillos','Escuadras','Reglas','Huinchas','Huinchas de Medir','Martillos','Probadores','Medidores','Escofinas','Arcos de Sierra']);
+const CATS_DIAM=new Set(['Dados','Llaves','Sets y juegos','Sierras Copa','Discos']);
+const INCH_PAT = '(\\d+(?:\\.\\d+\\/\\d+|\\/\\d+|\\.\\d+)?)"';
+const NUM='(\\d+(?:[.,]\\d+)?)';
+
+function suggestMedidas(nameUp, cat){
+  const s=' '+nameUp+' ', out=[]; let m;
+  const push=x=>{ if(x && !out.includes(x)) out.push(x); };
+
+  // 1. E-Torx
+  m=s.match(/\bE-?(\d{1,2})\s*X\s*E-?(\d{1,2})\b/);
+  if(m) push('E-Torx: E-'+m[1]+'x'+m[2]+' mm');
+
+  // 2. Atornilladores
+  if(cat==='Atornilladores'||/\bATORNILLADOR\b/.test(s)){
+    if((m=s.match(new RegExp('#\\s*'+NUM+'\\s*X\\s*'+NUM+'(?!\\d)'))) && /PHILL|\bPH\b/.test(s)){
+      push('N° PH: '+fmtN(m[1])); push('Longitud: '+fmtN(m[2])+' mm');
+    } else if(/TORX/.test(s) && (m=s.match(/\bT-?\s?(\d{1,2})\b/))){
+      push('T: '+m[1]);
+      const l=s.match(new RegExp('\\bX\\s*'+NUM+'\\s*(?:MM)?(?![\\d\\p{L}])','u')); if(l) push('Longitud: '+fmtN(l[1])+' mm');
+    } else if((m=s.match(new RegExp('BOCA\\s+HEX\\w*\\s+'+NUM+'\\s*X\\s*'+NUM+'(?!\\d)')))){
+      push('Boca Hexagonal: '+fmtN(m[1])+' mm'); push('Longitud: '+fmtN(m[2])+' mm');
+    } else if(/PALETA|PLANO|RECTO/.test(s) && (m=s.match(new RegExp('(?<![#/\\d.])'+NUM+'\\s*X\\s*'+NUM+'\\s*(?:MM)?(?![\\d\\p{L}"])','u')))){
+      push('Punta: '+fmtN(m[1])+' mm'); push('Longitud: '+fmtN(m[2])+' mm');
+    }
+    m=s.match(new RegExp('DIAM(?:ETRO)?\\s*'+NUM+'\\s*MM')); if(m && out.length) push('Diametro: '+fmtN(m[1])+' mm');
+  }
+
+  // 3. Combinaciones en pulgadas: ej. 6"X1/8" o 1/2"X12" o 6X1/8"
+  const mInchPair = s.match(/(\d+(?:\/\d+)?)"?\s*X\s*(\d+(?:\/\d+)?)"/);
+  if(mInchPair && !out.length){
+    push('Longitud: '+mInchPair[1]+'"');
+    push('Ancho / Diametro: '+mInchPair[2]+'"');
+  }
+
+  // 4. Equivalencia dual entre paréntesis: ej. (73MM-2.7/8") o (25MM-1")
+  const mDual = s.match(new RegExp('\\('+NUM+'\\s*MM\\s*-\\s*'+INCH_PAT+'\\)'));
+  if(mDual){
+    const label = CATS_DIAM.has(cat) ? 'Diametro' : 'Medida';
+    push(label+': '+fmtN(mDual[1])+' mm ('+mDual[2]+'")');
+  }
+
+  // 5. Rangos en mm con encastre: ej. 14-30MM-3/8" o 32-210MM-1/2"
+  const mRange = s.match(new RegExp('\\b'+NUM+'\\s*-\\s*'+NUM+'\\s*MM(?:\\s*-\\s*(\\d+\\/\\d+)"?)?'));
+  if(mRange && !mDual){
+    push('Rango: '+fmtN(mRange[1])+' - '+fmtN(mRange[2])+' mm');
+    if(mRange[3]) push('Encastre: '+mRange[3]+'"');
+  }
+
+  // 6. Reglas por categoría
+  if(CATS_ENC.has(cat)){
+    m=s.match(/(\d{1,2}\/\d{1,2})"/); if(m) push('Encastre: '+m[1]+'"');
+  }
+  if(CATS_LEN.has(cat) && !mInchPair){
+    m=s.match(new RegExp(INCH_PAT));
+    if(m) push('Longitud: '+fmtN(m[1])+'"');
+    else if((m=s.match(new RegExp('\\b'+NUM+'\\s*MM\\b')))) push('Longitud: '+fmtN(m[1])+' mm');
+    else if((m=s.match(new RegExp('\\b'+NUM+'\\s*(?:MTS?|M)\\b')))) push('Longitud: '+fmtN(m[1])+' m');
+  }
+  if(CATS_DIAM.has(cat) && !mDual && !mRange){
+    m=s.match(new RegExp('\\b'+NUM+'(?:\\s*-\\s*'+NUM+')?\\s*MM\\b'));
+    if(m) push('Diametro: '+fmtN(m[1])+(m[2]?' - '+fmtN(m[2]):'')+' mm');
+    else if((m=s.match(new RegExp(INCH_PAT)))) push('Diametro: '+fmtN(m[1])+'"');
+  }
+
+  // 7. Dimensiones AxBxC en mm
+  m=s.match(new RegExp('(?<![#\\/\\d.])'+NUM+'X'+NUM+'(?:X'+NUM+')?(\\s*MM)?(?![\\d\\p{L}"])','u'));
+  if(m && (m[3]||m[4])) push('Dimensiones: '+[m[1],m[2],m[3]].filter(Boolean).map(fmtN).join('x')+' mm');
+
+  // 8. Respaldo universal si aún no se detectó medida física
+  if(!out.length){
+    if((m=s.match(new RegExp(INCH_PAT)))) push('Medida: '+fmtN(m[1])+'"');
+    else if((m=s.match(new RegExp('\\b'+NUM+'\\s*MM\\b')))) push('Medida: '+fmtN(m[1])+' mm');
+    else if((m=s.match(new RegExp('\\b'+NUM+'\\s*(?:MTS?|M)\\b')))) push('Longitud: '+fmtN(m[1])+' m');
+  }
+
+  // 9. Atributos complementarios (Voltaje, Watts, Piezas, Dientes)
+  m=s.match(/(\d+(?:-\d+)*)\s*V(?:OLTS?)?(?![A-Z])/); if(m) push('Voltaje: '+m[1]+' V');
+  m=s.match(/(\d+)\s*WATTS?\b/); if(m) push('Watts: '+m[1]);
+  m=s.match(/\b(\d+)\s*PIEZAS?\b/); if(m) push('Piezas: '+m[1]);
+  m=s.match(/\b(\d+)\s*DIENTES?\b/); if(m) push('Dientes: '+m[1]);
+
+  return out.slice(0,6);
+}
+
+function suggestRubros(nameUp, cat, tagRulesObj){
+  const txt = (' ' + String(nameUp||'') + ' ' + String(cat||'')).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const tags = [];
+  const addTag = (t) => {
+    const cleanT = String(t||'').trim();
+    if(cleanT && !tags.includes(cleanT)) tags.push(cleanT);
+  };
+
+  const tr = tagRulesObj || parseTagRules(typeof tagRulesText !== 'undefined' ? tagRulesText : DEFAULT_TAG_RULES);
+  for(const [phrase, tagVal] of tr.contains){
+    const pNorm = phrase.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(new RegExp('(?<![\\p{L}])'+escRe(pNorm)+'(?![\\p{L}])','u').test(txt)) addTag(tagVal);
+  }
+  const tokens = txt.match(/\p{L}+/gu) || [];
+  for(const tok of tokens){
+    if(tr.words.has(tok)) addTag(tr.words.get(tok));
+    else {
+      const stem = tok.replace(/(ES|S)$/,'');
+      if(stem.length >= 4){
+        for(const [wk, wv] of tr.words.entries()){
+          if(wk.replace(/(ES|S)$/,'') === stem) addTag(wv);
+        }
+      }
+    }
+  }
+
+  if(!tags.length){
+    addTag('uso general=celeste');
+  }
+  return tags.join(', ') + ';';
+}
+
+/* ================= AGRUPACIÓN DE VARIANTES ================= */
+const NO_PLURAL=new Set(['JUEGO','JGO','SET','COMBO','KIT','CORTA','CORTADOR','MINI','SUPER','MEDIA']);
+const UNIT_TOK=/^(X|MM|CM|NM|RPM|CFM|PSI|LB|LBS|KG|GR|GRS|MT|MTS|M|WATTS|PIEZAS|PIEZA|DIENTES|DIENTE|\+|-)$/;
+function groupStem(name){
+  return name.toUpperCase().replace(/\([^)]*\d[^)]*\)/g,'').split(/\s+/).filter(t=>t && !/\d/.test(t) && !UNIT_TOK.test(t)).join(' ').trim();
+}
+function codeFamily(code){
+  const c=String(code||'').toUpperCase().trim();
+  const c1=c.replace(/[^0-9]+$/,'');
+  return ((c1.match(/\d/g)||[]).length<4) ? c : c1.slice(0,-2);
+}
+function assignGroups(items, caseMode){
+  const stems=items.map(it=>groupStem(it.name));
+  const stemCount=new Map();
+  items.forEach((it,i)=>{const k=it.cat+'|'+stems[i]; stemCount.set(k,(stemCount.get(k)||0)+1);});
+  const res=items.map(()=>({grupo:'',nombre_grupo:''}));
+  const fam=new Map();
+  items.forEach((it,i)=>{
+    if(!stems[i]) return;
+    let words=stems[i].split(' ');
+    if(stemCount.get(it.cat+'|'+stems[i])>=2 && !NO_PLURAL.has(words[0]) && /^\p{L}{3,}$/u.test(words[0])) words[0]=pluralize(words[0]).toUpperCase();
+    res[i].nombre_grupo=applyCase(words.join(' ').toLowerCase(),caseMode||'title',new Set());
+    const k=it.cat+'|'+stems[i]+'|'+codeFamily(it.code);
+    if(!fam.has(k)) fam.set(k,[]); fam.get(k).push(i);
+  });
+  let id=0;
+  for(const idx of fam.values()){ if(idx.length>=2){ id++; idx.forEach(i=>{res[i].grupo=id;}); } }
+  return res;
+}
+
+/* ================= ESTADO GLOBAL E INTERFAZ ================= */
+const TPL_HEAD=['marca','codigo_interno','codigo2','codigo_proveedor','nombre','medida 1','medida 2'];
+const TPL_TAIL=['categoria','grupo','nombre_grupo','etiquetas','etiquetas de rubro','descripcion','uso','recomendaciones','complementos','imagen','logo','color','control'];
+const TPL_HEADERS=TPL_HEAD.concat(TPL_TAIL);
+const W_HEAD=[22,16,18,18,72,38,24], W_TAIL=[26,8,39,20,20,38,82,34,22,40,28,10,24];
+const ALIAS=(()=>{const m={}; TPL_HEADERS.forEach(h=>{m[lim(h)]=h;});
+  Object.assign(m,{imagenes:'imagen',imagen1:'imagen',foto:'imagen',nomregrupo:'nombre_grupo',nomgrupo:'nombre_grupo',medidas1:'medida 1',medidas2:'medida 2',codigo:'codigo_interno',interno:'codigo_interno',proveedor:'codigo_proveedor',etiqueta:'etiquetas'});
+  return m;})();
+const tplKey=h=>{const k=lim(h); if(ALIAS[k]) return ALIAS[k]; const mm=k.match(/^medidas?(\d+)$/); return mm?'medida '+mm[1]:null;};
+
+const SAMPLE_HEADERS=['Código MF','Descripción','U.M.','Código Interno'];
+const SAMPLE_ROWS=[
+ ['MF19000648BC','LIMA TRIANGULAR C/MANGO CANTO REDONDO 7"NICHOLSON-00648BC','UN',42206],
+ ['MF20144032010','ALICATE UNIVERSAL 8" AISLADO 1000V TRAMONTINA-44032010','UN',50112],
+ ['MF205D05430','BROCA SDS PLUS 10X160MM DIAGER-D05430','UN',50218],
+ ['MF210203190','DISCO CORTE INOX 4.1/2"X1.0MM RHODIUS-203190','UN',50340],
+ ['MF215GA4530','ESMERIL ANGULAR 4.1/2" 720W MAKITA GA4530','UN',50410],
+ ['MF2204501','GUANTE CABRITILLA REFORZADO L&W-4501','UN',50522],
+ ['MF225AC28','LLAVE AJUSTABLE 8" CRESENT-AC28','UN',50615],
+ ['MF230SM102','SOLDADORA INVERTER 160A SMARTOOL-SM102','UN',50780],
+ ['MF190SC73BN','SIERRA COPA-BIMETAL (73MM-2.7/8") NICHOLSON-LUFKIN SC73BN','UN',42919],
+ ['MF188ST13614AM','DADO [] 1/2" POLIGONAL 23MM SATA-ST13614EM','UN',51200]
+];
+
+const S={mode:'catalog',headers:[],rows:[],fileName:'planilla',idx:{desc:1,mf:0,int:3,prov:-1},view:'all',search:'',limit:200,carry:{},fg:[],tpl:[],nMed:2};
+const RAW={names:[],rows:[],fileName:'planilla'};
+const TOOL_IDS=['empty','text','find','abbr','code','dedupe','sort','columns'];
+const TS={}; TOOL_IDS.forEach(id=>TS[id]={cols:new Set()});
+let OUT={names:[],rows:[]}, PRE={ids:[],names:[]};
+const colsCfg={order:[],names:{},inc:{}};
+
+let dictText=DEFAULT_DICT, catsText=DEFAULT_CATS, tagRulesText=DEFAULT_TAG_RULES, compRulesText=DEFAULT_COMP_RULES;
+try{
+  const v=localStorage.getItem('op2_dict'); if(v) dictText=v;
+  const c=localStorage.getItem('op2_cats_v4'); if(c) catsText=c;
+  const tr=localStorage.getItem('op2_tags_v1'); if(tr) tagRulesText=tr;
+  const cr=localStorage.getItem('op2_comps_v1'); if(cr) compRulesText=cr;
+}catch(e){}
+
+/* ================= DICCIONARIO VISUAL ================= */
+function renderVisualDicts(){
+  const qA=$('filterAbbr').value.trim().toUpperCase();
+  const rowsA=[];
+  dictText.split(/\r?\n/).forEach((line,idx)=>{
+    const t=line.trim(); if(!t||t[0]==='#') return;
+    const i=t.indexOf('='); if(i<1) return;
+    const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
+    if(qA && !k.toUpperCase().includes(qA) && !v.toUpperCase().includes(qA)) return;
+    rowsA.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-dict="${idx}" title="Eliminar">✕</button></div>`);
+  });
+  $('abbrList').innerHTML=rowsA.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
+
+  const qC=$('filterCat').value.trim().toUpperCase();
+  const rowsC=[];
+  catsText.split(/\r?\n/).forEach((line,idx)=>{
+    const t=line.trim(); if(!t||t[0]==='#') return;
+    const i=t.indexOf('='); if(i<1) return;
+    const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
+    if(qC && !k.toUpperCase().includes(qC) && !v.toUpperCase().includes(qC)) return;
+    rowsC.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-cat="${idx}" title="Eliminar">✕</button></div>`);
+  });
+  $('catList').innerHTML=rowsC.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
+
+  const qT=$('filterTag').value.trim().toUpperCase();
+  const rowsT=[];
+  tagRulesText.split(/\r?\n/).forEach((line,idx)=>{
+    const t=line.trim(); if(!t||t[0]==='#') return;
+    const i=t.indexOf('='); if(i<1) return;
+    const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
+    if(qT && !k.toUpperCase().includes(qT) && !v.toUpperCase().includes(qT)) return;
+    rowsT.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-tag="${idx}" title="Eliminar">✕</button></div>`);
+  });
+  $('tagList').innerHTML=rowsT.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
+
+  const qP=$('filterComp').value.trim().toUpperCase();
+  const rowsP=[];
+  compRulesText.split(/\r?\n/).forEach((line,idx)=>{
+    const t=line.trim(); if(!t||t[0]==='#') return;
+    const i=t.indexOf('='); if(i<1) return;
+    const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
+    if(qP && !k.toUpperCase().includes(qP) && !v.toUpperCase().includes(qP)) return;
+    rowsP.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-comp="${idx}" title="Eliminar">✕</button></div>`);
+  });
+  $('compList').innerHTML=rowsP.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
+}
+function saveDicts(){
+  $('dictText').value=dictText; $('catsText').value=catsText; $('tagsText').value=tagRulesText; $('compsText').value=compRulesText;
+  try{
+    localStorage.setItem('op2_dict',dictText);
+    localStorage.setItem('op2_cats_v4',catsText);
+    localStorage.setItem('op2_tags_v1',tagRulesText);
+    localStorage.setItem('op2_comps_v1',compRulesText);
+  }catch(e){}
+  renderVisualDicts();
+  if(RAW.names.length) recomputeAll();
+}
+
+/* ================= MOTOR CATÁLOGO ================= */
+function opts(){
+  const brands=$('brands').value.split(',').map(s=>s.trim()).filter(Boolean);
+  return {brands, brandSet:new Set(brands.map(b=>b.toUpperCase())), keepPrefix:$('optKeepPrefix').checked,
+    expand:$('optExpand').checked, accents:$('optAccents').checked, cuadMode:$('cuadMode').value,
+    stripBrand:$('optStripBrand').checked, caseMode:'upper'};
+}
+function fillSelect(id, headers, sel, allowNone, noneLabel){
+  $(id).innerHTML=(allowNone?`<option value="-1">${esc(noneLabel)}</option>`:'')+headers.map((h,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(h||'Columna '+(i+1))}</option>`).join('');
+  if(allowNone && sel<0) $(id).value='-1';
+}
+function detectCols(headers){
+  let desc=headers.findIndex(h=>/^nombre$|descrip|detalle|producto/i.test(lim(h))); if(desc<0) desc=Math.min(1,headers.length-1);
+  let mf=headers.findIndex(h=>/cod(igo)?mf|^codigo2$/i.test(lim(h)));
+  let int=headers.findIndex(h=>/interno/i.test(lim(h)));
+  let prov=headers.findIndex(h=>/prove+dor/i.test(lim(h)));
+  return {desc,mf,int,prov};
+}
+function readMap(){
+  S.idx={desc:+$('descCol').value, mf:+$('mfCol').value, int:+$('intCol').value, prov:+$('provCol').value};
+  S.carry={};
+  const used=new Set([S.idx.desc,S.idx.mf,S.idx.int,S.idx.prov]);
+  S.headers.forEach((h,i)=>{ if(used.has(i)) return; const k=tplKey(h); if(!k||['control','nombre','codigo2','codigo_interno','codigo_proveedor'].includes(k)) return; if(!(k in S.carry)) S.carry[k]=i; });
+}
+const carryVal=(row,k)=>{const i=S.carry[k]; if(i===undefined) return ''; const v=row.src[i]; return v==null?'':v;};
+function carryMeds(row){const cv=[]; Object.keys(S.carry).forEach(k=>{const m=k.match(/^medida (\d+)$/); if(m) cv[+m[1]-1]=str(row.src[S.carry[k]]);}); for(let i=0;i<cv.length;i++) cv[i]=cv[i]||''; return cv;}
+function getMeds(row){
+  const cv=carryMeds(row);
+  const useCarry=!$('recMed').checked && cv.some(Boolean);
+  let res=(useCarry?cv:(row.r.ms||[])).slice();
+  while(res.length<2) res.push('');
+  if(row.ov.m1!==undefined) res[0]=row.ov.m1;
+  if(row.ov.m2!==undefined) res[1]=row.ov.m2;
+  if(row.ov.mx!==undefined){ res.length=2; row.ov.mx.split('|').map(x=>x.trim()).filter(Boolean).forEach(x=>res.push(x)); }
+  while(res.length>2&&!res[res.length-1]) res.pop();
+  return res;
+}
+function F(row,k){
+  if(k==='m1') return getMeds(row)[0]||'';
+  if(k==='m2') return getMeds(row)[1]||'';
+  if(k==='mx') return getMeds(row).slice(2).join(' | ');
+  if(row.ov[k]!==undefined) return row.ov[k];
+  if(k==='cat' && !$('recCat').checked){const c=toCategoryTitleCase(carryVal(row,'categoria')); if(c) return c;}
+  return row.r[k]==null?'':row.r[k];
+}
+function effGrupo(i){
+  const row=S.rows[i], fg=S.fg[i], rec=$('recGrp').checked;
+  let g=rec?'':carryVal(row,'grupo'); if(g==='') g=fg.g;
+  let n=rec?'':str(carryVal(row,'nombre_grupo'));
+  if(!n) n=fg.n;
+  return {g,n};
+}
+function controlText(a){
+  if(!a.marca&&!a.interno&&!a.mf&&!a.prov&&!a.nombre) return '';
+  if(!a.marca) return 'Falta marca'; if(!a.nombre) return 'Falta nombre'; if(!a.interno) return 'Falta código interno';
+  return a.dup?'Código interno repetido':'OK';
+}
+function recomputeCatalog(){
+  if(!S.rows.length) return;
+  const o=opts(), D=parseDict(dictText), cats=parseCats(catsText), tagRulesObj=parseTagRules(tagRulesText);
+  readMap();
+  const rawD=S.rows.map(row=>row.src[S.idx.desc]);
+  const catList=assignCategories(rawD,cats,Math.max(1,+$('minCat').value||3));
+  const wantMeas=$('optMeas').checked, mode=$('caseMode').value, clean=$('optClean').checked;
+  const og=Object.assign({},o,{cuadMode:'remove',expand:true,accents:true});
+  const wantGroup=$('optGroup').checked;
+
+  S.rows.forEach((row,i)=>{
+    const raw=rawD[i];
+    const mfHint=S.idx.mf>=0 ? row.src[S.idx.mf] : '';
+    const p=processDesc(raw,o,D,mfHint), up=p.desc;
+    let code=p.code, rawCode=p.raw;
+    if(S.idx.prov>=0){const pv=str(row.src[S.idx.prov]); if(pv){code=pv;rawCode=pv;}}
+    row.r={up, desc: clean ? (mode==='upper'?up:applyCase(up,mode,o.brandSet)) : str(raw), code, raw:rawCode, brand:p.brand, cat:toCategoryTitleCase(catList[i]), rubro:suggestRubros(up,catList[i],tagRulesObj), comp:''};
+    row.r.ms=wantMeas?suggestMedidas(up,catList[i]):[];
+    row.r.upG=wantGroup?processDesc(raw,og,D,mfHint).desc:'';
+  });
+
+  const compRulesObj = parseCompRules(compRulesText);
+  const compList = computeComplementos(S.rows.map(r=>({nameUp:r.r.up, cat:r.r.cat, code:r.r.code || str(S.idx.mf>=0?r.src[S.idx.mf]:'') || str(S.idx.int>=0?r.src[S.idx.int]:'')})), compRulesObj);
+  S.rows.forEach((r,i)=>{ r.r.comp = compList[i] || ''; });
+
+  if(wantGroup){
+    const g=assignGroups(S.rows.map(r=>({name:r.r.upG,cat:r.r.cat,code:r.r.raw})), 'title');
+    S.rows.forEach((r,i)=>{r.r.grupo=g[i].grupo; r.r.ngrupo=g[i].nombre_grupo;});
+  } else S.rows.forEach(r=>{r.r.grupo='';r.r.ngrupo='';});
+
+  // Finalize groups & control
+  const single=$('optGnSingle').checked;
+  const cand=new Map();
+  S.rows.forEach((r,i)=>{ if(r.r.grupo!==''){ if(!cand.has(r.r.grupo)) cand.set(r.r.grupo,[]); cand.get(r.r.grupo).push(i); } });
+  const fg=S.rows.map(()=>({g:'',n:''}));
+  for(const [id,idx] of cand){
+    const seen=new Set(), ok=[];
+    idx.forEach(i=>{const k=norm(getMeds(S.rows[i]).join('|')); if(k && !seen.has(k)){seen.add(k);ok.push(i);}});
+    if(ok.length>=2) ok.forEach(i=>{fg[i]={g:id,n:S.rows[i].r.ngrupo};});
+  }
+  const map=new Map(); let n=0;
+  fg.forEach(x=>{ if(x.g!==''){ if(!map.has(x.g)) map.set(x.g,++n); x.g=map.get(x.g);} });
+  if(single) S.rows.forEach((r,i)=>{ if(fg[i].g==='') fg[i].n=r.r.ngrupo||''; });
+  S.fg=fg;
+
+  const bd=$('defBrand').value.trim(), counts=new Map();
+  let nMed=2;
+  S.tpl=S.rows.map((r,i)=>{
+    const interno=str(S.idx.int>=0?r.src[S.idx.int]:'');
+    if(interno) counts.set(interno,(counts.get(interno)||0)+1);
+    nMed=Math.max(nMed,getMeds(r).length);
+    const mVal = r.ov.brand!==undefined ? r.ov.brand : (str(carryVal(r,'marca'))||r.r.brand||bd);
+    return {interno, marca:mVal, mf:str(S.idx.mf>=0?r.src[S.idx.mf]:''), prov:F(r,'code'), nombre:F(r,'desc')};
+  });
+  S.nMed=Math.min(nMed,6);
+  S.tpl.forEach(t=>{t.dup=counts.get(t.interno)>1; t.control=controlText(t);});
+
+  renderStats(); renderTable(); renderUnresolved(D);
+  $('outInfo').textContent=`${S.rows.length.toLocaleString('es-CL')} productos listos para exportar`;
+}
+
+function status(row){
+  const c=F(row,'code'); if(!c) return 'none';
+  if(S.idx.mf>=0){ const raw=row.ov.code!==undefined?row.ov.code:row.r.raw; if(!mfMatches(row.src[S.idx.mf], raw)) return 'diff'; }
+  return 'ok';
+}
+
+function renderStats(){
+  let ok=0,none=0,diff=0,withMeas=0,otros=0;
+  S.rows.forEach(r=>{
+    const s=status(r); if(s==='ok')ok++; else if(s==='none')none++; else diff++;
+    if(F(r,'m1')) withMeas++;
+    if(F(r,'cat')==='Otros') otros++;
+  });
+  const t=S.rows.length, pctCode=t?Math.round(((t-none)/t)*100):0, pctMeas=t?Math.round((withMeas/t)*100):0;
+  const grps=new Set(S.fg.filter(x=>x.g!=='').map(x=>x.g)).size;
+  $('stats').innerHTML=[
+    [t,'Total productos',''],
+    [`${t-none} (${pctCode}%)`,'Con código detectado','good'],
+    [`${withMeas} (${pctMeas}%)`,'Con medida detectada','good'],
+    [grps,'Grupos de variantes',''],
+    [none,'Sin código',none?'bad':''],
+    [diff,'Código ≠ MF',diff?'warn':''],
+    [otros,'En categoría Otros',otros?'warn':'']
+  ].map(([v,l,cls])=>`<div class="stat ${cls}"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+
+const LB={ok:['ok','✓ Correcto'],none:['bad','Sin código'],diff:['warn','≠ Código MF']};
+const grpText=i=>{const x=effGrupo(i); return x.g!==''?esc(`#${x.g} · ${x.n}`):(x.n?esc(x.n):'');};
+
+function renderTable(){
+  const q=S.search.toLowerCase();
+  const f=S.rows.map((r,i)=>[r,i]).filter(([r,i])=>{
+    if(q){
+      const hay=(str(r.src[S.idx.desc])+' '+F(r,'desc')+' '+F(r,'code')+' '+F(r,'cat')).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    if(S.view==='all') return true;
+    if(S.view==='nomeas') return !F(r,'m1');
+    if(S.view==='otros') return F(r,'cat')==='Otros';
+    if(S.view==='ctl') return S.tpl[i].control!=='OK';
+    return status(r)===S.view;
+  });
+  const part=f.slice(0,S.limit);
+  const inp=(i,k,v,cls)=>`<td><input type="text" ${cls?`class="${cls}" `:''}data-f="${k}" value="${esc(v)}"></td>`;
+  $('tbody').innerHTML=part.map(([r,i])=>{
+    const s=LB[status(r)];
+    const rowBrand = r.ov.brand!==undefined ? r.ov.brand : (str(carryVal(r,'marca'))||r.r.brand||$('defBrand').value.trim());
+    return `<tr data-i="${i}"><td class="n">${i+1}</td><td class="orig">${esc(r.src[S.idx.desc])}</td>`+
+      inp(i,'brand',rowBrand,'mono')+
+      inp(i,'desc',F(r,'desc'),'')+inp(i,'code',F(r,'code'),'mono')+inp(i,'cat',F(r,'cat'),'')+
+      inp(i,'m1',F(r,'m1'),'')+inp(i,'m2',F(r,'m2'),'')+inp(i,'mx',F(r,'mx'),'')+
+      `<td class="grp hint">${grpText(i)}</td><td><span class="pill ${s[0]}">${s[1]}</span></td></tr>`;
+  }).join('') || '<tr><td colspan="10" class="hint" style="padding:18px;text-align:center">No hay filas que coincidan con este filtro.</td></tr>';
+  $('shown').textContent=`Mostrando ${part.length.toLocaleString('es-CL')} de ${f.length.toLocaleString('es-CL')} filas`;
+  $('more').hidden=f.length<=part.length;
+}
+
+function renderUnresolved(D){
+  const cnt=new Map();
+  S.rows.forEach(r=>{ F(r,'desc').split(/\s+/).forEach(t=>{
+    const c=t.replace(/^[("'\[]+|[,;:.)"'\]]+$/g,'');
+    if(/^\p{L}+\/\p{L}*$/u.test(c) && !D.has(c.toUpperCase())){
+      const [a,b]=c.split('/'); if(a.length>=5&&b.length>=5) return;
+      const k=c.toUpperCase(); cnt.set(k,(cnt.get(k)||0)+1);
+    }});});
+  const items=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30);
+  $('unres').hidden=!items.length;
+  $('unresChips').innerHTML=items.map(([k,n])=>`<button type="button" class="chip" data-k="${esc(k)}">+ ${esc(k)} (${n})</button>`).join('');
+}
+
+/* ================= MODO LIMPIEZA LIBRE ================= */
+const toolOn=id=>$('sw_'+id).getAttribute('aria-checked')==='true';
+const label=(n,i)=>str(n)||('Columna '+(i+1));
+let TS_cur=new Set();
+const selPos=T=>[...TS_cur].map(id=>T.ids.indexOf(id)).filter(p=>p>=0);
+
+function renderPickers(){
+  const names=RAW.names;
+  document.querySelectorAll('.pick').forEach(p=>{
+    const id=p.dataset.tool;
+    if(!names.length){p.innerHTML='<span class="hint">Sube un archivo primero.</span>';return;}
+    p.innerHTML='<div class="pl">'+names.map((n,i)=>`<label><input type="checkbox" value="${i}" ${TS[id].cols.has(i)?'checked':''}>${esc(label(n,i))}</label>`).join('')+'</div>';
+  });
+  document.querySelectorAll('select[data-colsel]').forEach(s=>{
+    s.innerHTML=names.map((n,i)=>`<option value="${i}">${esc(label(n,i))}</option>`).join('');
+  });
+}
+function runCleanPipeline(){
+  if(!RAW.names.length) return;
+  const T={ids:RAW.names.map((_,i)=>i), names:RAW.names.slice(), rows:RAW.rows.map(r=>r.slice())};
+  if(toolOn('empty')){
+    if($('e_rows').checked) T.rows=T.rows.filter(r=>r.some(v=>!isBlank(v)));
+    if($('e_cols').checked){
+      const hd=$('e_head').checked, has=T.ids.map((_,j)=>T.rows.some(r=>!isBlank(r[j]))||(!hd&&!isBlank(T.names[j])));
+      const keep=has.map((h,j)=>h?j:-1).filter(j=>j>=0);
+      T.ids=keep.map(j=>T.ids[j]); T.names=keep.map(j=>T.names[j]); T.rows=T.rows.map(r=>keep.map(j=>r[j]));
+    }
+    $('res_empty').textContent=`Quedan ${T.rows.length} filas y ${T.ids.length} columnas.`;
+  }
+  if(toolOn('text')){
+    TS_cur=TS.text.cols; const ps=selPos(T);
+    const trim=$('t_trim').checked, nl=$('t_nl').checked, weird=$('t_weird').checked, acc=$('t_acc').checked, cs=$('t_case').value;
+    let n=0;
+    T.rows.forEach(r=>ps.forEach(p=>{
+      if(typeof r[p]!=='string') return; let s=r[p];
+      if(weird) s=s.replace(/[\u00a0\u2007\u202f]/g,' ').replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g,'');
+      if(nl) s=s.replace(/\s*[\r\n]+\s*/g,' ');
+      if(trim) s=s.replace(/[ \t]+/g,' ').trim();
+      if(acc) s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(cs) s=applyCase(s,cs,new Set());
+      if(s!==r[p]){r[p]=s;n++;}
+    }));
+    $('res_text').textContent=`${n} celdas modificadas.`;
+  }
+  if(toolOn('find')){
+    TS_cur=TS.find.cols; const ps=selPos(T);
+    const mode=$('f_mode').value, cs=$('f_case').checked;
+    const rules=$('f_rules').value.split(/\r?\n/).map(l=>{const i=l.indexOf('='); if(i<1)return null; return [l.slice(0,i).trim(),l.slice(i+1).trim()];}).filter(Boolean);
+    const res=rules.map(([a,b])=>[mode==='cell'?new RegExp('^\\s*'+escRe(a)+'\\s*$',cs?'u':'iu'):mode==='word'?new RegExp('(?<![\\p{L}\\p{N}])'+escRe(a)+'(?![\\p{L}\\p{N}])',cs?'gu':'giu'):new RegExp(escRe(a),cs?'gu':'giu'),b]);
+    let n=0;
+    T.rows.forEach(r=>ps.forEach(p=>{if(typeof r[p]!=='string')return; let s=r[p]; res.forEach(([re,b])=>s=s.replace(re,()=>b)); if(s!==r[p]){r[p]=s;n++;}}));
+    $('res_find').textContent=`${n} celdas reemplazadas.`;
+  }
+  if(toolOn('abbr')){
+    TS_cur=TS.abbr.cols; const ps=selPos(T), D=parseDict(dictText), acc=$('a_acc').checked;
+    let n=0;
+    T.rows.forEach(r=>ps.forEach(p=>{if(typeof r[p]!=='string')return; let s=expandText(r[p],D); if(acc) s=applyAccents(s); if(s!==r[p]){r[p]=s;n++;}}));
+    $('res_abbr').textContent=`${n} celdas expandidas.`;
+  }
+  if(toolOn('code')){
+    const sp=+$('c_src').value, p=T.ids.indexOf(sp);
+    if(p>=0){
+      const brands=$('c_brands').value.split(',').map(s=>s.trim()).filter(Boolean), kp=$('c_prefix').checked, rm=$('c_remove').checked;
+      const name=$('c_name').value.trim()||'Código Proveedor';
+      const q=p+1; T.ids.splice(q,0,'code'); T.names.splice(q,0,name);
+      let n=0;
+      T.rows.forEach(r=>{
+        const e=extractCode(r[p],brands,kp,'');
+        r.splice(q,0,e.code||null);
+        if(e.code){n++; if(rm) r[p]=e.desc;}
+      });
+      $('res_code').textContent=`${n} códigos extraídos.`;
+    }
+  }
+  if(toolOn('dedupe')){
+    TS_cur=TS.dedupe.cols; const ps=selPos(T), mark=$('d_mode').value==='mark', seen=new Set(), keep=[];
+    let dup=0;
+    T.rows.forEach((r,i)=>{
+      const k=ps.map(p=>str(r[p]).toLowerCase()).join('|');
+      if(!k.replace(/\|/g,'')){keep.push(i);return;}
+      if(seen.has(k)){dup++; if(mark){r.push('Repetida'); keep.push(i);}}
+      else{seen.add(k); if(mark) r.push(null); keep.push(i);}
+    });
+    if(mark){T.ids.push('dup'); T.names.push('Repetida');}
+    T.rows=keep.map(i=>T.rows[i]);
+    $('res_dedupe').textContent=`${dup} filas duplicadas procesadas.`;
+  }
+  if(toolOn('sort')){
+    const p=T.ids.indexOf(+$('s_col').value);
+    if(p>=0){
+      const dir=$('s_dir').value==='desc'?-1:1, col=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
+      T.rows.sort((a,b)=>col.compare(str(a[p]),str(b[p]))*dir);
+      $('res_sort').textContent='Filas ordenadas.';
+    }
+  }
+  PRE={ids:T.ids.slice(),names:T.names.slice()};
+  if(toolOn('columns')){
+    const have=PRE.ids, ord=colsCfg.order.filter(id=>have.includes(id));
+    have.forEach(id=>{if(!ord.includes(id)) ord.push(id);});
+    const incOrd=ord.filter(id=>colsCfg.inc[id]!==false);
+    const ps=incOrd.map(id=>T.ids.indexOf(id));
+    T.names=incOrd.map((id,k)=>colsCfg.names[id]!==undefined?colsCfg.names[id]:T.names[ps[k]]);
+    T.rows=T.rows.map(r=>ps.map(p=>r[p]));
+    $('colsTool').innerHTML=ord.map(id=>{
+      const i=PRE.ids.indexOf(id), inc=colsCfg.inc[id]!==false, nm=colsCfg.names[id]!==undefined?colsCfg.names[id]:str(PRE.names[i]);
+      return `<div class="col"><input type="checkbox" data-ci="${id}" ${inc?'checked':''}><input type="text" data-cn="${id}" value="${esc(nm)}"></div>`;
+    }).join('');
+  }
+  OUT={names:T.names,rows:T.rows};
+  $('cleanPrevWrap').hidden=false;
+  $('outTable').innerHTML='<thead><tr>'+OUT.names.map((n,i)=>`<th>${esc(label(n,i))}</th>`).join('')+'</tr></thead><tbody>'+
+    OUT.rows.slice(0,50).map(r=>'<tr>'+OUT.names.map((_,i)=>`<td>${esc(str(r[i]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  if(S.mode==='clean') $('outInfo').textContent=`${OUT.rows.length} filas · ${OUT.names.length} columnas`;
+}
+
+function recomputeAll(){
+  recomputeCatalog();
+  runCleanPipeline();
+}
+
+/* ================= CARGA DE ARCHIVO Y DESCARGA ================= */
+function loadMatrix(all, fileName){
+  const h=all.findIndex(r=>r.some(v=>!isBlank(v)));
+  if(h<0) throw new Error('El archivo no contiene datos.');
+  let w=0; all.forEach(r=>{if(r.length>w) w=r.length;});
+  const headers=Array.from({length:w},(_,i)=>str(all[h][i]));
+  const rows=all.slice(h+1).filter(r=>r.some(v=>!isBlank(v))).map(r=>Array.from({length:w},(_,i)=>r[i]===undefined?null:r[i]));
+
+  RAW.names=headers; RAW.rows=rows; RAW.fileName=fileName;
+  S.headers=headers; S.fileName=fileName; S.limit=200; S.view='all';
+  S.rows=rows.map(r=>({src:r, r:null, ov:{}}));
+  S.idx=detectCols(headers);
+
+  fillSelect('descCol',headers,S.idx.desc,false);
+  fillSelect('mfCol',headers,S.idx.mf,true,'(no usar)');
+  fillSelect('intCol',headers,S.idx.int,true,'(no usar)');
+  fillSelect('provCol',headers,S.idx.prov,true,'(extraer de descripción)');
+
+  // Auto-detección universal de marcas en el archivo cargado
+  const detected = autoDetectBrands(rows, S.idx.desc);
+  if(detected.length){
+    const curBrands = $('brands').value.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
+    const merged = [...new Set([...detected, ...curBrands])];
+    $('brands').value = merged.join(', ');
+    $('c_brands').value = merged.join(', ');
+    $('defBrand').value = detected[0];
+    $('detectedTags').innerHTML = detected.map(b=>`<span class="tag">${esc(b)}</span>`).join('') +
+      `<span class="hint" style="margin-left:6px">(${detected.length} marca${detected.length>1?'s':''} detectada${detected.length>1?'s':''} automáticamente)</span>`;
+  } else {
+    $('detectedTags').innerHTML = '<span class="hint">Detección automática + lista de respaldo activa</span>';
+  }
+
+  // Vista previa original
+  $('rawTable').innerHTML='<thead><tr>'+headers.map((n,i)=>`<th>${esc(label(n,i))}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.slice(0,5).map(r=>'<tr>'+headers.map((_,i)=>`<td>${esc(str(r[i]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('rawWrap').hidden=false;
+
+  TOOL_IDS.forEach(id=>TS[id].cols=new Set());
+  ['text','find','abbr'].forEach(id=>TS[id].cols.add(S.idx.desc));
+  if(S.idx.int>=0) TS.dedupe.cols.add(S.idx.int);
+  renderPickers();
+  $('c_src').value=String(S.idx.desc);
+
+  $('fileInfo').textContent=`${fileName} · ${rows.length.toLocaleString('es-CL')} filas`;
+  $('dlXlsx').disabled=$('dlCsv').disabled=false;
+  recomputeAll();
+}
+
+function readFile(file){
+  if(!window.XLSX){$('loadMsg').textContent='Error: no se cargó la librería Excel.'; return;}
+  $('loadMsg').textContent='Procesando '+file.name+'...'; $('loadMsg').className='toast';
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(fr.result),{type:'array',dense:true});
+      let best=null;
+      wb.SheetNames.forEach(n=>{
+        const ws=wb.Sheets[n];
+        const all=ws['!ref']?XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true}):[];
+        const nz=all.reduce((k,r)=>k+(r.some(v=>!isBlank(v))?1:0),0);
+        if(!best||nz>best.nz) best={name:n,all,nz};
+      });
+      if(!best||best.nz<1) throw new Error('Planilla vacía.');
+      loadMatrix(best.all,file.name);
+      $('loadMsg').textContent=`✓ Listo: se cargó la hoja «${best.name}».`; $('loadMsg').className='toast good';
+    }catch(e){$('loadMsg').textContent='Error: '+e.message; $('loadMsg').className='toast err';}
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+function buildTplAoa(){
+  const pat=$('imgPattern').value.trim(), logo=$('logoVal').value.trim(), color=$('colorVal').value.trim();
+  const seen=new Set(), med=[];
+  for(let i=1;i<=S.nMed;i++) med.push('medida '+i);
+  const headers=TPL_HEAD.slice(0,5).concat(med,TPL_TAIL);
+  const rows=S.rows.map((r,i)=>{
+    const t=S.tpl[i], gr=effGrupo(i), meds=getMeds(r);
+    const img=str(carryVal(r,'imagen'))||(pat? pat.replace(/\{interno\}/g,t.interno).replace(/\{proveedor\}/g,t.prov.toLowerCase()).replace(/\{mf\}/g,t.mf):'');
+    let lg=str(carryVal(r,'logo')), co=str(carryVal(r,'color'));
+    if(t.marca && !seen.has(t.marca)){ seen.add(t.marca); if(!lg) lg=logo; if(!co) co=color; }
+    const m=[]; for(let k=0;k<S.nMed;k++) m.push(meds[k]||'');
+    const existingRubro = str(carryVal(r,'etiquetas de rubro'));
+    const autoRubro = ($('optRubro') && $('optRubro').checked) ? (r.r && r.r.rubro ? r.r.rubro : '') : '';
+    const forceRubro = $('recRubro') && $('recRubro').checked;
+    const rubroVal = forceRubro ? (autoRubro || existingRubro) : (existingRubro || autoRubro);
+    return [t.marca,t.interno,t.mf,t.prov,t.nombre].concat(m,[F(r,'cat'),gr.g,gr.n,
+      carryVal(r,'etiquetas'),rubroVal,carryVal(r,'descripcion'),carryVal(r,'uso'),carryVal(r,'recomendaciones'),(str(carryVal(r,'complementos')) || (r.r && r.r.comp ? r.r.comp : '')),img,lg,co,t.control]);
+  });
+  return [headers,...rows];
+}
+
+function download(kind){
+  const isCat=S.mode==='catalog';
+  const aoa=isCat?buildTplAoa():[OUT.names,...OUT.rows];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  if(isCat){
+    const widths=W_HEAD.slice(0,5).concat(Array(S.nMed).fill(26),W_TAIL);
+    ws['!cols']=widths.map(w=>({wch:w}));
+  }
+  const base=(S.fileName||'planilla').replace(/\.[^.]+$/,'');
+  const fname=base+(isCat?'_catalogo_buscador':'_limpio')+'.'+kind;
+  if(kind==='xlsx'){
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,isCat?'Productos':'Hoja1');
+    const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    const blob=new Blob([new Uint8Array(buf)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
+  }else{
+    const csv='\ufeff'+XLSX.utils.sheet_to_csv(ws);
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
+  }
+  $('dlMsg').textContent='✓ Descargado: '+fname; $('dlMsg').className='toast good';
+}
+
+/* ================= EVENTOS ================= */
+$('pick').onclick=e=>{e.stopPropagation();$('file').click();};
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=e=>{if(e.target.files[0]) readFile(e.target.files[0]); e.target.value='';};
+['dragenter','dragover'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over');}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over');}));
+$('drop').ondrop=e=>{if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);};
+
+$('btnSample').onclick=()=>{
+  loadMatrix([SAMPLE_HEADERS,...SAMPLE_ROWS],'muestra_nicholson_sata.xlsx');
+  $('loadMsg').textContent='✓ Ejemplo cargado con datos reales de Nicholson y SATA.'; $('loadMsg').className='toast good';
+};
+
+document.querySelectorAll('.mode-card').forEach(btn=>btn.onclick=()=>{
+  S.mode=btn.dataset.mode;
+  document.querySelectorAll('.mode-card').forEach(b=>b.classList.toggle('active',b===btn));
+  $('viewCatalog').hidden=S.mode!=='catalog';
+  $('viewClean').hidden=S.mode!=='clean';
+  recomputeAll();
+});
+
+// Diccionario visual eventos
+$('addAbbrBtn').onclick=()=>{
+  const k=$('newAbbrK').value.trim().toUpperCase(), v=$('newAbbrV').value.trim().toUpperCase();
+  if(!k||!v) return;
+  dictText=dictText.trim()+'\n'+k+' = '+v;
+  $('newAbbrK').value=''; $('newAbbrV').value='';
+  saveDicts();
+};
+$('addCatBtn').onclick=()=>{
+  const k=$('newCatK').value.trim().toUpperCase(), v=$('newCatV').value.trim();
+  if(!k||!v) return;
+  catsText=catsText.trim()+'\n'+k+' = '+v;
+  $('newCatK').value=''; $('newCatV').value='';
+  saveDicts();
+};
+$('abbrList').onclick=e=>{
+  const b=e.target.closest('[data-del-dict]'); if(!b) return;
+  const lines=dictText.split(/\r?\n/); lines.splice(+b.dataset.delDict,1);
+  dictText=lines.join('\n'); saveDicts();
+};
+$('catList').onclick=e=>{
+  const b=e.target.closest('[data-del-cat]'); if(!b) return;
+  const lines=catsText.split(/\r?\n/); lines.splice(+b.dataset.del_cat,1);
+  catsText=lines.join('\n'); saveDicts();
+};
+$('filterAbbr').oninput=renderVisualDicts;
+$('filterCat').oninput=renderVisualDicts;
+$('toggleRawDict').onclick=()=>$('dictText').hidden=!$('dictText').hidden;
+$('toggleRawCat').onclick=()=>$('catsText').hidden=!$('catsText').hidden;
+$('dictText').oninput=()=>{dictText=$('dictText').value; saveDicts();};
+$('catsText').oninput=()=>{catsText=$('catsText').value; saveDicts();};
+$('dictReset').onclick=()=>{dictText=DEFAULT_DICT; saveDicts();};
+$('catsReset').onclick=()=>{catsText=DEFAULT_CATS; saveDicts();};
+$('addTagBtn').onclick=()=>{
+  const k=$('newTagK').value.trim().toUpperCase(), v=$('newTagV').value.trim();
+  if(!k||!v) return;
+  tagRulesText=tagRulesText.trim()+'\n'+k+' = '+v;
+  $('newTagK').value=''; $('newTagV').value='';
+  saveDicts();
+};
+$('tagList').onclick=e=>{
+  const b=e.target.closest('[data-del-tag]'); if(!b) return;
+  const lines=tagRulesText.split(/\r?\n/); lines.splice(+b.dataset.delTag,1);
+  tagRulesText=lines.join('\n'); saveDicts();
+};
+$('filterTag').oninput=renderVisualDicts;
+$('toggleRawTag').onclick=()=>$('tagsText').hidden=!$('tagsText').hidden;
+$('tagsText').oninput=()=>{tagRulesText=$('tagsText').value; saveDicts();};
+$('tagsReset').onclick=()=>{tagRulesText=DEFAULT_TAG_RULES; saveDicts();};
+$('addCompBtn').onclick=()=>{
+  const k=$('newCompK').value.trim().toUpperCase(), v=$('newCompV').value.trim().toUpperCase();
+  if(!k||!v) return;
+  compRulesText=compRulesText.trim()+'\n'+k+' = '+v;
+  $('newCompK').value=''; $('newCompV').value='';
+  saveDicts();
+};
+$('compList').onclick=e=>{
+  const b=e.target.closest('[data-del-comp]'); if(!b) return;
+  const lines=compRulesText.split(/\r?\n/); lines.splice(+b.dataset.delComp,1);
+  compRulesText=lines.join('\n'); saveDicts();
+};
+$('filterComp').oninput=renderVisualDicts;
+$('toggleRawComp').onclick=()=>$('compsText').hidden=!$('compsText').hidden;
+$('compsText').oninput=()=>{compRulesText=$('compsText').value; saveDicts();};
+$('compsReset').onclick=()=>{compRulesText=DEFAULT_COMP_RULES; saveDicts();};
+
+// Tabla catálogo eventos
+$('tabs').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  S.view=b.dataset.v; S.limit=200;
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderTable();
+};
+$('searchBox').oninput=e=>{S.search=e.target.value; renderTable();};
+$('more').onclick=()=>{S.limit+=300; renderTable();};
+$('tbody').onchange=e=>{
+  const inp=e.target.closest('input[data-f]'); if(!inp) return;
+  const tr=inp.closest('tr'), row=S.rows[+tr.dataset.i];
+  row.ov[inp.dataset.f]=inp.value.trim();
+  recomputeCatalog();
+};
+$('unresChips').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  $('newAbbrK').value=b.dataset.k; $('newAbbrV').focus();
+  $('rulesPanel').open=true; $('rulesPanel').scrollIntoView({behavior:'smooth'});
+};
+
+// Controles catálogo
+['descCol','mfCol','intCol','provCol','caseMode','cuadMode','optClean','optKeepPrefix','optExpand','optAccents','optStripBrand','optMeas','optGroup','optGnSingle','optRubro','recMed','recCat','recRubro','recGrp'].forEach(id=>$(id).onchange=recomputeCatalog);
+['brands','defBrand','minCat'].forEach(id=>$(id).oninput=recomputeCatalog);
+
+// Controles limpieza libre
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-checked')!=='true'; b.setAttribute('aria-checked',on);
+  const card=b.closest('.tool'); card.classList.toggle('on',on); card.querySelector('.tl-body').hidden=!on;
+  runCleanPipeline();
+});
+$('toolList').onchange=e=>{
+  const pk=e.target.closest('.pick');
+  if(pk) TS[pk.dataset.tool].cols=new Set([...pk.querySelectorAll('input:checked')].map(i=>+i.value));
+  if(e.target.dataset.ci!==undefined) colsCfg.inc[e.target.dataset.ci]=e.target.checked;
+  runCleanPipeline();
+};
+$('toolList').oninput=e=>{
+  if(e.target.dataset.cn!==undefined) colsCfg.names[e.target.dataset.cn]=e.target.value;
+  runCleanPipeline();
+};
+
+$('dlXlsx').onclick=()=>download('xlsx');
+$('dlCsv').onclick=()=>download('csv');
+
+// Init
+$('dictText').value=dictText; $('catsText').value=catsText; $('tagsText').value=tagRulesText; $('compsText').value=compRulesText;
+renderVisualDicts();
+</script>
+</body>
+</html>
