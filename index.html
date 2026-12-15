@@ -3,164 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ordenador de Planillas Pro</title>
+<title>Ordenador de Planillas Global Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600display=swap">
 <style>
 :root{
-  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f9fafb; --fg:#111827; --muted:#4b5563; --line:#e5e7eb;
-  --accent:#0f766e; --accent-hover:#0d5f59; --accent-fg:#ffffff; --accent-soft:#ccfbf1; --accent-border:#5eead4;
-  --ok:#15803d; --ok-soft:#dcfce7; --warn:#b45309; --warn-soft:#fef3c7; --bad:#b91c1c; --bad-soft:#fee2e2;
+  color-scheme:dark;
+  --bg:#262626; --surface:#323232; --surface-2:#2b2b2b; --surface-3:#3d3d3d; --input:#1f1f1f;
+  --fg:#d9d9d9; --muted:#a6a6a6; --line:#1a1a1a; --line-2:#505050;
+  --accent:#1473e6; --accent-hover:#2d8cf0; --accent-fg:#ffffff; --accent-text:#6db3f8;
+  --accent-soft:rgba(20,115,230,.18); --accent-border:#2d6fc4;
+  --ok:#5cc47f; --ok-soft:rgba(92,196,127,.16); --warn:#e8b04a; --warn-soft:rgba(232,176,74,.16); --bad:#ef6b63; --bad-soft:rgba(239,107,99,.16);
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --head:'Space Grotesk','Inter',system-ui,sans-serif;
-  --shadow:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-  --radius:10px;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --head:var(--sans);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 2px 6px rgba(0,0,0,.35);
+  --radius:4px;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f172a; --surface:#1e293b; --surface-2:#162032; --fg:#f1f5f9; --muted:#94a3b8; --line:#334155;
-  --accent:#2dd4bf; --accent-hover:#14b8a6; --accent-fg:#042f2e; --accent-soft:#134e4a; --accent-border:#0f766e;
-  --ok:#4ade80; --ok-soft:#14532d; --warn:#fbbf24; --warn-soft:#451a03; --bad:#f87171; --bad-soft:#450a0a;
-  --shadow:0 2px 6px rgba(0,0,0,.3); color-scheme:dark;
-}}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5;margin:0;padding:24px 16px 64px}
-.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#666 #2b2b2b}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:13px;line-height:1.5;margin:0;padding:20px 16px 64px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+/* Iconos monocromáticos */
+.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.lg{width:22px;height:22px}
 
 /* Topbar */
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-h1{font-family:var(--head);font-size:26px;line-height:1.15;margin:0;letter-spacing:-.02em}
-.badge-ver{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;margin-left:8px}
-.lead{color:var(--muted);max-width:68ch;margin-top:6px;font-size:14px}
+h1{font-family:var(--head);font-size:22px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.01em}
+.badge-ver{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent-text);vertical-align:middle;margin-left:8px}
+.lead{color:var(--muted);max-width:74ch;margin:6px 0 0;font-size:13px}
 
-/* Panels */
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+/* Paneles */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .step-title{display:flex;align-items:center;gap:10px}
-.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-family:var(--head);font-weight:700;font-size:13px;flex:none}
-h2{font-family:var(--head);font-size:17px;margin:0;font-weight:700}
-h3{font-family:var(--head);font-size:15px;margin:0;font-weight:700}
-.hint{color:var(--muted);font-size:13px}
+.step-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:3px;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:12px;flex:none}
+h2{font-family:var(--head);font-size:15px;margin:0;font-weight:600}
+h3{font-family:var(--head);font-size:13.5px;margin:0;font-weight:600}
+.hint{color:var(--muted);font-size:12.5px}
+.hint-ico{display:inline-flex;align-items:center;gap:6px}
 
-/* Dropzone */
-.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;cursor:pointer;background:var(--surface-2);transition:.15s}
-.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+/* Zona de carga */
+.drop{border:1px dashed var(--line-2);border-radius:var(--radius);padding:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;cursor:pointer;background:var(--surface-2);transition:.15s}
+.drop:hover,.drop.over,.drop:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
 .drop-left{display:flex;gap:14px;align-items:center}
-.drop-icon{width:42px;height:42px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:700}
+.drop-icon{width:42px;height:42px;border-radius:3px;background:var(--surface-3);color:var(--accent-text);display:grid;place-items:center;border:1px solid var(--line)}
 
-/* Mode Selector Cards */
-.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.mode-card{border:2px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;background:var(--surface-2);transition:.15s;display:flex;flex-direction:column;gap:6px;text-align:left}
-.mode-card:hover{border-color:var(--accent)}
+/* Tarjetas de modo */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mode-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer;background:var(--surface-2);transition:.15s;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;text-align:left;font-weight:400}
+.mode-card:hover:not(:disabled){background:var(--surface-3);border-color:var(--line-2)}
 .mode-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
-.mode-card strong{font-family:var(--head);font-size:15.5px;display:flex;align-items:center;justify-content:space-between}
-.mode-card span{font-size:13px;color:var(--muted)}
-.mode-card.active span{color:var(--fg)}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;color:var(--fg)}
+.mc-title{display:flex;align-items:center;gap:8px}
+.mc-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);padding:2px 8px;border-radius:3px}
+.mc-desc{font-size:12.5px;color:var(--muted)}
+.mode-card.active .mc-desc{color:var(--fg)}
 
-/* Buttons & Inputs */
-button,.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.12s}
-button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+/* Botones e inputs */
+button,.btn{font:inherit;font-size:13px;font-weight:500;border:1px solid #141414;background:#484848;color:var(--fg);padding:6px 12px;border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .12s,border-color .12s,color .12s;line-height:1.2}
+button:hover:not(:disabled){background:#575757;color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.primary{background:var(--accent);border-color:#0b4a9c;color:var(--accent-fg)}
 button.primary:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-fg)}
-button.sm{padding:4px 10px;font-size:12.5px}
-button:disabled{opacity:.45;cursor:not-allowed}
-input[type=text],input[type=number],select,textarea{font:inherit;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:7px 10px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--muted)}
-label.ck{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+button.sm{padding:4px 9px;font-size:12px}
+button.danger:hover:not(:disabled){background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+button.ibtn{padding:0;width:30px;height:30px}
+button:disabled{opacity:.4;cursor:not-allowed}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:13px;color:var(--fg);background:var(--input);border:1px solid #121212;border-radius:3px;padding:6px 9px;width:100%}
+input::placeholder,textarea::placeholder{color:#7d7d7d}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:500;color:var(--muted)}
+label.ck{display:flex;gap:9px;align-items:flex-start;font-size:13px;cursor:pointer}
 label.ck input{margin-top:3px;accent-color:var(--accent);width:15px;height:15px}
 label.ck small{display:block;color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px}
 
-/* Detected brands bar */
-.detect-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:13px}
+/* Marcas detectadas */
+.detect-bar{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--line);font-size:12.5px}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tag{background:var(--surface);border:1px solid var(--accent-border);color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px}
+.tag{background:var(--surface-2);border:1px solid var(--accent-border);color:var(--accent-text);font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px}
+.tag.neutral{background:var(--surface);border-color:var(--line-2);color:var(--fg)}
 
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
-.stat b{display:block;font-family:var(--head);font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+/* Constructor de reglas */
+.rule-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);padding:12px;display:flex;flex-direction:column;gap:12px}
+.rule-card.active-rule{border-color:var(--accent);background:var(--surface)}
+.rule-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rule-badge{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:3px;background:var(--accent-soft);color:var(--accent-text)}
+.rule-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px 14px;align-items:end}
+.rule-preview-box{font-size:12.5px;background:var(--input);border:1px dashed var(--line-2);border-radius:3px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sample-pill{font-family:var(--mono);font-size:11.5px;background:var(--accent-soft);color:var(--accent-text);padding:2px 7px;border-radius:3px}
+
+/* Estadísticas */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:var(--radius);padding:9px 12px;background:var(--surface-2)}
+.stat b{display:block;font-family:var(--head);font-size:20px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
 .stat.good b{color:var(--ok)} .stat.warn b{color:var(--warn)} .stat.bad b{color:var(--bad)}
 
-/* Tabs */
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{padding:6px 12px;font-size:12.5px;border-radius:999px;font-weight:500}
-.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+/* Pestañas de filtro */
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{padding:5px 11px;font-size:12px;background:var(--surface-2);border-color:var(--line)}
+.tabs button:hover:not(:disabled){background:var(--surface-3)}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:#0b4a9c;color:var(--accent-fg)}
 
-/* Tables */
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:540px}
+/* Tablas */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);max-height:540px;background:var(--surface-2)}
 .tablewrap.short{max-height:260px}
-table{border-collapse:collapse;width:100%;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
 table.catalog{min-width:1420px}
-th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);z-index:2;white-space:nowrap}
-td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:hover td{background:var(--surface-2)}
-td.orig{color:var(--muted);max-width:300px;font-size:12.5px}
+th{position:sticky;top:0;background:#262626;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid #000;z-index:2;white-space:nowrap}
+td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--surface-3)}
+td.orig{color:var(--muted);max-width:300px;font-size:12px}
 td.n{color:var(--muted);font-variant-numeric:tabular-nums;width:42px;text-align:center}
-td input{background:transparent;border-color:transparent;padding:5px 7px;border-radius:5px;font-size:13px}
-td input:hover,td input:focus{background:var(--surface);border-color:var(--line)}
-.mono{font-family:var(--mono);font-size:12.5px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+td input{background:transparent;border-color:transparent;padding:4px 6px;border-radius:3px;font-size:12.5px}
+td input:hover,td input:focus{background:var(--input);border-color:#000}
+.mono{font-family:var(--mono);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill .ico{width:13px;height:13px}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
 
-/* Collapsible & Accordions */
-details.box{border:1px solid var(--line);border-radius:8px;background:var(--surface-2);padding:12px 14px}
-details.box>summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+/* Acordeones */
+details.box{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);padding:10px 14px}
+details.box>summary{cursor:pointer;font-weight:600;font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
 details.box>summary::-webkit-details-marker{display:none}
-details.box>summary::after{content:"▾";font-size:14px;color:var(--muted)}
-details.box[open]>summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-details.box[open]>summary::after{content:"▴"}
+.sum-t{display:inline-flex;align-items:center;gap:8px}
+details.box>summary::after{content:"";width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transition:transform .15s}
+details.box[open]>summary::after{transform:rotate(180deg)}
+details.box[open]>summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 
-/* Visual Dictionary Table */
-.dict-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:820px){.dict-grid{grid-template-columns:1fr}}
-.dict-box{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px}
+/* Diccionarios */
+.dict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.dict-box{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px}
+.dict-box>strong{font-weight:600;font-size:13px}
 .dict-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-.dict-list{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px}
-.dict-row{display:grid;grid-template-columns:1fr 1fr 32px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line);font-size:12.5px}
+.dict-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:3px;background:var(--input)}
+.dict-row{display:grid;grid-template-columns:1fr 1fr 32px;gap:8px;align-items:center;padding:4px 8px;border-bottom:1px solid #2a2a2a;font-size:12.5px}
 .dict-row:last-child{border-bottom:none}
-.dict-row code{font-family:var(--mono);font-weight:600;color:var(--accent)}
-.del-btn{padding:2px 6px;border:none;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
-.del-btn:hover{color:var(--bad)}
+.dict-row code{font-family:var(--mono);font-weight:600;color:var(--accent-text)}
+.del-btn{padding:0;width:26px;height:26px;border:none;background:transparent;color:var(--muted)}
+.del-btn:hover:not(:disabled){background:var(--bad-soft);color:var(--bad)}
 
-/* Free tools accordion */
-.toollist{display:flex;flex-direction:column;gap:10px}
-.tool{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+/* Herramientas de limpieza */
+.toollist{display:flex;flex-direction:column;gap:8px}
+.tool{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
 .tool.on{border-color:var(--accent)}
-.tl-head{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
-.tl-body{display:flex;flex-direction:column;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--surface-2)}
+.tl-head{display:flex;gap:12px;align-items:flex-start;padding:11px 14px}
+.tl-body{display:flex;flex-direction:column;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--surface)}
 .tl-body[hidden]{display:none}
-.sw{flex:none;width:44px;height:24px;border-radius:999px;padding:0;position:relative;background:var(--muted);border:none;margin-top:2px;cursor:pointer}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw{flex:none;width:40px;height:22px;border-radius:11px;padding:0;position:relative;background:#5a5a5a;border:1px solid #111;margin-top:2px}
+.sw:hover:not(:disabled){background:#666}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e6e6e6;transition:transform .15s}
 .sw[aria-checked=true]{background:var(--accent)}
-.sw[aria-checked=true]::after{transform:translateX(20px)}
-.pick{border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
-.pick .pl{display:flex;flex-wrap:wrap;gap:6px;max-height:130px;overflow:auto}
-.pick label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
-.pick label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.col{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--surface)}
+.sw[aria-checked=true]:hover:not(:disabled){background:var(--accent-hover)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.pick,.mvpick{border:1px solid var(--line);border-radius:3px;padding:10px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+.pick .pl,.mvpick .pl{display:flex;flex-wrap:wrap;gap:6px;max-height:130px;overflow:auto}
+.pick label,.mvpick label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:12.5px;cursor:pointer;background:var(--surface)}
+.pick label:has(input:checked),.mvpick label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.col{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:5px 6px;background:var(--surface-2)}
+.col input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;flex:none}
+.col button.ibtn{width:26px;height:26px;flex:none}
 
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:999px}
-.toast{font-size:13px;color:var(--muted)} .toast.err{color:var(--bad);font-weight:500} .toast.good{color:var(--ok);font-weight:500}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:3px;gap:5px}
+.chip .ico{width:13px;height:13px}
+.toast{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.toast:empty{display:none}
+.toast.err{color:var(--bad);font-weight:500} .toast.good{color:var(--ok);font-weight:500}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tpl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--surface-2)}
+.tpl-bar .actions{flex-wrap:nowrap;flex:1;justify-content:flex-end;min-width:240px}
+.tpl-card .mc-top .del-btn{flex:none}
+.tpl-card .mc-badge{align-self:flex-start}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h8M8 9h2"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol><symbol id="i-chev-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol><symbol id="i-chev-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol></svg>
 <div class="wrap">
   <header class="topbar">
     <div>
-      <h1>Ordenador de Planillas <span class="badge-ver">v2.10 Inteligente</span></h1>
-      <p class="lead">Sube tu Excel de productos. Detecta automáticamente marcas, códigos pegados, medidas en mm/pulgadas, categorías y grupos de variantes.</p>
+      <h1>Ordenador de Planillas <span class="badge-ver">v3.1 Uso libre</span></h1>
+      <p class="lead">Funciona con cualquier planilla Excel o CSV: catálogos de productos, pagarés, folios, glosas o listados libres. Detecta la estructura automáticamente y te permite crear reglas exactas de extracción indicando columna/celda, palabra o patrón disparador y columna destino.</p>
     </div>
     <div class="actions">
-      <button type="button" class="sm" id="btnSample">Cargar ejemplo de prueba</button>
+      <button type="button" class="sm" id="btnSample" title="Cargar ejemplo de catálogo"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg>Ejemplo Catálogo</button>
+      <button type="button" class="sm" id="btnSamplePagares" title="Cargar ejemplo de pagarés y folios"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg>Ejemplo Pagarés / Folios</button>
     </div>
   </header>
 
@@ -170,18 +206,27 @@ details.box[open]>summary::after{content:"▴"}
       <div class="step-title"><span class="step-num">1</span><h2>Sube tu archivo Excel o CSV</h2></div>
       <span class="hint" id="fileInfo">Ningún archivo cargado</span>
     </div>
-    <div class="drop" id="drop" tabindex="0" role="button">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir o arrastrar archivo Excel o CSV">
       <div class="drop-left">
-        <div class="drop-icon">📄</div>
+        <div class="drop-icon"><svg class="ico lg" aria-hidden="true"><use href="#i-sheet"/></svg></div>
         <div>
           <strong>Haz clic para elegir archivo o arrástralo aquí</strong>
-          <div class="hint">Soporta .xlsx, .xls, .xlsm y .csv (lee automáticamente la hoja con más datos).</div>
+          <div class="hint">Soporta .xlsx, .xls, .xlsm y .csv (detecta automáticamente la hoja, columnas y patrones de texto).</div>
         </div>
       </div>
-      <button class="primary" type="button" id="pick">Seleccionar archivo</button>
+      <button class="primary" type="button" id="pick"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Seleccionar archivo</button>
       <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv" hidden>
     </div>
     <div class="toast" id="loadMsg"></div>
+
+    <div class="detect-bar" id="autoScanBar">
+      <div>
+        <strong>Detección automática de estructura:</strong>
+        <span class="tag-list" id="detectedSummary" style="display:inline-flex;margin-left:6px"><span class="hint">Sube un archivo para escanear columnas, marcas, medidas, folios y glosas...</span></span>
+      </div>
+      <div class="actions" id="quickPresetActions"></div>
+    </div>
+
     <div id="rawWrap" hidden>
       <div class="panel-head" style="margin-bottom:6px">
         <span class="hint">Vista previa de tu archivo original (primeras 5 filas):</span>
@@ -193,36 +238,44 @@ details.box[open]>summary::after{content:"▴"}
   <!-- PASO 2: MODO DE TRABAJO -->
   <section class="panel">
     <div class="panel-head">
-      <div class="step-title"><span class="step-num">2</span><h2>¿Qué necesitas hacer con esta planilla?</h2></div>
+      <div class="step-title"><span class="step-num">2</span><h2>Elige cómo trabajar</h2></div>
     </div>
-    <div class="mode-grid">
-      <button type="button" class="mode-card active" id="modeCatalog" data-mode="catalog">
-        <strong>🛒 Preparar Catálogo para Buscador <span>✓ Recomendado</span></strong>
-        <span>Genera la plantilla de 20+ columnas: extrae códigos del proveedor (incluso pegados a la medida), limpia textos, calcula medidas (mm, pulgadas, encastres) y agrupa variantes.</span>
+    <div class="mode-grid" id="modeGrid">
+      <button type="button" class="mode-card active" id="modeFree" data-mode="free">
+        <span class="mc-top"><span class="mc-title"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Uso libre</span><span class="mc-badge">Cualquier planilla</span></span>
+        <span class="mc-desc">Todas las herramientas en un solo lugar: extraer datos a columnas con reglas, limpiar, mover, unir o dividir columnas, quitar duplicados y ordenar. Sirve para cualquier tipo de planilla.</span>
       </button>
-      <button type="button" class="mode-card" id="modeClean" data-mode="clean">
-        <strong>🧹 Limpieza Libre de Excel <span>Herramientas sueltas</span></strong>
-        <span>Conserva tus columnas originales y aplica solo lo que necesites: quitar vacíos, limpiar espacios, reemplazar palabras, quitar duplicados u ordenar.</span>
+      <button type="button" class="mode-card" id="modeCatalog" data-mode="catalog">
+        <span class="mc-top"><span class="mc-title"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Plantilla: Catálogo para buscador</span><span class="mc-badge">Plantilla</span></span>
+        <span class="mc-desc">Deja la <code>Descripcion</code> original, extrae códigos del proveedor, arma <code>nombre_grupo</code>, calcula medidas y categorías y agrupa variantes.</span>
       </button>
+    </div>
+    <div class="tpl-bar">
+      <span class="hint hint-ico"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>Guarda tu configuración actual (herramientas, reglas y ajustes) como plantilla para reutilizarla en otra planilla parecida.</span>
+      <div class="actions">
+        <input type="text" id="tplName" placeholder="Nombre de la plantilla" style="max-width:280px">
+        <button type="button" class="primary ibtn" id="tplSave" title="Guardar como plantilla" aria-label="Guardar como plantilla"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg></button>
+      </div>
+      <div class="toast" id="tplMsg" style="flex-basis:100%"></div>
     </div>
 
     <!-- VISTA MODO CATÁLOGO -->
-    <div id="viewCatalog" style="display:flex;flex-direction:column;gap:16px">
+    <div id="viewCatalog" hidden style="display:flex;flex-direction:column;gap:16px">
       <div class="detect-bar" id="brandBar">
-        <div>
-          <strong>Marcas detectadas en el archivo:</strong>
-          <span class="tag-list" id="detectedTags" style="display:inline-flex;margin-left:6px"><span class="hint">Sube un archivo para detectar...</span></span>
-        </div>
-        <div class="actions">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <strong>Marcas detectadas en el archivo:</strong>
+            <span class="tag-list" id="detectedTags" style="display:inline-flex;margin-left:6px"><span class="hint">Sube un archivo para detectar...</span></span>
+          </div>
           <label style="font-size:12.5px;display:flex;align-items:center;gap:6px">
             Marca principal por defecto:
-            <input type="text" id="defBrand" value="SATA" style="width:130px;padding:4px 8px;background:var(--surface)">
+            <input type="text" id="defBrand" value="" placeholder="Opcional" style="width:130px;padding:4px 8px;background:var(--surface)">
           </label>
         </div>
       </div>
 
       <details class="box" id="advCatalog">
-        <summary>⚙️ Ajustes finos de columnas, marcas y reglas (opcional)</summary>
+        <summary><span class="sum-t"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Ajustes finos de columnas, marcas y reglas (opcional)</span></summary>
         <div style="display:flex;flex-direction:column;gap:16px">
           <div class="grid">
             <label class="f">Columna Descripción<select id="descCol"></select></label>
@@ -232,7 +285,7 @@ details.box[open]>summary::after{content:"▴"}
           </div>
           <div class="grid">
             <label class="f">Lista de marcas conocidas (separadas por coma)
-              <input type="text" id="brands" value="SATA, NICHOLSON, LUFKIN, TRAMONTINA, DIAGER, RHODIUS, MAKITA, SILIMAX, SAFEMAX, WELDMAX, L&W, GLADIATOR, ENERGY, HARDE, SMARTOOLS, CRESCENT, DOLEX, INDIA, WELLER, STANLEY">
+              <input type="text" id="brands" value="" placeholder="Opcional: MARCA1, MARCA2 (se detectan solas)">
             </label>
             <label class="f">Símbolo [ ] en herramientas
               <select id="cuadMode">
@@ -241,26 +294,30 @@ details.box[open]>summary::after{content:"▴"}
                 <option value="keep">Dejar igual</option>
               </select>
             </label>
-            <label class="f">Formato de texto del nombre
+            <label class="f">Formato de texto de nombre_grupo
               <select id="caseMode">
+                <option value="title">Todas las Palabras Capitalizadas</option>
                 <option value="upper">MAYÚSCULAS</option>
                 <option value="sentence">Solo primera letra en mayúscula</option>
-                <option value="title">Todas las Palabras Capitalizadas</option>
                 <option value="lower">minúsculas</option>
               </select>
+            </label>
+            <label class="f">Palabras a omitir en nombre_grupo (separadas por coma)
+              <input type="text" id="gnOmit" value="MF" placeholder="Ej: MF, KIT">
             </label>
             <label class="f">Mínimo productos por categoría
               <input type="number" id="minCat" value="3" min="1" max="50">
             </label>
           </div>
           <div class="grid">
-            <label class="ck"><input type="checkbox" id="optClean" checked><span>Quitar código del final del nombre</span></label>
+            <label class="ck"><input type="checkbox" id="optClean"><span>Limpiar la columna Descripción (quita el código del final, expande abreviaturas, corrige tildes). Desmarcado = texto original tal cual</span></label>
             <label class="ck"><input type="checkbox" id="optExpand" checked><span>Expandir abreviaturas (C/M, S/M, PTA...)</span></label>
             <label class="ck"><input type="checkbox" id="optAccents" checked><span>Corregir tildes (NEUMATICA → NEUMÁTICA)</span></label>
             <label class="ck"><input type="checkbox" id="optMeas" checked><span>Calcular medidas automáticamente</span></label>
             <label class="ck"><input type="checkbox" id="optGroup" checked><span>Agrupar variantes por medida</span></label>
             <label class="ck"><input type="checkbox" id="optStripBrand"><span>Quitar marcas del nombre limpio</span></label>
             <label class="ck"><input type="checkbox" id="optKeepPrefix"><span>Mantener prefijo marca en código numérico</span></label>
+            <label class="ck"><input type="checkbox" id="optGnCode"><span>Incluir el código del proveedor al final de nombre_grupo</span></label>
             <label class="ck"><input type="checkbox" id="optGnSingle"><span>Poner nombre de grupo incluso sin variantes</span></label>
             <label class="ck"><input type="checkbox" id="optRubro" checked><span>Completar etiquetas de rubro automáticamente</span></label>
             <label class="ck"><input type="checkbox" id="optInstr"><span>Incluir hoja «Instrucciones» al descargar</span></label>
@@ -284,12 +341,12 @@ details.box[open]>summary::after{content:"▴"}
 
       <div class="panel-head">
         <div class="tabs" id="tabs">
-          <button type="button" data-v="all" aria-pressed="true">Todas</button>
-          <button type="button" data-v="none" aria-pressed="false">⚠️ Sin código</button>
-          <button type="button" data-v="diff" aria-pressed="false" title="Filas donde el código extraído no coincide con el final del Código MF">🔍 Revisar Cód. vs MF</button>
-          <button type="button" data-v="nomeas" aria-pressed="false">📏 Sin medida</button>
-          <button type="button" data-v="otros" aria-pressed="false">📦 Categoría Otros</button>
-          <button type="button" data-v="ctl" aria-pressed="false">❗ Revisar obligatorios</button>
+          <button type="button" data-v="all" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Todas</button>
+          <button type="button" data-v="none" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-alert-triangle"/></svg>Sin código</button>
+          <button type="button" data-v="diff" aria-pressed="false" title="Filas donde el código extraído no coincide con el final del Código MF"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Revisar Cód. vs MF</button>
+          <button type="button" data-v="nomeas" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg>Sin medida</button>
+          <button type="button" data-v="otros" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg>Categoría Otros</button>
+          <button type="button" data-v="ctl" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-alert-circle"/></svg>Revisar obligatorios</button>
         </div>
         <input type="text" id="searchBox" placeholder="Filtrar en la tabla por texto o código..." style="max-width:280px">
       </div>
@@ -301,13 +358,13 @@ details.box[open]>summary::after{content:"▴"}
               <th>#</th>
               <th>Descripción original</th>
               <th>Marca</th>
-              <th>Nombre limpio (editable)</th>
+              <th>Descripción (editable)</th>
               <th>Cód. Proveedor</th>
               <th>Categoría</th>
               <th>Medida 1</th>
               <th>Medida 2</th>
               <th>Más medidas</th>
-              <th>Grupo</th>
+              <th>Grupo / Nombre grupo</th>
               <th>Estado</th>
             </tr>
           </thead>
@@ -316,10 +373,10 @@ details.box[open]>summary::after{content:"▴"}
       </div>
       <div class="actions" style="justify-content:space-between">
         <div class="actions">
-          <button type="button" id="more" hidden>Mostrar 300 filas más</button>
+          <button type="button" id="more" hidden><svg class="ico" aria-hidden="true"><use href="#i-chev-down"/></svg>Mostrar 300 filas más</button>
           <span class="hint" id="shown"></span>
         </div>
-        <span class="hint">💡 Haz clic en cualquier celda para corregirla a mano antes de exportar.</span>
+        <span class="hint hint-ico"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Haz clic en cualquier celda para corregirla a mano antes de exportar.</span>
       </div>
 
       <div id="unres" hidden>
@@ -330,9 +387,31 @@ details.box[open]>summary::after{content:"▴"}
     </div>
 
     <!-- VISTA MODO LIMPIEZA LIBRE -->
-    <div id="viewClean" hidden style="display:flex;flex-direction:column;gap:12px">
-      <p class="hint">Enciende solo las herramientas que quieras aplicar sobre tu planilla original:</p>
+    <div id="viewClean" style="display:flex;flex-direction:column;gap:12px">
+      <p class="hint">Enciende solo las herramientas que necesites; se aplican en orden, de arriba hacia abajo, sobre tu planilla original:</p>
       <div class="toollist" id="toolList">
+        <section class="tool" data-id="extract">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_extract" aria-label="Activar herramienta"></button>
+            <div><h3>Extraer datos a columnas por reglas</h3><p class="hint">Indica de qué columna sacar un dato (después o antes de una palabra, antes de un número, entre marcas, folio, glosa, medidas…) y en qué columna nueva dejarlo.</p></div></div>
+          <div class="tl-body" hidden>
+            <div class="actions">
+              <button type="button" class="sm" id="presetAfter"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Después de una palabra</button>
+              <button type="button" class="sm" id="presetBeforeNum"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Antes de un número</button>
+              <button type="button" class="sm" id="presetFolio"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Folio / N°</button>
+              <button type="button" class="sm" id="presetGlosa"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Glosa</button>
+              <button type="button" class="sm" id="presetMedidas"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Medidas</button>
+              <button type="button" class="primary sm" id="addGlobalRuleBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Nueva regla</button>
+            </div>
+            <div id="globalRulesList" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="grid">
+              <label class="ck"><input type="checkbox" id="g_keepOriginal" checked><span>Conservar todas las columnas originales de la planilla</span></label>
+              <label class="ck"><input type="checkbox" id="g_removeExtracted"><span>Quitar el texto extraído de la columna origen</span></label>
+              <label class="ck"><input type="checkbox" id="g_cleanSpaces" checked><span>Limpiar espacios y signos sobrantes del texto que queda en el origen</span></label>
+            </div>
+            <div class="toast" id="res_extract"></div>
+          </div>
+        </section>
+
         <section class="tool" data-id="empty">
           <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_empty"></button>
             <div><h3>Quitar filas y columnas vacías</h3><p class="hint">Elimina filas o columnas completamente en blanco.</p></div></div>
@@ -389,11 +468,25 @@ details.box[open]>summary::after{content:"▴"}
             <div class="grid">
               <label class="f">Columna descripción<select id="c_src" data-colsel></select></label>
               <label class="f">Nombre columna nueva<input type="text" id="c_name" value="Código Proveedor"></label>
-              <label class="f">Marcas (separadas por coma)<input type="text" id="c_brands" value="SATA, NICHOLSON, LUFKIN, TRAMONTINA, DIAGER, RHODIUS, MAKITA, SILIMAX, SAFEMAX, WELDMAX, L&W, GLADIATOR, ENERGY, HARDE, SMARTOOLS, CRESCENT, DOLEX, INDIA, WELLER, STANLEY"></label>
+              <label class="f">Marcas (separadas por coma)<input type="text" id="c_brands" value="" placeholder="Opcional: MARCA1, MARCA2"></label>
             </div>
             <label class="ck"><input type="checkbox" id="c_remove" checked><span>Quitar código de la descripción original</span></label>
             <label class="ck"><input type="checkbox" id="c_prefix"><span>Conservar marca delante de códigos numéricos</span></label>
             <div class="toast" id="res_code"></div>
+          </div>
+        </section>
+
+        <section class="tool" data-id="move">
+          <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_move" aria-label="Activar herramienta"></button>
+            <div><h3>Mover, unir o dividir columnas</h3><p class="hint">Pasa el contenido de una columna a otra, junta varias columnas en una o separa una columna en varias.</p></div></div>
+          <div class="tl-body" hidden>
+            <div id="moveRules" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="actions">
+              <button type="button" class="sm" id="mvAddMove"><svg class="ico" aria-hidden="true"><use href="#i-move"/></svg>Mover / copiar</button>
+              <button type="button" class="sm" id="mvAddJoin"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Unir columnas</button>
+              <button type="button" class="sm" id="mvAddSplit"><svg class="ico" aria-hidden="true"><use href="#i-split"/></svg>Dividir columna</button>
+            </div>
+            <div class="toast" id="res_move"></div>
           </div>
         </section>
 
@@ -437,20 +530,20 @@ details.box[open]>summary::after{content:"▴"}
 
     <!-- DICCIONARIO VISUAL -->
     <details class="box" id="rulesPanel">
-      <summary>📖 Diccionario visual de abreviaturas y categorías (se guarda automáticamente)</summary>
-      <div class="dict-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <summary><span class="sum-t"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Diccionario visual de abreviaturas y categorías (se guarda automáticamente)</span></summary>
+      <div class="dict-grid">
         <div class="dict-box">
           <strong>Abreviaturas y reemplazos</strong>
           <div class="dict-add">
             <input type="text" id="newAbbrK" placeholder="Abrev. (ej: C/M)">
             <input type="text" id="newAbbrV" placeholder="Significado (ej: CON MANGO)">
-            <button type="button" class="primary sm" id="addAbbrBtn">+ Agregar</button>
+            <button type="button" class="primary ibtn" id="addAbbrBtn" title="Agregar" aria-label="Agregar"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
           </div>
           <input type="text" id="filterAbbr" placeholder="Buscar abreviatura...">
           <div class="dict-list" id="abbrList"></div>
           <div class="actions" style="justify-content:space-between">
-            <button type="button" class="sm" id="dictReset">Restaurar fábrica</button>
-            <button type="button" class="sm" id="toggleRawDict">Editar como texto plano</button>
+            <button type="button" class="ibtn" id="dictReset" title="Restaurar fábrica" aria-label="Restaurar fábrica"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg></button>
+            <button type="button" class="ibtn" id="toggleRawDict" title="Editar como texto plano" aria-label="Editar como texto plano"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></button>
           </div>
           <textarea id="dictText" rows="6" class="mono" hidden></textarea>
         </div>
@@ -460,13 +553,13 @@ details.box[open]>summary::after{content:"▴"}
           <div class="dict-add">
             <input type="text" id="newCatK" placeholder="Palabra o ~contiene">
             <input type="text" id="newCatV" placeholder="Categoría (ej: Alicates y Tenazas)">
-            <button type="button" class="primary sm" id="addCatBtn">+ Agregar</button>
+            <button type="button" class="primary ibtn" id="addCatBtn" title="Agregar" aria-label="Agregar"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
           </div>
           <input type="text" id="filterCat" placeholder="Buscar regla de categoría...">
           <div class="dict-list" id="catList"></div>
           <div class="actions" style="justify-content:space-between">
-            <button type="button" class="sm" id="catsReset">Restaurar fábrica</button>
-            <button type="button" class="sm" id="toggleRawCat">Editar como texto plano</button>
+            <button type="button" class="ibtn" id="catsReset" title="Restaurar fábrica" aria-label="Restaurar fábrica"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg></button>
+            <button type="button" class="ibtn" id="toggleRawCat" title="Editar como texto plano" aria-label="Editar como texto plano"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></button>
           </div>
           <textarea id="catsText" rows="6" class="mono" hidden></textarea>
         </div>
@@ -476,13 +569,13 @@ details.box[open]>summary::after{content:"▴"}
           <div class="dict-add">
             <input type="text" id="newTagK" placeholder="Palabra (ej: DADO)">
             <input type="text" id="newTagV" placeholder="Etiqueta=color (ej: automotriz=cafe)">
-            <button type="button" class="primary sm" id="addTagBtn">+ Agregar</button>
+            <button type="button" class="primary ibtn" id="addTagBtn" title="Agregar" aria-label="Agregar"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
           </div>
           <input type="text" id="filterTag" placeholder="Buscar palabra o etiqueta...">
           <div class="dict-list" id="tagList"></div>
           <div class="actions" style="justify-content:space-between">
-            <button type="button" class="sm" id="tagsReset">Restaurar fábrica</button>
-            <button type="button" class="sm" id="toggleRawTag">Editar como texto plano</button>
+            <button type="button" class="ibtn" id="tagsReset" title="Restaurar fábrica" aria-label="Restaurar fábrica"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg></button>
+            <button type="button" class="ibtn" id="toggleRawTag" title="Editar como texto plano" aria-label="Editar como texto plano"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></button>
           </div>
           <textarea id="tagsText" rows="6" class="mono" hidden></textarea>
         </div>
@@ -492,13 +585,13 @@ details.box[open]>summary::after{content:"▴"}
           <div class="dict-add">
             <input type="text" id="newCompK" placeholder="Producto (ej: ALICATE)">
             <input type="text" id="newCompV" placeholder="Relacionados (ej: BOLSO, MALETA, CARRO)">
-            <button type="button" class="primary sm" id="addCompBtn">+ Agregar</button>
+            <button type="button" class="primary ibtn" id="addCompBtn" title="Agregar" aria-label="Agregar"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
           </div>
           <input type="text" id="filterComp" placeholder="Buscar producto o complemento...">
           <div class="dict-list" id="compList"></div>
           <div class="actions" style="justify-content:space-between">
-            <button type="button" class="sm" id="compsReset">Restaurar fábrica</button>
-            <button type="button" class="sm" id="toggleRawComp">Editar como texto plano</button>
+            <button type="button" class="ibtn" id="compsReset" title="Restaurar fábrica" aria-label="Restaurar fábrica"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg></button>
+            <button type="button" class="ibtn" id="toggleRawComp" title="Editar como texto plano" aria-label="Editar como texto plano"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></button>
           </div>
           <textarea id="compsText" rows="6" class="mono" hidden></textarea>
         </div>
@@ -513,8 +606,8 @@ details.box[open]>summary::after{content:"▴"}
       <span class="hint" id="outInfo"></span>
     </div>
     <div class="actions">
-      <button type="button" class="primary" id="dlXlsx" disabled>⬇️ Descargar Excel (.xlsx)</button>
-      <button type="button" id="dlCsv" disabled>Descargar CSV (UTF-8)</button>
+      <button type="button" class="primary" id="dlXlsx" disabled><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Descargar Excel (.xlsx)</button>
+      <button type="button" id="dlCsv" disabled><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Descargar CSV (UTF-8)</button>
       <span class="toast" id="dlMsg"></span>
     </div>
   </section>
@@ -525,6 +618,7 @@ details.box[open]>summary::after{content:"▴"}
 /* ================= DICCIONARIOS BASE ================= */
 const DEFAULT_DICT = `P/ = PARA
 C/ = CON
+S/ = SIN
 T/ = TIPO
 M/ = MANGO
 E/ = EXTRA
@@ -634,110 +728,11 @@ PROF, PRO, INDUSTRIAL, HEAVY, DUTY, ALTO APALANCAMIENTO, BIMETAL, SDS, VDE, AISL
 DESTORNILLADOR, ATORNILLADOR, CUCHILLO, CARTONERO, TIJERA, BROCHA, RODILLO, ESPATULA = hogar=azul
 CARRO, BOLSO, MOCHILA, CAJA, MALETA, ORGANIZADOR, ESTUCHE, GUANTE, CASCO, LENTE = uso general=celeste`;
 
-function parseTagRules(text){
-  const contains=[], words=new Map();
-  for(const line of String(text||'').split(/\r?\n/)){
-    const t=line.trim(); if(!t||t[0]==='#') continue;
-    const i=t.indexOf('='); if(i<1) continue;
-    const tagVal=t.slice(i+1).trim(); if(!tagVal) continue;
-    const left=t.slice(0,i).trim();
-    if(left[0]==='~'){ const k=left.slice(1).trim().toUpperCase(); if(k) contains.push([k,tagVal]); }
-    else for(const k of left.split(',')){
-      const kk=k.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      if(kk){
-        if(kk.includes(' ')) contains.push([kk,tagVal]);
-        else words.set(kk,tagVal);
-      }
-    }
-  }
-  return {contains, words};
-}
-
 const DEFAULT_COMP_RULES = `# Producto o término = ProductoComplemento1, ProductoComplemento2 (separa los códigos resultantes con |)
 ALICATE = BOLSO, MALETA, CARRO
 CUCHILLO CARTONERO = HOJA, REPUESTO
 SIERRA COPA = ARBOL, SOPORTE, BROCA
 DADO = CHICHARRA, EXTENSION, BARROTE`;
-
-function parseCompRules(text){
-  const contains=[], words=new Map();
-  for(const line of String(text||'').split(/\r?\n/)){
-    const t=line.trim(); if(!t||t[0]==='#') continue;
-    const i=t.indexOf('='); if(i<1) continue;
-    const targets=t.slice(i+1).split(',').map(x=>x.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')).filter(Boolean);
-    if(!targets.length) continue;
-    const left=t.slice(0,i).trim();
-    if(left[0]==='~'){
-      const k=left.slice(1).trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      if(k) contains.push([k,targets]);
-    } else {
-      for(const k of left.split(',')){
-        const kk=k.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-        if(kk){
-          if(kk.includes(' ')) contains.push([kk,targets]);
-          else words.set(kk,targets);
-        }
-      }
-    }
-  }
-  return {contains, words};
-}
-
-function matchesTargetTerms(itemNormText, targetTerms){
-  const toks = itemNormText.match(/\p{L}+/gu) || [];
-  const stems = new Set(toks.map(w=>w.replace(/(ES|S)$/,'')).filter(w=>w.length>=3));
-  for(const term of targetTerms){
-    if(new RegExp('(?<![\\p{L}])'+escRe(term)+'(?![\\p{L}])','u').test(itemNormText)) return true;
-    const tStem = term.replace(/(ES|S)$/,'');
-    if(tStem.length>=3 && stems.has(tStem)) return true;
-  }
-  return false;
-}
-
-function computeComplementos(itemsMeta, compRulesObj){
-  if(!compRulesObj || (!compRulesObj.contains.length && !compRulesObj.words.size)) {
-    return itemsMeta.map(()=>'');
-  }
-  const normTexts = itemsMeta.map(it => (' ' + String(it.nameUp||'') + ' ' + String(it.cat||'') + ' ').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
-  const codes = itemsMeta.map(it => String(it.code||'').trim());
-
-  return itemsMeta.map((it, idx) => {
-    const txt = normTexts[idx];
-    const matchedTargets = [];
-    const addTargets = (arr) => {
-      for(const t of arr) if(!matchedTargets.includes(t)) matchedTargets.push(t);
-    };
-
-    for(const [phrase, targets] of compRulesObj.contains){
-      if(new RegExp('(?<![\\p{L}])'+escRe(phrase)+'(?![\\p{L}])','u').test(txt)) addTargets(targets);
-    }
-    const toks = txt.match(/\p{L}+/gu) || [];
-    for(const tok of toks){
-      if(compRulesObj.words.has(tok)) addTargets(compRulesObj.words.get(tok));
-      else {
-        const st = tok.replace(/(ES|S)$/,'');
-        if(st.length>=3){
-          for(const [wk, wv] of compRulesObj.words.entries()){
-            if(wk.replace(/(ES|S)$/,'')===st) addTargets(wv);
-          }
-        }
-      }
-    }
-
-    if(!matchedTargets.length) return '';
-
-    const relatedCodes = [];
-    for(let j=0; j<itemsMeta.length; j++){
-      if(j===idx) continue;
-      const c = codes[j];
-      if(!c || relatedCodes.includes(c)) continue;
-      if(matchesTargetTerms(normTexts[j], matchedTargets)){
-        relatedCodes.push(c);
-      }
-    }
-    return relatedCodes.join('|');
-  });
-}
 
 const DEFAULT_CATS = `# === CATEGORÍAS MAESTRAS (Nombre de la Categoría) ===
 ~SIERRA COPA = Sierras Copa y Accesorios
@@ -769,6 +764,9 @@ const ACCENTS_RAW = `NEUMATICA=NEUMÁTICA,NEUMATICO=NEUMÁTICO,NEUMATICOS=NEUMÁ
 
 /* ================= UTILIDADES Y PARSERS ================= */
 const $=id=>document.getElementById(id);
+const ICO=(n,c)=>`<svg class="ico${c?' '+c:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function setToast(el,msg,cls){ el.className='toast'+(cls?' '+cls:''); el.innerHTML=(cls==='good'?ICO('check'):cls==='err'?ICO('alert-circle'):'')+'<span>'+esc(msg)+'</span>'; }
+const debounce=(fn,ms)=>{let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a),ms);};};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const str=v=>v==null?'':String(v).trim();
@@ -802,12 +800,221 @@ function parseCats(text){
   return {contains, first};
 }
 
+function parseTagRules(text){
+  const contains=[], words=new Map();
+  for(const line of String(text||'').split(/\r?\n/)){
+    const t=line.trim(); if(!t||t[0]==='#') continue;
+    const i=t.indexOf('='); if(i<1) continue;
+    const tagVal=t.slice(i+1).trim(); if(!tagVal) continue;
+    const left=t.slice(0,i).trim();
+    if(left[0]==='~'){ const k=left.slice(1).trim().toUpperCase(); if(k) contains.push([k,tagVal]); }
+    else for(const k of left.split(',')){
+      const kk=k.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(kk){
+        if(kk.includes(' ')) contains.push([kk,tagVal]);
+        else words.set(kk,tagVal);
+      }
+    }
+  }
+  return {contains, words};
+}
+
+function parseCompRules(text){
+  const contains=[], words=new Map();
+  for(const line of String(text||'').split(/\r?\n/)){
+    const t=line.trim(); if(!t||t[0]==='#') continue;
+    const i=t.indexOf('='); if(i<1) continue;
+    const targets=t.slice(i+1).split(',').map(x=>x.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')).filter(Boolean);
+    if(!targets.length) continue;
+    const left=t.slice(0,i).trim();
+    if(left[0]==='~'){
+      const k=left.slice(1).trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(k) contains.push([k,targets]);
+    } else {
+      for(const k of left.split(',')){
+        const kk=k.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        if(kk){
+          if(kk.includes(' ')) contains.push([kk,targets]);
+          else words.set(kk,targets);
+        }
+      }
+    }
+  }
+  return {contains, words};
+}
+
+/* ================= MOTOR DE EXTRACCIÓN GLOBAL POR REGLAS ================= */
+const RULE_TYPES = [
+  { id: 'after_keyword', label: 'Texto / código después de palabra o marca (ej: después de "REF")' },
+  { id: 'before_keyword', label: 'Texto antes de palabra o marca' },
+  { id: 'before_number', label: 'Texto antes del primer número (ej: LIMA TRIANGULAR C/MANGO … 6")' },
+  { id: 'between_markers', label: 'Texto entre dos marcadores (ej: entre "GLOSA:" y "/")' },
+  { id: 'folio_number', label: 'Folio / N° / Documento (ej: Folio 12345, N° 0098, #456)' },
+  { id: 'glosa_text', label: 'Glosa / Detalle / Concepto (ej: Glosa: ... o texto principal)' },
+  { id: 'measures_all', label: 'Medidas (mm, pulgadas ", encastres, dimensiones, rangos)' },
+  { id: 'regex_custom', label: 'Patrón personalizado / Expresión regular' }
+];
+
+function extractMeasuresText(text){
+  const s = ' ' + String(text||'').toUpperCase() + ' ';
+  const found = [];
+  const add = v => { const c = String(v||'').trim(); if(c && !found.some(f=>f.includes(c))) found.push(c); };
+
+  const dual = s.match(/\(\s*\d+(?:[.,]\d+)?\s*MM\s*-\s*\d+(?:[.,\/]\d+)?\s*"\s*\)/g) || [];
+  dual.forEach(add);
+
+  const dimsUnits = s.match(/\d+(?:[.,]\d+)?\s*(?:MM|CM|M)\s*[xX*]\s*\d+(?:[.,]\d+)?\s*(?:MM|CM|M)?(?![A-Z0-9])/g) || [];
+  dimsUnits.forEach(add);
+
+  const dims = s.match(/(?:^|[\s:(])(?:\d+(?:[.,\/]\d+)?\s*"?\s*[xX*]\s*)+\d+(?:[.,\/]\d+)?\s*(?:"|MM|CM|M|MTS)?(?=$|[\s,);\]])/g) || [];
+  dims.forEach(d => add(d.trim()));
+
+  const inches = s.match(/(?:\d+\s+)?\d+\/\d+\s*"|\d+(?:[.,]\d+)?\s*"/g) || [];
+  inches.forEach(add);
+
+  const metrics = s.match(/\b\d+(?:[.,]\d+)?\s*(?:MM|CM|ML|LT|LTS|KG|GR|GRS|V|VOLTS?|W|WATTS?|HP|PSI|BAR|NM|RPM)\b/gi) || [];
+  metrics.forEach(add);
+
+  return found.join(' | ');
+}
+
+function applySingleExtractionRule(rawVal, rule){
+  const r = applySingleExtractionRuleRaw(rawVal, rule);
+  if(r.extracted && rule.textCase && rule.textCase !== 'none') r.extracted = applyCase(r.extracted, rule.textCase, new Set());
+  return r;
+}
+function applySingleExtractionRuleRaw(rawVal, rule){
+  const text = String(rawVal == null ? '' : rawVal);
+  if(!text.trim()) return { extracted: '', remaining: text };
+
+  const kw = String(rule.keyword || '').trim();
+  const kw2 = String(rule.keyword2 || '').trim();
+  const cs = !!rule.caseSensitive;
+  const flags = cs ? '' : 'i';
+
+  if(rule.type === 'after_keyword'){
+    if(!kw) return { extracted: '', remaining: text };
+    if(rule.takeMode !== 'rest'){
+      const reW = new RegExp('(?:^|[\\s\\-:/("])' + escRe(kw) + '[\\s:\\-#=]*([^\\s|;,]+)', flags);
+      const mw = text.match(reW);
+      if(mw){
+        const val = mw[1].replace(/[)\]"'.]+$/,'').trim();
+        const rem = (text.slice(0, mw.index) + ' ' + text.slice(mw.index + mw[0].length)).replace(/\s{2,}/g,' ').replace(/[\s\-:/]+$/,'').trim();
+        return { extracted: val, remaining: rem };
+      }
+      return { extracted: '', remaining: text };
+    }
+    const re = new RegExp('(?:^|[\\s\\-:/("])' + escRe(kw) + '[\\s:\\-#=]*([^\\r\\n]+)$', flags);
+    const m = text.match(re);
+    if(m){
+      const val = m[1].trim().replace(/^[\s\-:/]+|[\s\-:/]+$/g,'');
+      const rem = text.slice(0, m.index).replace(/[\s\-:/]+$/,'').trim();
+      return { extracted: val, remaining: rem };
+    }
+    return { extracted: '', remaining: text };
+  }
+
+  if(rule.type === 'before_keyword'){
+    if(!kw) return { extracted: '', remaining: text };
+    const re = new RegExp(escRe(kw), flags);
+    const m = text.match(re);
+    if(m){
+      const val = text.slice(0, m.index).replace(/[\s\-:/]+$/,'').trim();
+      const rem = text.slice(m.index).trim();
+      return { extracted: val, remaining: rem };
+    }
+    return { extracted: '', remaining: text };
+  }
+
+  if(rule.type === 'before_number'){
+    const m = text.match(/(?<![\p{L}])\d/u);
+    if(!m) return { extracted: text.trim(), remaining: '' };
+    const val = text.slice(0, m.index)
+      .replace(/(?:\s+(?:[xX*]|N[°º]|NRO\.?|NUM(?:ERO)?\.?|#))+\s*$/i, '')
+      .replace(/[\s\-–:\/(\[,.;|"'“”]+$/, '')
+      .trim();
+    return { extracted: val, remaining: text.slice(m.index).trim() };
+  }
+
+  if(rule.type === 'between_markers'){
+    if(!kw) return { extracted: '', remaining: text };
+    const startRe = new RegExp(escRe(kw), flags);
+    const sm = text.match(startRe);
+    if(!sm) return { extracted: '', remaining: text };
+    const afterStart = text.slice(sm.index + sm[0].length);
+    let val = afterStart, endIdx = text.length;
+    if(kw2){
+      const endRe = new RegExp(escRe(kw2), flags);
+      const em = afterStart.match(endRe);
+      if(em){
+        val = afterStart.slice(0, em.index);
+        endIdx = sm.index + sm[0].length + em.index + em[0].length;
+      }
+    }
+    val = val.trim().replace(/^[\s:\-]+|[\s:\-]+$/g,'');
+    const rem = (text.slice(0, sm.index) + ' ' + text.slice(endIdx)).replace(/\s+/g,' ').trim();
+    return { extracted: val, remaining: rem };
+  }
+
+  if(rule.type === 'folio_number'){
+    const labelPat = kw ? escRe(kw) : '(?:FOLIO|N[°º]?|NUM(?:ERO)?|DOC(?:UMENTO)?|PAGAR[ÉE]|FACTURA|BOLETA|ID|COD(?:IGO)?)';
+    const reLabel = new RegExp('(?:^|[\\s,;:/\\-(])' + labelPat + '[\\s.:#\\-]*' + (kw ? '([A-Z0-9\\-_/]{1,25})' : '((?=[A-Z0-9\\-_/]*\\d)[A-Z0-9\\-_/]{1,25})'), 'i');
+    let m = text.match(reLabel);
+    if(!m && !kw){
+      m = text.match(/(?:^|[\s,;:/\-(])#?\s*([A-Z]{0,4}\d{3,}[A-Z0-9\-/]*)(?=$|[\s,;:/\-\)])/i);
+    }
+    if(m){
+      const val = (m[1] || m[0]).replace(/^[#:\-\s]+|[\s,;:/\-\)]+$/g,'').trim();
+      const rem = (text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length)).replace(/\s{2,}/g,' ').trim();
+      return { extracted: val, remaining: rem };
+    }
+    return { extracted: '', remaining: text };
+  }
+
+  if(rule.type === 'glosa_text'){
+    const labelPat = kw ? escRe(kw) : '(?:GLOSA|DETALLE|CONCEPTO|OBSERVACI[ÓO]N|REF(?:ERENCIA)?)';
+    const reGlosa = new RegExp('(?:^|[\\s,;|/\\-])' + labelPat + '[\\s.:\\-]+(.+?)(?=$|[;|]|\\s+(?:FOLIO|N[°º]?|FECHA|MONTO|VALOR|RUT)\\b)', 'i');
+    const m = text.match(reGlosa);
+    if(m){
+      const val = m[1].trim().replace(/^[\s:\-]+|[\s:\-]+$/g,'');
+      const rem = (text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length)).replace(/\s{2,}/g,' ').trim();
+      return { extracted: val, remaining: rem };
+    }
+    if(!kw){
+      const parts = text.split(/\s*[|;]\s*|\s+-\s+/);
+      if(parts.length > 1){
+        const longest = parts.slice().sort((a,b)=>b.length-a.length)[0].trim();
+        return { extracted: longest, remaining: text };
+      }
+      return { extracted: text.trim(), remaining: text };
+    }
+    return { extracted: '', remaining: text };
+  }
+
+  if(rule.type === 'measures_all'){
+    const val = extractMeasuresText(text);
+    return { extracted: val, remaining: text };
+  }
+
+  if(rule.type === 'regex_custom'){
+    if(!kw) return { extracted: '', remaining: text };
+    try{
+      const re = new RegExp(kw, flags.includes('i') ? 'i' : '');
+      const m = text.match(re);
+      if(m){
+        const val = (m[1] !== undefined ? m[1] : m[0]).trim();
+        const rem = (text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length)).replace(/\s{2,}/g,' ').trim();
+        return { extracted: val, remaining: rem };
+      }
+    }catch(e){}
+    return { extracted: '', remaining: text };
+  }
+
+  return { extracted: '', remaining: text };
+}
+
 /* ================= DETECCIÓN UNIVERSAL DE MARCAS Y CÓDIGOS ================= */
-const BRAND_ALIASES = {
-  'NOCHOLSON':'NICHOLSON', 'LUKIN':'LUFKIN', 'CRESENT':'CRESCENT',
-  'SMARTOOL':'SMARTOOLS', 'LYW':'L&W', 'L & W':'L&W', 'L-W':'L&W',
-  'TRAMONT':'TRAMONTINA', 'WELD MAX':'WELDMAX', 'SAFE MAX':'SAFEMAX', 'SILI MAX':'SILIMAX'
-};
+const BRAND_ALIASES = {}; // alias opcionales: { 'ERROR':'MARCA' }
 const NON_BRANDS = new Set([
   'MM','CM','MTS','MT','PZS','PZAS','PZA','PZ','PIEZA','PIEZAS','UN','UND','SET','JGO','JUEGO',
   'ACERO','INOX','PLANA','FINA','DOBLE','MEDIA','CANA','CAÑA','MANGO','REDONDA','BIMETAL',
@@ -825,15 +1032,12 @@ function normalizeBrandName(b){
 
 function autoDetectBrands(rows, descCol){
   const counts = new Map();
-  // 1. Escanea palabras que anteceden a un código al final de la descripción (ej: MARCA-12345, L&W 4501, MAKITA D-1234)
   rows.slice(0, 3000).forEach(r => {
     const d = str(r[descCol]); if(!d) return;
-    // Busca bloque final: [PALABRA_MARCA] [- o espacio] [CODIGO]
     const m = d.match(/(?:^|[\s"0-9)])([A-ZÁÉÍÓÚÑ][A-Z0-9&./-]{1,18}?)\s*-\s*([A-Z0-9][A-Z0-9./\-]{2,})\s*$/i)
            || d.match(/(?:^|[\s"0-9)])([A-ZÁÉÍÓÚÑ][A-Z&]{2,15})\s+([A-Z0-9]*\d[A-Z0-9./\-]{2,})\s*$/i);
     if(m){
       const rawB = m[1].toUpperCase();
-      // Si es marca compuesta tipo NICHOLSON-LUFKIN, toma ambas
       rawB.split('-').forEach(part => {
         const cleanB = normalizeBrandName(part);
         if(cleanB.length >= 2 && !NON_BRANDS.has(cleanB) && !/^\d/.test(cleanB)){
@@ -842,7 +1046,6 @@ function autoDetectBrands(rows, descCol){
       });
     }
   });
-  // Devuelve las marcas que aparecen al menos 1 vez acompañadas de un patrón de código
   return [...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([b])=>b);
 }
 
@@ -850,7 +1053,6 @@ function extractCode(desc, brands, keepPrefix, mfHint){
   let d = String(desc==null?'':desc).replace(/\s+/g,' ').trim();
   let raw = '', brand = '';
 
-  // Expande lista de marcas + alias conocidos (L&W / LYW, CRESCENT / CRESENT, SMARTOOLS / SMARTOOL, etc.)
   const brandSet = new Set(brands.map(b=>b.toUpperCase()));
   Object.entries(BRAND_ALIASES).forEach(([alias, canonical]) => {
     if(brandSet.has(canonical) || brandSet.has(alias)){
@@ -860,7 +1062,6 @@ function extractCode(desc, brands, keepPrefix, mfHint){
   });
   const allBrands = [...brandSet].sort((a,b)=>b.length-a.length);
 
-  // 1. Coincidencia por marca conocida (incluso pegada tras comilla/número: 7"TRAMONTINA-43210, L&W-1020, MAKITA GA4530)
   if(allBrands.length){
     const bPat = allBrands.map(escRe).join('|');
     const re = new RegExp('(?:^|\\s|(?<=[0-9")]))((?:'+bPat+')(?:\\s*-\\s*(?:'+bPat+'))?)\\s*-?\\s*([A-Z0-9][A-Z0-9./\\-]*)\\s*$','i');
@@ -873,9 +1074,6 @@ function extractCode(desc, brands, keepPrefix, mfHint){
     }
   }
 
-  // 2. Detección estructural universal (SIN necesitar la marca en la lista):
-  // Detecta patrón "... MARCA-CODIGO" o "... MARCA CODIGO_CON_NUMEROS" al final
-  // IMPORTANTE: candCode debe contener al menos 1 dígito o no ser una marca/palabra común (evita que NICHOLSON-LUFKIN tome LUFKIN como código)
   if(!raw){
     const mUniv = d.match(/(?:^|\s|(?<=[0-9")]))([A-ZÁÉÍÓÚÑ][A-Z&]{1,14})\s*-\s*([A-Z0-9][A-Z0-9./\-]{2,})\s*$/i)
                || d.match(/(?:^|\s|(?<=[0-9")]))([A-ZÁÉÍÓÚÑ][A-Z&]{2,14})\s+([A-Z0-9]*\d[A-Z0-9./\-]{3,})\s*$/i);
@@ -893,13 +1091,11 @@ function extractCode(desc, brands, keepPrefix, mfHint){
     }
   }
 
-  // 3. Código alfanumérico suelto al final sin marca explícita (ej: ST09003SJ, GA4530, D-12345)
   if(!raw){
     const m = d.match(/(?:^|\s)([A-Z]{1,4}-?\d{3,}[A-Z0-9./\-]*)$/i);
     if(m){ raw = m[1].toUpperCase(); d = d.slice(0, m.index).trim(); }
   }
 
-  // 4. Respaldo inteligente cruzando con Código MF (si existe en la planilla)
   if(!raw && mfHint){
     const mfNorm = norm(mfHint);
     const m = d.match(/(?:^|[\s-])([A-Z0-9./-]{4,})\s*$/i);
@@ -909,7 +1105,6 @@ function extractCode(desc, brands, keepPrefix, mfHint){
     }
   }
 
-  // 5. Limpia marca huérfana al final sin código (ej: "... TRAMONTINA" o "... NICHOLSON-LUFKIN")
   if(!raw && allBrands.length){
     const bPat = allBrands.map(escRe).join('|');
     const mb = d.match(new RegExp('(?:^|\\s|(?<=[0-9")]))((?:'+bPat+')(?:\\s*-\\s*(?:'+bPat+'))?)\\s*$','i'));
@@ -933,7 +1128,6 @@ function expandCore(core, D){
   if(!core) return core;
   const U=core.toUpperCase();
   if(D.has(U)) return D.get(U);
-  // Separa prefijos pegados a medidas como C/M10" -> C/M + 10"
   const mMed = U.match(/^([A-Z\/]+?)(\d+(?:[.,\/]\d+)?["']?)$/);
   if(mMed && D.has(mMed[1])) return D.get(mMed[1]) + ' ' + mMed[2];
 
@@ -954,7 +1148,6 @@ function expandCore(core, D){
   return changed? out.join('') : core;
 }
 function expandText(text, D){
-  // Separa comillas pegadas a palabras siguientes: 10"P/SIERRA -> 10" P/SIERRA
   text = text.replace(/(\d")([A-ZÁÉÍÓÚÑ])/gi, '$1 $2');
   const toks=text.split(/\s+/).filter(Boolean), out=[];
   for(let k=0;k<toks.length;k++){
@@ -1001,9 +1194,22 @@ function processDesc(desc, o, D, mfHint){
   return {desc:d, code:ext.code, raw:ext.raw, brand:ext.brand};
 }
 
-/* ================= CATEGORÍAS, MEDIDAS Y GRUPOS MEJORADOS ================= */
+/* ================= CATEGORÍAS, MEDIDAS Y GRUPOS ================= */
 function stripTrailingMf(s){
   return String(s||'').replace(/(?:\s+|-)?\bmf\b\s*$/i, '').trim();
+}
+let GN_OMIT=['MF'];
+function stripMfTokens(s){
+  const list=GN_OMIT.filter(Boolean);
+  let t=String(s||'');
+  if(list.length) t=t.replace(new RegExp('(?<![\\p{L}\\p{N}])(?:'+list.map(escRe).join('|')+')(?![\\p{L}\\p{N}])','giu'),' ');
+  return t.replace(/\s+/g,' ').trim();
+}
+function stripMfTokensOLD(s){
+  return String(s||'')
+    .replace(/(?<![\p{L}\p{N}])mf(?![\p{L}\p{N}])/giu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 function toCategoryTitleCase(strCat){
   const cleaned = stripTrailingMf(strCat);
@@ -1032,7 +1238,6 @@ function findClosestMasterCategory(textUp, firstWord, masterList){
   const wNorm = normCat(firstWord);
   const wStem = wNorm.replace(/(es|s)$/,'');
 
-  // 1. Coincidencia exacta o por raíz con alguna palabra de las categorías maestras
   for(const mc of masterList){
     const mcNorm = normCat(mc);
     if(mcNorm === wNorm || mcNorm === normCat(pluralize(firstWord))) return mc;
@@ -1048,13 +1253,11 @@ function findClosestMasterCategory(textUp, firstWord, masterList){
 }
 
 function assignCategories(rawDescs, cats, minCount){
-  // Construye lista completa de categorías existentes (maestras + las definidas en el editor)
   const existingCats = [...new Set([...MASTER_CATEGORIES, ...cats.contains.map(x=>x[1]), ...cats.first.values()])];
-  const createdCats = new Map(); // evita crear duplicados singular/plural para categorías nuevas
+  const createdCats = new Map();
 
   const res = rawDescs.map(d=>{
     const U = String(d==null?'':d).toUpperCase();
-    // 1. Reglas explícitas por frase (~CONTENIDO)
     for(const [k,c] of cats.contains){
       if(new RegExp('(?<!\\p{L})'+escRe(k)+'(?!\\p{L})','u').test(U)) return {cat:c, explicit:true};
     }
@@ -1062,14 +1265,11 @@ function assignCategories(rawDescs, cats, minCount){
     const w = m ? m[0] : '';
     if(!w) return {cat:'Otros', explicit:true};
 
-    // 2. Reglas explícitas por primera palabra
     if(cats.first.has(w)) return {cat:cats.first.get(w), explicit:true};
 
-    // 3. Busca la categoría más parecida en el listado existente antes de crear una nueva
     const closest = findClosestMasterCategory(U, w, existingCats);
     if(closest) return {cat:closest, explicit:true};
 
-    // 4. Solo si NO existe ninguna parecida, crea una nueva categoría normalizada (sin duplicar singular/plural)
     const cand = pluralize(w);
     const stemKey = normCat(cand).replace(/(es|s)$/,'');
     if(createdCats.has(stemKey)) return {cat:createdCats.get(stemKey), explicit:false};
@@ -1082,9 +1282,9 @@ function assignCategories(rawDescs, cats, minCount){
   return res.map(r=> (r.explicit || (cnt.get(r.cat)>=minCount)) ? toCategoryTitleCase(r.cat) : 'Otros');
 }
 
-const CATS_ENC=new Set(['Dados','Chicharras','Extensiones','Adaptadores','Herramientas Neumaticas','Barrotes','Llaves','Soportes Sierra Copa']);
-const CATS_LEN=new Set(['Alicates','Limas','Cortadores','Serruchos','Niveles','Tijeras','Formones','Pinzas','Cuchillos','Escuadras','Reglas','Huinchas','Huinchas de Medir','Martillos','Probadores','Medidores','Escofinas','Arcos de Sierra']);
-const CATS_DIAM=new Set(['Dados','Llaves','Sets y juegos','Sierras Copa','Discos']);
+const CATS_ENC=new Set(['Dados y Chicharras','Dados','Chicharras','Extensiones','Adaptadores','Herramientas Neumaticas','Barrotes','Llaves','Soportes Sierra Copa']);
+const CATS_LEN=new Set(['Alicates y Tenazas','Carpintería','Cuchillos y Tijeras','Martillos y Percusión','Medición y Trazado','Alicates','Limas','Cortadores','Serruchos','Niveles','Tijeras','Formones','Pinzas','Cuchillos','Escuadras','Reglas','Huinchas','Huinchas de Medir','Martillos','Probadores','Medidores','Escofinas','Arcos de Sierra']);
+const CATS_DIAM=new Set(['Dados y Chicharras','Set de Herramientas','Sierras Copa y Accesorios','Dados','Llaves','Sets y juegos','Sierras Copa','Discos']);
 const INCH_PAT = '(\\d+(?:\\.\\d+\\/\\d+|\\/\\d+|\\.\\d+)?)"';
 const NUM='(\\d+(?:[.,]\\d+)?)';
 
@@ -1092,11 +1292,9 @@ function suggestMedidas(nameUp, cat){
   const s=' '+nameUp+' ', out=[]; let m;
   const push=x=>{ if(x && !out.includes(x)) out.push(x); };
 
-  // 1. E-Torx
   m=s.match(/\bE-?(\d{1,2})\s*X\s*E-?(\d{1,2})\b/);
   if(m) push('E-Torx: E-'+m[1]+'x'+m[2]+' mm');
 
-  // 2. Atornilladores
   if(cat==='Atornilladores'||/\bATORNILLADOR\b/.test(s)){
     if((m=s.match(new RegExp('#\\s*'+NUM+'\\s*X\\s*'+NUM+'(?!\\d)'))) && /PHILL|\bPH\b/.test(s)){
       push('N° PH: '+fmtN(m[1])); push('Longitud: '+fmtN(m[2])+' mm');
@@ -1111,28 +1309,24 @@ function suggestMedidas(nameUp, cat){
     m=s.match(new RegExp('DIAM(?:ETRO)?\\s*'+NUM+'\\s*MM')); if(m && out.length) push('Diametro: '+fmtN(m[1])+' mm');
   }
 
-  // 3. Combinaciones en pulgadas: ej. 6"X1/8" o 1/2"X12" o 6X1/8"
   const mInchPair = s.match(/(\d+(?:\/\d+)?)"?\s*X\s*(\d+(?:\/\d+)?)"/);
   if(mInchPair && !out.length){
     push('Longitud: '+mInchPair[1]+'"');
     push('Ancho / Diametro: '+mInchPair[2]+'"');
   }
 
-  // 4. Equivalencia dual entre paréntesis: ej. (73MM-2.7/8") o (25MM-1")
   const mDual = s.match(new RegExp('\\('+NUM+'\\s*MM\\s*-\\s*'+INCH_PAT+'\\)'));
   if(mDual){
     const label = CATS_DIAM.has(cat) ? 'Diametro' : 'Medida';
     push(label+': '+fmtN(mDual[1])+' mm ('+mDual[2]+'")');
   }
 
-  // 5. Rangos en mm con encastre: ej. 14-30MM-3/8" o 32-210MM-1/2"
   const mRange = s.match(new RegExp('\\b'+NUM+'\\s*-\\s*'+NUM+'\\s*MM(?:\\s*-\\s*(\\d+\\/\\d+)"?)?'));
   if(mRange && !mDual){
     push('Rango: '+fmtN(mRange[1])+' - '+fmtN(mRange[2])+' mm');
     if(mRange[3]) push('Encastre: '+mRange[3]+'"');
   }
 
-  // 6. Reglas por categoría
   if(CATS_ENC.has(cat)){
     m=s.match(/(\d{1,2}\/\d{1,2})"/); if(m) push('Encastre: '+m[1]+'"');
   }
@@ -1148,18 +1342,15 @@ function suggestMedidas(nameUp, cat){
     else if((m=s.match(new RegExp(INCH_PAT)))) push('Diametro: '+fmtN(m[1])+'"');
   }
 
-  // 7. Dimensiones AxBxC en mm
   m=s.match(new RegExp('(?<![#\\/\\d.])'+NUM+'X'+NUM+'(?:X'+NUM+')?(\\s*MM)?(?![\\d\\p{L}"])','u'));
   if(m && (m[3]||m[4])) push('Dimensiones: '+[m[1],m[2],m[3]].filter(Boolean).map(fmtN).join('x')+' mm');
 
-  // 8. Respaldo universal si aún no se detectó medida física
   if(!out.length){
     if((m=s.match(new RegExp(INCH_PAT)))) push('Medida: '+fmtN(m[1])+'"');
     else if((m=s.match(new RegExp('\\b'+NUM+'\\s*MM\\b')))) push('Medida: '+fmtN(m[1])+' mm');
     else if((m=s.match(new RegExp('\\b'+NUM+'\\s*(?:MTS?|M)\\b')))) push('Longitud: '+fmtN(m[1])+' m');
   }
 
-  // 9. Atributos complementarios (Voltaje, Watts, Piezas, Dientes)
   m=s.match(/(\d+(?:-\d+)*)\s*V(?:OLTS?)?(?![A-Z])/); if(m) push('Voltaje: '+m[1]+' V');
   m=s.match(/(\d+)\s*WATTS?\b/); if(m) push('Watts: '+m[1]);
   m=s.match(/\b(\d+)\s*PIEZAS?\b/); if(m) push('Piezas: '+m[1]);
@@ -1175,8 +1366,7 @@ function suggestRubros(nameUp, cat, tagRulesObj){
     const cleanT = String(t||'').trim();
     if(cleanT && !tags.includes(cleanT)) tags.push(cleanT);
   };
-
-  const tr = tagRulesObj || parseTagRules(typeof tagRulesText !== 'undefined' ? tagRulesText : DEFAULT_TAG_RULES);
+  const tr = tagRulesObj || parseTagRules(tagRulesText);
   for(const [phrase, tagVal] of tr.contains){
     const pNorm = phrase.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     if(new RegExp('(?<![\\p{L}])'+escRe(pNorm)+'(?![\\p{L}])','u').test(txt)) addTag(tagVal);
@@ -1193,25 +1383,86 @@ function suggestRubros(nameUp, cat, tagRulesObj){
       }
     }
   }
-
-  if(!tags.length){
-    addTag('uso general=celeste');
-  }
+  if(!tags.length) addTag('uso general=celeste');
   return tags.join(', ') + ';';
+}
+
+function matchesTargetTerms(itemNormText, targetTerms){
+  const toks = itemNormText.match(/\p{L}+/gu) || [];
+  const stems = new Set(toks.map(w=>w.replace(/(ES|S)$/,'')).filter(w=>w.length>=3));
+  for(const term of targetTerms){
+    if(new RegExp('(?<![\\p{L}])'+escRe(term)+'(?![\\p{L}])','u').test(itemNormText)) return true;
+    const tStem = term.replace(/(ES|S)$/,'');
+    if(tStem.length>=3 && stems.has(tStem)) return true;
+  }
+  return false;
+}
+
+function computeComplementos(itemsMeta, compRulesObj){
+  if(!compRulesObj || (!compRulesObj.contains.length && !compRulesObj.words.size)) {
+    return itemsMeta.map(()=>'');
+  }
+  const normTexts = itemsMeta.map(it => (' ' + String(it.nameUp||'') + ' ' + String(it.cat||'') + ' ').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+  const codes = itemsMeta.map(it => String(it.code||'').trim());
+  const matchCache = new Map(); // targets -> índices que coinciden (evita recorrer todo por cada fila)
+
+  return itemsMeta.map((it, idx) => {
+    const txt = normTexts[idx];
+    const matchedTargets = [];
+    const addTargets = (arr) => {
+      for(const t of arr) if(!matchedTargets.includes(t)) matchedTargets.push(t);
+    };
+
+    for(const [phrase, targets] of compRulesObj.contains){
+      if(new RegExp('(?<![\\p{L}])'+escRe(phrase)+'(?![\\p{L}])','u').test(txt)) addTargets(targets);
+    }
+    const toks = txt.match(/\p{L}+/gu) || [];
+    for(const tok of toks){
+      if(compRulesObj.words.has(tok)) addTargets(compRulesObj.words.get(tok));
+      else {
+        const st = tok.replace(/(ES|S)$/,'');
+        if(st.length>=3){
+          for(const [wk, wv] of compRulesObj.words.entries()){
+            if(wk.replace(/(ES|S)$/,'')===st) addTargets(wv);
+          }
+        }
+      }
+    }
+
+    if(!matchedTargets.length) return '';
+
+    const key = matchedTargets.join('\u0001');
+    let hits = matchCache.get(key);
+    if(!hits){
+      hits = [];
+      for(let j=0; j<itemsMeta.length; j++){
+        if(codes[j] && matchesTargetTerms(normTexts[j], matchedTargets)) hits.push(j);
+      }
+      matchCache.set(key, hits);
+    }
+    const relatedCodes = [];
+    for(const j of hits){
+      if(j===idx) continue;
+      const c = codes[j];
+      if(!relatedCodes.includes(c)) relatedCodes.push(c);
+    }
+    return relatedCodes.join('|');
+  });
 }
 
 /* ================= AGRUPACIÓN DE VARIANTES ================= */
 const NO_PLURAL=new Set(['JUEGO','JGO','SET','COMBO','KIT','CORTA','CORTADOR','MINI','SUPER','MEDIA']);
 const UNIT_TOK=/^(X|MM|CM|NM|RPM|CFM|PSI|LB|LBS|KG|GR|GRS|MT|MTS|M|WATTS|PIEZAS|PIEZA|DIENTES|DIENTE|\+|-)$/;
 function groupStem(name){
-  return name.toUpperCase().replace(/\([^)]*\d[^)]*\)/g,'').split(/\s+/).filter(t=>t && !/\d/.test(t) && !UNIT_TOK.test(t)).join(' ').trim();
+  const noMf = stripMfTokens(name);
+  return noMf.toUpperCase().replace(/\([^)]*\d[^)]*\)/g,'').split(/\s+/).filter(t=>t && !/\d/.test(t) && !UNIT_TOK.test(t)).join(' ').trim();
 }
 function codeFamily(code){
   const c=String(code||'').toUpperCase().trim();
   const c1=c.replace(/[^0-9]+$/,'');
   return ((c1.match(/\d/g)||[]).length<4) ? c : c1.slice(0,-2);
 }
-function assignGroups(items, caseMode){
+function assignGroups(items, caseMode, brandSet, incCode){
   const stems=items.map(it=>groupStem(it.name));
   const stemCount=new Map();
   items.forEach((it,i)=>{const k=it.cat+'|'+stems[i]; stemCount.set(k,(stemCount.get(k)||0)+1);});
@@ -1221,7 +1472,9 @@ function assignGroups(items, caseMode){
     if(!stems[i]) return;
     let words=stems[i].split(' ');
     if(stemCount.get(it.cat+'|'+stems[i])>=2 && !NO_PLURAL.has(words[0]) && /^\p{L}{3,}$/u.test(words[0])) words[0]=pluralize(words[0]).toUpperCase();
-    res[i].nombre_grupo=applyCase(words.join(' ').toLowerCase(),caseMode||'title',new Set());
+    const baseGroup = stripMfTokens(words.join(' '));
+    const withCode = (incCode && it.code) ? (baseGroup + ' ' + String(it.code).trim()) : baseGroup;
+    res[i].nombre_grupo=applyCase(withCode.toLowerCase(),caseMode||'title',brandSet||new Set());
     const k=it.cat+'|'+stems[i]+'|'+codeFamily(it.code);
     if(!fam.has(k)) fam.set(k,[]); fam.get(k).push(i);
   });
@@ -1234,32 +1487,46 @@ function assignGroups(items, caseMode){
 const TPL_HEAD=['marca','codigo_interno','codigo2','codigo_proveedor','nombre','medida 1','medida 2'];
 const TPL_TAIL=['categoria','grupo','nombre_grupo','etiquetas','etiquetas de rubro','descripcion','uso','recomendaciones','complementos','imagen','logo','color','control'];
 const TPL_HEADERS=TPL_HEAD.concat(TPL_TAIL);
+const EXPORT_LABEL={nombre:'Descripcion',descripcion:'Detalle'};
+const hl=h=>EXPORT_LABEL[h]||h;
 const W_HEAD=[22,16,18,18,72,38,24], W_TAIL=[26,8,39,20,20,38,82,34,22,40,28,10,24];
 const ALIAS=(()=>{const m={}; TPL_HEADERS.forEach(h=>{m[lim(h)]=h;});
-  Object.assign(m,{imagenes:'imagen',imagen1:'imagen',foto:'imagen',nomregrupo:'nombre_grupo',nomgrupo:'nombre_grupo',medidas1:'medida 1',medidas2:'medida 2',codigo:'codigo_interno',interno:'codigo_interno',proveedor:'codigo_proveedor',etiqueta:'etiquetas'});
+  Object.assign(m,{detalle:'descripcion',imagenes:'imagen',imagen1:'imagen',foto:'imagen',nomregrupo:'nombre_grupo',nomgrupo:'nombre_grupo',medidas1:'medida 1',medidas2:'medida 2',codigo:'codigo_interno',interno:'codigo_interno',proveedor:'codigo_proveedor',etiqueta:'etiquetas'});
   return m;})();
 const tplKey=h=>{const k=lim(h); if(ALIAS[k]) return ALIAS[k]; const mm=k.match(/^medidas?(\d+)$/); return mm?'medida '+mm[1]:null;};
 
 const SAMPLE_HEADERS=['Código MF','Descripción','U.M.','Código Interno'];
 const SAMPLE_ROWS=[
- ['MF19000648BC','LIMA TRIANGULAR C/MANGO CANTO REDONDO 7"NICHOLSON-00648BC','UN',42206],
- ['MF20144032010','ALICATE UNIVERSAL 8" AISLADO 1000V TRAMONTINA-44032010','UN',50112],
- ['MF205D05430','BROCA SDS PLUS 10X160MM DIAGER-D05430','UN',50218],
- ['MF210203190','DISCO CORTE INOX 4.1/2"X1.0MM RHODIUS-203190','UN',50340],
- ['MF215GA4530','ESMERIL ANGULAR 4.1/2" 720W MAKITA GA4530','UN',50410],
- ['MF2204501','GUANTE CABRITILLA REFORZADO L&W-4501','UN',50522],
- ['MF225AC28','LLAVE AJUSTABLE 8" CRESENT-AC28','UN',50615],
- ['MF230SM102','SOLDADORA INVERTER 160A SMARTOOL-SM102','UN',50780],
- ['MF190SC73BN','SIERRA COPA-BIMETAL (73MM-2.7/8") NICHOLSON-LUFKIN SC73BN','UN',42919],
- ['MF188ST13614AM','DADO [] 1/2" POLIGONAL 23MM SATA-ST13614EM','UN',51200]
+ ['MF19000648BC','LIMA TRIANGULAR C/MANGO CANTO REDONDO 7"ALFA-00648BC','UN',42206],
+ ['MF20144032010','ALICATE UNIVERSAL 8" AISLADO 1000V BETA-44032010','UN',50112],
+ ['MF205D05430','BROCA SDS PLUS 10X160MM GAMMA-D05430','UN',50218],
+ ['MF210203190','DISCO CORTE INOX 4.1/2"X1.0MM DELTA-203190','UN',50340],
+ ['MF215GA4530','ESMERIL ANGULAR 4.1/2" 720W SIGMA GA4530','UN',50410],
+ ['MF2204501','GUANTE CABRITILLA REFORZADO OMEGA-4501','UN',50522],
+ ['MF225AC28','LLAVE AJUSTABLE 8" ZETA-AC28','UN',50615],
+ ['MF230SM102','SOLDADORA INVERTER 160A KAPPA-SM102','UN',50780],
+ ['MF190SC73BN','SIERRA COPA-BIMETAL (73MM-2.7/8") ALFA SC73BN','UN',42919],
+ ['MF188ST13614AM','DADO [] 1/2" POLIGONAL 23MM EPSILON-ST13614EM','UN',51200]
 ];
 
-const S={mode:'catalog',headers:[],rows:[],fileName:'planilla',idx:{desc:1,mf:0,int:3,prov:-1},view:'all',search:'',limit:200,carry:{},fg:[],tpl:[],nMed:2};
+const SAMPLE_PAGARES_HEADERS=['Registro Original','Monto'];
+const SAMPLE_PAGARES_ROWS=[
+ ['PAGARE N° 00142 | GLOSA: Arriendo Bodega Sur 24mmx12mm | VENCE 30/06/2026', 1850000],
+ ['FOLIO 00143 - GLOSA: Saldo Maquinaria REF AL-9048', 4200000],
+ ['DOC N° 00144 / GLOSA: Cuota Convenio Equipos 1/2" | CLIENTE: Constructora Andina', 950000],
+ ['PAGARE # 00145 - GLOSA: Reposición Stock Herramientas 10mm', 1320000]
+];
+
+const S={mode:'free',tplId:null,headers:[],rows:[],fileName:'planilla',idx:{desc:1,mf:0,int:3,prov:-1},view:'all',search:'',limit:200,carry:{},fg:[],tpl:[],nMed:2};
 const RAW={names:[],rows:[],fileName:'planilla'};
-const TOOL_IDS=['empty','text','find','abbr','code','dedupe','sort','columns'];
+const TOOL_IDS=['extract','empty','text','find','abbr','code','move','dedupe','sort','columns'];
 const TS={}; TOOL_IDS.forEach(id=>TS[id]={cols:new Set()});
 let OUT={names:[],rows:[]}, PRE={ids:[],names:[]};
 const colsCfg={order:[],names:{},inc:{}};
+let moveRules=[], mvId=1;
+
+let globalRules = [];
+let nextRuleId = 1;
 
 let dictText=DEFAULT_DICT, catsText=DEFAULT_CATS, tagRulesText=DEFAULT_TAG_RULES, compRulesText=DEFAULT_COMP_RULES;
 try{
@@ -1268,6 +1535,117 @@ try{
   const tr=localStorage.getItem('op2_tags_v1'); if(tr) tagRulesText=tr;
   const cr=localStorage.getItem('op2_comps_v1'); if(cr) compRulesText=cr;
 }catch(e){}
+
+/* ================= ESCANEO INTELIGENTE DE PLANILLA ================= */
+function scanSpreadsheetStructure(headers, rows){
+  const summary = [];
+  const sampleRows = rows.slice(0, 200);
+
+  headers.forEach((h, colIdx) => {
+    const vals = sampleRows.map(r => str(r[colIdx])).filter(Boolean);
+    if(!vals.length) return;
+    const joined = vals.join(' ');
+    const tags = [];
+    if(/folio|n[°º]|pagar[ée]|doc|fact/i.test(h + ' ' + joined)) tags.push('Folio/Doc');
+    if(/glosa|detalle|concepto|observ/i.test(h + ' ' + joined)) tags.push('Glosa');
+    if(/\d+(?:[.,]\d+)?\s*(?:mm|cm|m|mts|")\b/i.test(joined)) tags.push('Medidas');
+    if(/[A-ZÁÉÍÓÚÑ]{2,}\s*-?\s*[A-Z0-9]{2,}\d+/i.test(joined)) tags.push('Códigos');
+    summary.push({ colIdx, name: label(h, colIdx), tags });
+  });
+
+  const hasFolioOrGlosa = summary.some(s => s.tags.includes('Folio/Doc') || s.tags.includes('Glosa'));
+  const hasCatalogCols = headers.some(h => /descrip|nombre|producto|mf|interno/i.test(lim(h)));
+
+  $('detectedSummary').innerHTML = summary.length
+    ? summary.map(s => `<span class="tag neutral">${esc(s.name)}${s.tags.length ? ' · ' + s.tags.join(', ') : ''}</span>`).join('')
+    : '<span class="hint">Planilla vacía</span>';
+
+  const presetsHtml = [];
+  if(hasFolioOrGlosa){
+    presetsHtml.push('<button type="button" class="sm primary" id="btnAutoPagares">'+ICO('check')+'Aplicar reglas Folio + Glosa</button>');
+  }
+  if(hasCatalogCols){
+    presetsHtml.push('<button type="button" class="sm" id="btnSwitchCatalog">'+ICO('cart')+'Usar plantilla Catálogo</button>');
+  }
+  presetsHtml.push('<button type="button" class="sm" id="btnSwitchGlobal">'+ICO('target')+'Extraer datos por columna</button>');
+  $('quickPresetActions').innerHTML = presetsHtml.join('');
+
+  if($('btnAutoPagares')){
+    $('btnAutoPagares').onclick = () => {
+      const targetIdx = summary[0] ? summary[0].colIdx : 0;
+      globalRules = [
+        { id: nextRuleId++, srcCol: targetIdx, type: 'folio_number', keyword: '', keyword2: '', targetCol: 'Folio', caseSensitive: false },
+        { id: nextRuleId++, srcCol: targetIdx, type: 'glosa_text', keyword: '', keyword2: '', targetCol: 'Glosa', caseSensitive: false }
+      ];
+      setMode('free'); setToolOn('extract',true); renderGlobalRules(); runCleanPipeline();
+    };
+  }
+  if($('btnSwitchCatalog')) $('btnSwitchCatalog').onclick = () => setMode('catalog');
+  if($('btnSwitchGlobal')) $('btnSwitchGlobal').onclick = () => { setMode('free'); setToolOn('extract',true); renderGlobalRules(); runCleanPipeline(); };
+}
+
+/* ================= REGLAS GLOBALES UI & EJECUCIÓN ================= */
+function renderGlobalRules(){
+  const names = RAW.names.length ? RAW.names : ['Columna 1'];
+  $('globalRulesList').innerHTML = globalRules.map((rule, idx) => {
+    const colOpts = names.map((n, i) => `<option value="${i}"${i === rule.srcCol ? ' selected' : ''}>${esc(label(n, i))}</option>`).join('');
+    const typeOpts = RULE_TYPES.map(t => `<option value="${t.id}"${t.id === rule.type ? ' selected' : ''}>${esc(t.label)}</option>`).join('');
+
+    let kw1Label = 'Palabra / Marca / Etiqueta';
+    let kw1Placeholder = 'Ej: REF, COD, GLOSA:';
+    let showKw2 = rule.type === 'between_markers';
+    if(rule.type === 'after_keyword'){ kw1Label = 'Extraer lo que está después de:'; kw1Placeholder = 'Ej: REF, COD, CÓDIGO'; }
+    else if(rule.type === 'before_keyword'){ kw1Label = 'Extraer lo que está antes de:'; kw1Placeholder = 'Ej: GLOSA:'; }
+    else if(rule.type === 'between_markers'){ kw1Label = 'Marcador inicio'; kw1Placeholder = 'Ej: GLOSA:'; }
+    else if(rule.type === 'folio_number'){ kw1Label = 'Palabra clave folio (opcional)'; kw1Placeholder = 'Ej: FOLIO, N°, PAGARE (vacío = automático)'; }
+    else if(rule.type === 'glosa_text'){ kw1Label = 'Palabra clave glosa (opcional)'; kw1Placeholder = 'Ej: GLOSA, DETALLE (vacío = automático)'; }
+    else if(rule.type === 'measures_all'){ kw1Label = 'Filtro / unidad (opcional)'; kw1Placeholder = 'Dejar vacío para todas las medidas'; }
+    else if(rule.type === 'regex_custom'){ kw1Label = 'Patrón regex (usa (...) para grupo)'; kw1Placeholder = 'Ej: COD-(\\d+)'; }
+
+    const sampleVals = RAW.rows.slice(0, 3).map(r => {
+      const ex = applySingleExtractionRule(r[rule.srcCol], rule);
+      return ex.extracted ? `<span class="sample-pill">${esc(ex.extracted)}</span>` : '<span class="hint">—</span>';
+    }).join(' ');
+
+    return `<div class="rule-card active-rule" data-rid="${rule.id}">
+      <div class="rule-top">
+        <div class="actions">
+          <span class="rule-badge">Regla #${idx + 1}</span>
+          <span class="hint">Extrae desde <b>${esc(label(names[rule.srcCol], rule.srcCol))}</b> hacia columna <b>${esc(rule.targetCol || 'Extraído')}</b></span>
+        </div>
+        <button type="button" class="ibtn danger" data-del-rule="${rule.id}" title="Eliminar regla" aria-label="Eliminar regla">${ICO('x')}</button>
+      </div>
+      <div class="rule-fields">
+        <label class="f">De qué columna / celda extraer
+          <select data-rk="srcCol">${colOpts}</select>
+        </label>
+        <label class="f">Tipo de extracción
+          <select data-rk="type">${typeOpts}</select>
+        </label>
+        ${rule.type === 'before_number' ? '' : `<label class="f">${esc(kw1Label)}
+          <input type="text" data-rk="keyword" value="${esc(rule.keyword)}" placeholder="${esc(kw1Placeholder)}">
+        </label>`}
+        ${showKw2 ? `<label class="f">Marcador fin
+          <input type="text" data-rk="keyword2" value="${esc(rule.keyword2)}" placeholder="Ej: / o |">
+        </label>` : ''}
+        ${rule.type === 'after_keyword' ? `<label class="f">Qué tomar después de la palabra
+          <select data-rk="takeMode"><option value="word"${rule.takeMode !== 'rest' ? ' selected' : ''}>Solo el código (hasta el siguiente espacio)</option><option value="rest"${rule.takeMode === 'rest' ? ' selected' : ''}>Todo el texto que sigue</option></select>
+        </label>` : ''}
+        <label class="f">Formato del texto extraído
+          <select data-rk="textCase">${[['none','Sin cambios'],['upper','MAYÚSCULAS'],['lower','minúsculas'],['title','Todas las Palabras Capitalizadas'],['sentence','Solo primera letra en mayúscula']].map(([v,l]) => `<option value="${v}"${(rule.textCase || 'none') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        </label>
+        <label class="f">Separar en columna (nombre)
+          <input type="text" data-rk="targetCol" value="${esc(rule.targetCol)}" placeholder="Ej: Código Proveedor, Folio, Glosa, Medidas">
+        </label>
+      </div>
+      <div class="rule-preview-box">
+        <strong>Muestra detectada:</strong> ${RAW.rows.length ? sampleVals : '<span class="hint">Sube una planilla o carga un ejemplo para ver valores.</span>'}
+      </div>
+    </div>`;
+  }).join('') || '<div class="hint">Aún no hay reglas: agrega una con los botones de arriba (por ejemplo «Antes de un número» o «Después de una palabra»).</div>';
+}
+
+const runGlobalExtraction = debounce(() => { if(S.mode === 'free') runCleanPipeline(); }, 120);
 
 /* ================= DICCIONARIO VISUAL ================= */
 function renderVisualDicts(){
@@ -1278,7 +1656,7 @@ function renderVisualDicts(){
     const i=t.indexOf('='); if(i<1) return;
     const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
     if(qA && !k.toUpperCase().includes(qA) && !v.toUpperCase().includes(qA)) return;
-    rowsA.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-dict="${idx}" title="Eliminar">✕</button></div>`);
+    rowsA.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-dict="${idx}" title="Eliminar" aria-label="Eliminar">${ICO('x')}</button></div>`);
   });
   $('abbrList').innerHTML=rowsA.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
 
@@ -1289,7 +1667,7 @@ function renderVisualDicts(){
     const i=t.indexOf('='); if(i<1) return;
     const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
     if(qC && !k.toUpperCase().includes(qC) && !v.toUpperCase().includes(qC)) return;
-    rowsC.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-cat="${idx}" title="Eliminar">✕</button></div>`);
+    rowsC.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-cat="${idx}" title="Eliminar" aria-label="Eliminar">${ICO('x')}</button></div>`);
   });
   $('catList').innerHTML=rowsC.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
 
@@ -1300,7 +1678,7 @@ function renderVisualDicts(){
     const i=t.indexOf('='); if(i<1) return;
     const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
     if(qT && !k.toUpperCase().includes(qT) && !v.toUpperCase().includes(qT)) return;
-    rowsT.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-tag="${idx}" title="Eliminar">✕</button></div>`);
+    rowsT.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-tag="${idx}" title="Eliminar" aria-label="Eliminar">${ICO('x')}</button></div>`);
   });
   $('tagList').innerHTML=rowsT.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
 
@@ -1311,7 +1689,7 @@ function renderVisualDicts(){
     const i=t.indexOf('='); if(i<1) return;
     const k=t.slice(0,i).trim(), v=t.slice(i+1).trim();
     if(qP && !k.toUpperCase().includes(qP) && !v.toUpperCase().includes(qP)) return;
-    rowsP.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-comp="${idx}" title="Eliminar">✕</button></div>`);
+    rowsP.push(`<div class="dict-row"><code>${esc(k)}</code><span>${esc(v)}</span><button type="button" class="del-btn" data-del-comp="${idx}" title="Eliminar" aria-label="Eliminar">${ICO('x')}</button></div>`);
   });
   $('compList').innerHTML=rowsP.join('')||'<div class="hint" style="padding:10px">Sin coincidencias.</div>';
 }
@@ -1375,9 +1753,9 @@ function F(row,k){
 function effGrupo(i){
   const row=S.rows[i], fg=S.fg[i], rec=$('recGrp').checked;
   let g=rec?'':carryVal(row,'grupo'); if(g==='') g=fg.g;
-  let n=rec?'':str(carryVal(row,'nombre_grupo'));
+  let n=rec?'':stripMfTokens(carryVal(row,'nombre_grupo'));
   if(!n) n=fg.n;
-  return {g,n};
+  return {g,n:stripMfTokens(n)};
 }
 function controlText(a){
   if(!a.marca&&!a.interno&&!a.mf&&!a.prov&&!a.nombre) return '';
@@ -1387,6 +1765,7 @@ function controlText(a){
 function recomputeCatalog(){
   if(!S.rows.length) return;
   const o=opts(), D=parseDict(dictText), cats=parseCats(catsText), tagRulesObj=parseTagRules(tagRulesText);
+  GN_OMIT=$('gnOmit').value.split(',').map(x=>x.trim()).filter(Boolean);
   readMap();
   const rawD=S.rows.map(row=>row.src[S.idx.desc]);
   const catList=assignCategories(rawD,cats,Math.max(1,+$('minCat').value||3));
@@ -1400,7 +1779,8 @@ function recomputeCatalog(){
     const p=processDesc(raw,o,D,mfHint), up=p.desc;
     let code=p.code, rawCode=p.raw;
     if(S.idx.prov>=0){const pv=str(row.src[S.idx.prov]); if(pv){code=pv;rawCode=pv;}}
-    row.r={up, desc: clean ? (mode==='upper'?up:applyCase(up,mode,o.brandSet)) : str(raw), code, raw:rawCode, brand:p.brand, cat:toCategoryTitleCase(catList[i]), rubro:suggestRubros(up,catList[i],tagRulesObj), comp:''};
+    const baseName = clean ? up : str(raw);
+    row.r={up, desc: baseName, code, raw:rawCode, brand:p.brand, cat:toCategoryTitleCase(catList[i]), rubro:suggestRubros(up,catList[i],tagRulesObj), comp:''};
     row.r.ms=wantMeas?suggestMedidas(up,catList[i]):[];
     row.r.upG=wantGroup?processDesc(raw,og,D,mfHint).desc:'';
   });
@@ -1410,11 +1790,14 @@ function recomputeCatalog(){
   S.rows.forEach((r,i)=>{ r.r.comp = compList[i] || ''; });
 
   if(wantGroup){
-    const g=assignGroups(S.rows.map(r=>({name:r.r.upG,cat:r.r.cat,code:r.r.raw})), 'title');
+    const g=assignGroups(S.rows.map((r,idx)=>({
+      name:r.r.upG,
+      cat:r.r.cat,
+      code:r.ov.code!==undefined ? r.ov.code : (S.idx.prov>=0 && str(r.src[S.idx.prov]) ? str(r.src[S.idx.prov]) : r.r.raw)
+    })), mode, o.brandSet, $('optGnCode').checked);
     S.rows.forEach((r,i)=>{r.r.grupo=g[i].grupo; r.r.ngrupo=g[i].nombre_grupo;});
   } else S.rows.forEach(r=>{r.r.grupo='';r.r.ngrupo='';});
 
-  // Finalize groups & control
   const single=$('optGnSingle').checked;
   const cand=new Map();
   S.rows.forEach((r,i)=>{ if(r.r.grupo!==''){ if(!cand.has(r.r.grupo)) cand.set(r.r.grupo,[]); cand.get(r.r.grupo).push(i); } });
@@ -1441,8 +1824,8 @@ function recomputeCatalog(){
   S.nMed=Math.min(nMed,6);
   S.tpl.forEach(t=>{t.dup=counts.get(t.interno)>1; t.control=controlText(t);});
 
-  renderStats(); renderTable(); renderUnresolved(D);
-  $('outInfo').textContent=`${S.rows.length.toLocaleString('es-CL')} productos listos para exportar`;
+  renderStats(); renderTableKeepFocus(); renderUnresolved(D);
+  if(S.mode === 'catalog') $('outInfo').textContent=`${S.rows.length.toLocaleString('es-CL')} productos listos para exportar`;
 }
 
 function status(row){
@@ -1471,7 +1854,7 @@ function renderStats(){
   ].map(([v,l,cls])=>`<div class="stat ${cls}"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 
-const LB={ok:['ok','✓ Correcto'],none:['bad','Sin código'],diff:['warn','≠ Código MF']};
+const LB={ok:['ok',ICO('check')+'Correcto'],none:['bad',ICO('alert-circle')+'Sin código'],diff:['warn',ICO('alert-triangle')+'≠ Código MF']};
 const grpText=i=>{const x=effGrupo(i); return x.g!==''?esc(`#${x.g} · ${x.n}`):(x.n?esc(x.n):'');};
 
 function renderTable(){
@@ -1497,11 +1880,17 @@ function renderTable(){
       inp(i,'desc',F(r,'desc'),'')+inp(i,'code',F(r,'code'),'mono')+inp(i,'cat',F(r,'cat'),'')+
       inp(i,'m1',F(r,'m1'),'')+inp(i,'m2',F(r,'m2'),'')+inp(i,'mx',F(r,'mx'),'')+
       `<td class="grp hint">${grpText(i)}</td><td><span class="pill ${s[0]}">${s[1]}</span></td></tr>`;
-  }).join('') || '<tr><td colspan="10" class="hint" style="padding:18px;text-align:center">No hay filas que coincidan con este filtro.</td></tr>';
+  }).join('') || '<tr><td colspan="11" class="hint" style="padding:18px;text-align:center">No hay filas que coincidan con este filtro.</td></tr>';
   $('shown').textContent=`Mostrando ${part.length.toLocaleString('es-CL')} de ${f.length.toLocaleString('es-CL')} filas`;
   $('more').hidden=f.length<=part.length;
 }
 
+function renderTableKeepFocus(){
+  const a=document.activeElement; let key=null, sel=null;
+  if(a && a.matches && a.matches('#tbody input[data-f]')){ key=[a.closest('tr').dataset.i,a.dataset.f]; sel=[a.selectionStart,a.selectionEnd]; }
+  renderTable();
+  if(key){ const el=$('tbody').querySelector(`tr[data-i="${key[0]}"] input[data-f="${key[1]}"]`); if(el){ el.focus(); try{el.setSelectionRange(sel[0],sel[1]);}catch(e){} } }
+}
 function renderUnresolved(D){
   const cnt=new Map();
   S.rows.forEach(r=>{ F(r,'desc').split(/\s+/).forEach(t=>{
@@ -1512,7 +1901,7 @@ function renderUnresolved(D){
     }});});
   const items=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30);
   $('unres').hidden=!items.length;
-  $('unresChips').innerHTML=items.map(([k,n])=>`<button type="button" class="chip" data-k="${esc(k)}">+ ${esc(k)} (${n})</button>`).join('');
+  $('unresChips').innerHTML=items.map(([k,n])=>`<button type="button" class="chip sm" data-k="${esc(k)}">${ICO('plus')}${esc(k)} (${n})</button>`).join('');
 }
 
 /* ================= MODO LIMPIEZA LIBRE ================= */
@@ -1522,6 +1911,7 @@ let TS_cur=new Set();
 const selPos=T=>[...TS_cur].map(id=>T.ids.indexOf(id)).filter(p=>p>=0);
 
 function renderPickers(){
+  renderMoveRules();
   const names=RAW.names;
   document.querySelectorAll('.pick').forEach(p=>{
     const id=p.dataset.tool;
@@ -1532,7 +1922,104 @@ function renderPickers(){
     s.innerHTML=names.map((n,i)=>`<option value="${i}">${esc(label(n,i))}</option>`).join('');
   });
 }
-function runCleanPipeline(){
+/* ================= MOVER, UNIR Y DIVIDIR COLUMNAS ================= */
+const mvPos=(T,id)=>T.ids.findIndex(x=>String(x)===String(id));
+function mvInsertCol(T,at,id,name){ T.ids.splice(at,0,id); T.names.splice(at,0,name); T.rows.forEach(r=>r.splice(at,0,null)); }
+function mvRemoveCols(T,positions){ [...positions].sort((a,b)=>b-a).forEach(p=>{ T.ids.splice(p,1); T.names.splice(p,1); T.rows.forEach(r=>r.splice(p,1)); }); }
+function mvSplitLimit(v,sep,n){
+  const parts=(sep===' '?v.trim().split(/\s+/):v.split(sep)).map(x=>x.trim());
+  if(parts.length>n) return parts.slice(0,n-1).concat(parts.slice(n-1).join(sep===' '?' ':sep).trim());
+  return parts;
+}
+function mvSplitNames(r){ const n=String(r.names||'').split(',').map(x=>x.trim()).filter(Boolean); return n.length?n:['Parte 1','Parte 2']; }
+function mvOutputs(r){
+  if(r.op==='move') return r.dest==='new'?[{id:'r'+r.id+'_0',label:r.newName||'Columna nueva'}]:[];
+  if(r.op==='join') return [{id:'r'+r.id+'_0',label:r.newName||'Columna unida'}];
+  return mvSplitNames(r).map((n,k)=>({id:'r'+r.id+'_'+k,label:n}));
+}
+function runMoveRules(T){
+  let touched=0;
+  moveRules.forEach(r=>{
+    if(r.op==='move'){
+      const p=mvPos(T,r.src); if(p<0) return;
+      let q;
+      if(r.dest==='new'){ q=p+1; mvInsertCol(T,q,'r'+r.id+'_0',r.newName||'Columna nueva'); }
+      else { q=mvPos(T,r.dest); if(q<0||q===p) return; }
+      T.rows.forEach(row=>{
+        const v=row[p]; if(isBlank(v)) return;
+        const cur=row[q];
+        if(r.conflict==='empty' && !isBlank(cur)) return;
+        row[q]=(r.conflict==='append' && !isBlank(cur)) ? str(cur)+(r.sep==null?' ':r.sep)+str(v) : v;
+        if(r.mode==='move') row[p]=null;
+        touched++;
+      });
+    } else if(r.op==='join'){
+      const ps=(r.srcs||[]).map(id=>mvPos(T,id)).filter(p=>p>=0); if(ps.length<1) return;
+      const q=Math.max(...ps)+1; mvInsertCol(T,q,'r'+r.id+'_0',r.newName||'Columna unida');
+      const sep=r.sep==null?' ':r.sep;
+      T.rows.forEach(row=>{
+        const txt=ps.map(p=>str(row[p])).filter(Boolean).join(sep);
+        if(txt){ row[q]=txt; touched++; }
+      });
+      if(r.removeOrig) mvRemoveCols(T,ps);
+    } else if(r.op==='split'){
+      const p=mvPos(T,r.src); if(p<0 || !r.sep) return;
+      const names=mvSplitNames(r), n=names.length;
+      names.forEach((nm,k)=>mvInsertCol(T,p+1+k,'r'+r.id+'_'+k,nm));
+      T.rows.forEach(row=>{
+        const v=str(row[p]); if(!v) return;
+        const parts=mvSplitLimit(v,r.sep,n);
+        parts.forEach((x,k)=>{ if(x) row[p+1+k]=x; });
+        touched++;
+      });
+      if(r.removeOrig) mvRemoveCols(T,[p]);
+    }
+  });
+  return touched;
+}
+function mvOptions(idx){
+  const out=RAW.names.map((n,i)=>({id:String(i),label:label(n,i)}));
+  for(let j=0;j<idx;j++) mvOutputs(moveRules[j]).forEach(o=>out.push({id:o.id,label:'(nueva) '+o.label}));
+  return out;
+}
+function renderMoveRules(){
+  const host=$('moveRules'); if(!host) return;
+  const op=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
+  const sel=(f,cur,opts,extra)=>`<select data-mf="${f}">${(extra||'')+opts.map(o=>op(o.id,o.label,cur)).join('')}</select>`;
+  host.innerHTML=moveRules.map((r,i)=>{
+    const opts=mvOptions(i); let title, fields;
+    if(r.op==='move'){
+      title='Mover / copiar';
+      const destOpts=opts.filter(o=>String(o.id)!==String(r.src));
+      fields=`<label class="f">Columna origen${sel('src',r.src,opts)}</label>
+        <label class="f">Columna destino${sel('dest',r.dest,destOpts,op('new','(Crear columna nueva)',r.dest))}</label>
+        ${r.dest==='new'
+          ? `<label class="f">Nombre de la columna nueva<input type="text" data-mf="newName" value="${esc(r.newName)}" placeholder="Ej: Código"></label>`
+          : `<label class="f">Si el destino ya tiene datos<select data-mf="conflict">${op('replace','Reemplazar',r.conflict)}${op('append','Agregar al final',r.conflict)}${op('empty','Solo si está vacío',r.conflict)}</select></label>`}
+        ${r.dest!=='new' && r.conflict==='append' ? `<label class="f">Separador al agregar (por defecto un espacio)<input type="text" data-mf="sep" value="${esc(r.sep)}"></label>`:''}
+        <label class="f">Acción<select data-mf="mode">${op('move','Mover (vaciar el origen)',r.mode)}${op('copy','Copiar (dejar el origen)',r.mode)}</select></label>`;
+    } else if(r.op==='join'){
+      title='Unir columnas';
+      const checks=opts.map(o=>`<label><input type="checkbox" data-mf="srcs" value="${esc(o.id)}"${(r.srcs||[]).map(String).includes(String(o.id))?' checked':''}>${esc(o.label)}</label>`).join('');
+      fields=`<div class="f" style="grid-column:1/-1">Columnas a unir (en el orden de la planilla)<div class="mvpick"><div class="pl">${checks}</div></div></div>
+        <label class="f">Separador (por defecto un espacio; vacío = pegado)<input type="text" data-mf="sep" value="${esc(r.sep)}"></label>
+        <label class="f">Nombre de la columna nueva<input type="text" data-mf="newName" value="${esc(r.newName)}" placeholder="Ej: Descripción completa"></label>
+        <label class="ck"><input type="checkbox" data-mf="removeOrig"${r.removeOrig?' checked':''}><span>Quitar las columnas originales</span></label>`;
+    } else {
+      title='Dividir columna';
+      fields=`<label class="f">Columna a dividir${sel('src',r.src,opts)}</label>
+        <label class="f">Separar donde aparezca<input type="text" data-mf="sep" value="${esc(r.sep)}" placeholder="Ej: - o | o , (un espacio = por palabras)"></label>
+        <label class="f">Nombres de las columnas nuevas (separados por coma)<input type="text" data-mf="names" value="${esc(r.names)}" placeholder="Ej: Antes, Después"></label>
+        <label class="ck"><input type="checkbox" data-mf="removeOrig"${r.removeOrig?' checked':''}><span>Quitar la columna original</span></label>`;
+    }
+    return `<div class="rule-card active-rule" data-mid="${r.id}">
+      <div class="rule-top"><span class="rule-badge">Regla ${i+1} · ${title}</span>
+        <button type="button" class="ibtn danger" data-mv-del="${r.id}" title="Eliminar regla" aria-label="Eliminar regla">${ICO('x')}</button></div>
+      <div class="rule-fields">${fields}</div></div>`;
+  }).join('') || '<div class="hint">Aún no hay reglas: agrega una con los botones de abajo. Se aplican en orden, de arriba hacia abajo.</div>';
+}
+function runCleanPipeline(o){
+  o=o||{};
   if(!RAW.names.length) return;
   const T={ids:RAW.names.map((_,i)=>i), names:RAW.names.slice(), rows:RAW.rows.map(r=>r.slice())};
   if(toolOn('empty')){
@@ -1543,6 +2030,33 @@ function runCleanPipeline(){
       T.ids=keep.map(j=>T.ids[j]); T.names=keep.map(j=>T.names[j]); T.rows=T.rows.map(r=>keep.map(j=>r[j]));
     }
     $('res_empty').textContent=`Quedan ${T.rows.length} filas y ${T.ids.length} columnas.`;
+  }
+  if(toolOn('extract')){
+    const keepOrig=$('g_keepOriginal').checked, removeEx=$('g_removeExtracted').checked, cleanSp=$('g_cleanSpaces').checked;
+    let n=0;
+    globalRules.forEach((rule,rIdx)=>{
+      const p=T.ids.indexOf(rule.srcCol);
+      T.ids.push('x'+rule.id); T.names.push((rule.targetCol||'').trim()||('Extracción '+(rIdx+1)));
+      T.rows.forEach(row=>{
+        let val=null;
+        if(p>=0){
+          const res=applySingleExtractionRule(row[p],rule);
+          if(res.extracted){
+            val=res.extracted; n++;
+            if(removeEx && rule.type!=='measures_all' && rule.type!=='glosa_text'){
+              let rem=res.remaining; if(cleanSp) rem=rem.replace(/[ \t]+/g,' ').replace(/[\s\-:\/|,;]+$/,'').trim();
+              row[p]=rem;
+            }
+          }
+        }
+        row.push(val);
+      });
+    });
+    if(!keepOrig){
+      const keep=T.ids.map((id,j)=>typeof id==='string'?j:-1).filter(j=>j>=0);
+      T.ids=keep.map(j=>T.ids[j]); T.names=keep.map(j=>T.names[j]); T.rows=T.rows.map(r=>keep.map(j=>r[j]));
+    }
+    $('res_extract').textContent=globalRules.length?`${n} datos extraídos en ${globalRules.length} regla${globalRules.length>1?'s':''}.`:'';
   }
   if(toolOn('text')){
     TS_cur=TS.text.cols; const ps=selPos(T);
@@ -1589,6 +2103,10 @@ function runCleanPipeline(){
       $('res_code').textContent=`${n} códigos extraídos.`;
     }
   }
+  if(toolOn('move')){
+    const n=runMoveRules(T);
+    $('res_move').textContent=moveRules.length?`${n} celdas movidas o creadas.`:'';
+  }
   if(toolOn('dedupe')){
     TS_cur=TS.dedupe.cols; const ps=selPos(T), mark=$('d_mode').value==='mark', seen=new Set(), keep=[];
     let dup=0;
@@ -1618,21 +2136,46 @@ function runCleanPipeline(){
     const ps=incOrd.map(id=>T.ids.indexOf(id));
     T.names=incOrd.map((id,k)=>colsCfg.names[id]!==undefined?colsCfg.names[id]:T.names[ps[k]]);
     T.rows=T.rows.map(r=>ps.map(p=>r[p]));
-    $('colsTool').innerHTML=ord.map(id=>{
+    if(!o.skipCols) $('colsTool').innerHTML=ord.map((id,k)=>{
       const i=PRE.ids.indexOf(id), inc=colsCfg.inc[id]!==false, nm=colsCfg.names[id]!==undefined?colsCfg.names[id]:str(PRE.names[i]);
-      return `<div class="col"><input type="checkbox" data-ci="${id}" ${inc?'checked':''}><input type="text" data-cn="${id}" value="${esc(nm)}"></div>`;
+      return `<div class="col"><input type="checkbox" data-ci="${id}" ${inc?'checked':''} aria-label="Incluir columna"><input type="text" data-cn="${id}" value="${esc(nm)}" aria-label="Nombre de columna">`+
+        `<button type="button" class="ibtn" data-mv="${k}" data-dir="-1" title="Subir" aria-label="Subir columna" ${k===0?'disabled':''}>${ICO('chev-up')}</button>`+
+        `<button type="button" class="ibtn" data-mv="${k}" data-dir="1" title="Bajar" aria-label="Bajar columna" ${k===ord.length-1?'disabled':''}>${ICO('chev-down')}</button></div>`;
     }).join('');
   }
-  OUT={names:T.names,rows:T.rows};
+  if(S.mode==='free'){
+    OUT={names:T.names,rows:T.rows};
+    $('outInfo').textContent=`${OUT.rows.length} filas · ${OUT.names.length} columnas`;
+  }
   $('cleanPrevWrap').hidden=false;
-  $('outTable').innerHTML='<thead><tr>'+OUT.names.map((n,i)=>`<th>${esc(label(n,i))}</th>`).join('')+'</tr></thead><tbody>'+
-    OUT.rows.slice(0,50).map(r=>'<tr>'+OUT.names.map((_,i)=>`<td>${esc(str(r[i]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
-  if(S.mode==='clean') $('outInfo').textContent=`${OUT.rows.length} filas · ${OUT.names.length} columnas`;
+  $('outTable').innerHTML='<thead><tr>'+T.names.map((n,i)=>`<th>${esc(label(n,i))}</th>`).join('')+'</tr></thead><tbody>'+
+    T.rows.slice(0,50).map(r=>'<tr>'+T.names.map((_,i)=>`<td>${esc(str(r[i]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
 }
 
 function recomputeAll(){
-  recomputeCatalog();
-  runCleanPipeline();
+  renderGlobalRules();
+  if(S.mode==='catalog') recomputeCatalog();
+  else runCleanPipeline();
+}
+
+function refreshModeCards(){
+  document.querySelectorAll('#modeGrid .mode-card').forEach(b=>{
+    const on=b.dataset.tpl ? S.tplId===b.dataset.tpl : (!S.tplId && b.dataset.mode===S.mode);
+    b.classList.toggle('active',on);
+  });
+}
+function setMode(newMode, keepTpl){
+  S.mode = newMode;
+  if(!keepTpl) S.tplId = null;
+  $('viewCatalog').hidden = newMode !== 'catalog';
+  $('viewClean').hidden = newMode !== 'free';
+  refreshModeCards();
+  recomputeAll();
+}
+function setToolOn(id,on){
+  const b=$('sw_'+id); if(!b) return;
+  b.setAttribute('aria-checked',on);
+  const card=b.closest('.tool'); card.classList.toggle('on',on); card.querySelector('.tl-body').hidden=!on;
 }
 
 /* ================= CARGA DE ARCHIVO Y DESCARGA ================= */
@@ -1646,28 +2189,33 @@ function loadMatrix(all, fileName){
   RAW.names=headers; RAW.rows=rows; RAW.fileName=fileName;
   S.headers=headers; S.fileName=fileName; S.limit=200; S.view='all';
   S.rows=rows.map(r=>({src:r, r:null, ov:{}}));
+  colsCfg.order=[]; colsCfg.names={}; colsCfg.inc={}; moveRules=[];
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'));
   S.idx=detectCols(headers);
+
+  globalRules.forEach(rule => {
+    if(rule.srcCol >= headers.length) rule.srcCol = Math.max(0, S.idx.desc);
+  });
 
   fillSelect('descCol',headers,S.idx.desc,false);
   fillSelect('mfCol',headers,S.idx.mf,true,'(no usar)');
   fillSelect('intCol',headers,S.idx.int,true,'(no usar)');
   fillSelect('provCol',headers,S.idx.prov,true,'(extraer de descripción)');
 
-  // Auto-detección universal de marcas en el archivo cargado
   const detected = autoDetectBrands(rows, S.idx.desc);
   if(detected.length){
     const curBrands = $('brands').value.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
     const merged = [...new Set([...detected, ...curBrands])];
     $('brands').value = merged.join(', ');
     $('c_brands').value = merged.join(', ');
-    $('defBrand').value = detected[0];
     $('detectedTags').innerHTML = detected.map(b=>`<span class="tag">${esc(b)}</span>`).join('') +
       `<span class="hint" style="margin-left:6px">(${detected.length} marca${detected.length>1?'s':''} detectada${detected.length>1?'s':''} automáticamente)</span>`;
   } else {
     $('detectedTags').innerHTML = '<span class="hint">Detección automática + lista de respaldo activa</span>';
   }
 
-  // Vista previa original
+  scanSpreadsheetStructure(headers, rows);
+
   $('rawTable').innerHTML='<thead><tr>'+headers.map((n,i)=>`<th>${esc(label(n,i))}</th>`).join('')+'</tr></thead><tbody>'+
     rows.slice(0,5).map(r=>'<tr>'+headers.map((_,i)=>`<td>${esc(str(r[i]))}</td>`).join('')+'</tr>').join('')+'</tbody>';
   $('rawWrap').hidden=false;
@@ -1681,11 +2229,12 @@ function loadMatrix(all, fileName){
   $('fileInfo').textContent=`${fileName} · ${rows.length.toLocaleString('es-CL')} filas`;
   $('dlXlsx').disabled=$('dlCsv').disabled=false;
   recomputeAll();
+  if(PENDING_TPL){ const t=PENDING_TPL; PENDING_TPL=null; tplRestore(t); }
 }
 
 function readFile(file){
-  if(!window.XLSX){$('loadMsg').textContent='Error: no se cargó la librería Excel.'; return;}
-  $('loadMsg').textContent='Procesando '+file.name+'...'; $('loadMsg').className='toast';
+  if(!window.XLSX){setToast($('loadMsg'),'Error: no se cargó la librería Excel.','err'); return;}
+  setToast($('loadMsg'),'Procesando '+file.name+'...');
   const fr=new FileReader();
   fr.onload=()=>{
     try{
@@ -1699,8 +2248,8 @@ function readFile(file){
       });
       if(!best||best.nz<1) throw new Error('Planilla vacía.');
       loadMatrix(best.all,file.name);
-      $('loadMsg').textContent=`✓ Listo: se cargó la hoja «${best.name}».`; $('loadMsg').className='toast good';
-    }catch(e){$('loadMsg').textContent='Error: '+e.message; $('loadMsg').className='toast err';}
+      setToast($('loadMsg'),`Listo: se cargó la hoja «${best.name}».`,'good');
+    }catch(e){setToast($('loadMsg'),'Error: '+e.message,'err');}
   };
   fr.readAsArrayBuffer(file);
 }
@@ -1709,7 +2258,7 @@ function buildTplAoa(){
   const pat=$('imgPattern').value.trim(), logo=$('logoVal').value.trim(), color=$('colorVal').value.trim();
   const seen=new Set(), med=[];
   for(let i=1;i<=S.nMed;i++) med.push('medida '+i);
-  const headers=TPL_HEAD.slice(0,5).concat(med,TPL_TAIL);
+  const headers=TPL_HEAD.slice(0,5).concat(med,TPL_TAIL).map(hl);
   const rows=S.rows.map((r,i)=>{
     const t=S.tpl[i], gr=effGrupo(i), meds=getMeds(r);
     const img=str(carryVal(r,'imagen'))||(pat? pat.replace(/\{interno\}/g,t.interno).replace(/\{proveedor\}/g,t.prov.toLowerCase()).replace(/\{mf\}/g,t.mf):'');
@@ -1720,56 +2269,146 @@ function buildTplAoa(){
     const autoRubro = ($('optRubro') && $('optRubro').checked) ? (r.r && r.r.rubro ? r.r.rubro : '') : '';
     const forceRubro = $('recRubro') && $('recRubro').checked;
     const rubroVal = forceRubro ? (autoRubro || existingRubro) : (existingRubro || autoRubro);
-    return [t.marca,t.interno,t.mf,t.prov,t.nombre].concat(m,[F(r,'cat'),gr.g,gr.n,
+    return [t.marca,t.interno,t.mf,t.prov,t.nombre].concat(m,[F(r,'cat'),gr.g,stripMfTokens(gr.n),
       carryVal(r,'etiquetas'),rubroVal,carryVal(r,'descripcion'),carryVal(r,'uso'),carryVal(r,'recomendaciones'),(str(carryVal(r,'complementos')) || (r.r && r.r.comp ? r.r.comp : '')),img,lg,co,t.control]);
   });
   return [headers,...rows];
 }
 
+function saveBlob(blob,fname){
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function buildInstrAoa(){
+  const info={marca:'Marca del producto (detectada o por defecto).',codigo_interno:'Código interno de tu sistema.',codigo2:'Código MF de la planilla original.',codigo_proveedor:'Código del proveedor extraído de la descripción.',nombre:'Descripción original del producto, tal como viene en la planilla (o limpia si activaste la opción).',categoria:'Categoría asignada por las reglas del diccionario.',grupo:'Número que une variantes del mismo producto.',nombre_grupo:'Nombre común del grupo de variantes.',etiquetas:'Etiquetas libres.','etiquetas de rubro':'Etiqueta=color según las reglas de rubro.',descripcion:'Detalle: texto largo con más información del producto.',uso:'Uso del producto.',recomendaciones:'Recomendaciones de uso.',complementos:'Códigos de productos complementarios separados por |.',imagen:'Archivo de imagen.',logo:'Logo de la marca (primera fila de cada marca).',color:'Color de la marca (primera fila de cada marca).',control:'Revisión automática de campos obligatorios.'};
+  const rows=[['Columna','Descripción']];
+  TPL_HEADERS.forEach(h=>rows.push([hl(h),info[h]|| (/^medida/.test(h)?'Medida detectada (mm, pulgadas, encastre, etc.).':'')]));
+  return rows;
+}
 function download(kind){
-  const isCat=S.mode==='catalog';
-  const aoa=isCat?buildTplAoa():[OUT.names,...OUT.rows];
+  let aoa, suffix, sheetName;
+  if(S.mode==='catalog'){
+    aoa = buildTplAoa();
+    suffix = '_catalogo_buscador';
+    sheetName = 'Productos';
+  } else {
+    runCleanPipeline();
+    aoa = [OUT.names, ...OUT.rows];
+    suffix = '_procesado';
+    sheetName = 'Hoja1';
+  }
+
   const ws=XLSX.utils.aoa_to_sheet(aoa);
-  if(isCat){
+  if(S.mode==='catalog'){
     const widths=W_HEAD.slice(0,5).concat(Array(S.nMed).fill(26),W_TAIL);
     ws['!cols']=widths.map(w=>({wch:w}));
   }
   const base=(S.fileName||'planilla').replace(/\.[^.]+$/,'');
-  const fname=base+(isCat?'_catalogo_buscador':'_limpio')+'.'+kind;
+  const fname=base+suffix+'.'+kind;
   if(kind==='xlsx'){
     const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,ws,isCat?'Productos':'Hoja1');
+    XLSX.utils.book_append_sheet(wb,ws,sheetName);
+    if(S.mode==='catalog' && $('optInstr').checked) XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(buildInstrAoa()),'Instrucciones');
     const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
     const blob=new Blob([new Uint8Array(buf)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
+    saveBlob(blob,fname);
   }else{
     const csv='\ufeff'+XLSX.utils.sheet_to_csv(ws);
     const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
+    saveBlob(blob,fname);
   }
-  $('dlMsg').textContent='✓ Descargado: '+fname; $('dlMsg').className='toast good';
+  setToast($('dlMsg'),'Descargado: '+fname,'good');
 }
 
 /* ================= EVENTOS ================= */
 $('pick').onclick=e=>{e.stopPropagation();$('file').click();};
 $('drop').onclick=()=>$('file').click();
+$('file').onclick=e=>e.stopPropagation();
+$('drop').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('file').click(); } };
+['dragover','drop'].forEach(t=>window.addEventListener(t,e=>e.preventDefault()));
 $('file').onchange=e=>{if(e.target.files[0]) readFile(e.target.files[0]); e.target.value='';};
 ['dragenter','dragover'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over');}));
 ['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over');}));
 $('drop').ondrop=e=>{if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);};
 
 $('btnSample').onclick=()=>{
-  loadMatrix([SAMPLE_HEADERS,...SAMPLE_ROWS],'muestra_nicholson_sata.xlsx');
-  $('loadMsg').textContent='✓ Ejemplo cargado con datos reales de Nicholson y SATA.'; $('loadMsg').className='toast good';
+  loadMatrix([SAMPLE_HEADERS,...SAMPLE_ROWS],'muestra_catalogo.xlsx');
+  setMode('catalog');
+  setToast($('loadMsg'),'Ejemplo de catálogo cargado.','good');
+};
+$('btnSamplePagares').onclick=()=>{
+  loadMatrix([SAMPLE_PAGARES_HEADERS,...SAMPLE_PAGARES_ROWS],'ejemplo_pagares_folios.xlsx');
+  globalRules = [
+    { id: nextRuleId++, srcCol: 0, type: 'folio_number', keyword: '', keyword2: '', targetCol: 'Folio', caseSensitive: false },
+    { id: nextRuleId++, srcCol: 0, type: 'glosa_text', keyword: '', keyword2: '', targetCol: 'Glosa', caseSensitive: false },
+    { id: nextRuleId++, srcCol: 0, type: 'measures_all', keyword: '', keyword2: '', targetCol: 'Medidas', caseSensitive: false }
+  ];
+  setMode('free'); setToolOn('extract',true); renderGlobalRules(); runCleanPipeline();
+  setToast($('loadMsg'),'Ejemplo de pagarés/folios cargado en Uso libre.','good');
 };
 
-document.querySelectorAll('.mode-card').forEach(btn=>btn.onclick=()=>{
-  S.mode=btn.dataset.mode;
-  document.querySelectorAll('.mode-card').forEach(b=>b.classList.toggle('active',b===btn));
-  $('viewCatalog').hidden=S.mode!=='catalog';
-  $('viewClean').hidden=S.mode!=='clean';
+document.querySelectorAll('.mode-card[data-mode]').forEach(btn=>btn.onclick=()=>setMode(btn.dataset.mode));
+
+// Extractor global eventos
+$('addGlobalRuleBtn').onclick=()=>{
+  const defSrc = RAW.names.length ? Math.max(0, S.idx.desc) : 0;
+  globalRules.push({ id: nextRuleId++, srcCol: defSrc, type: 'after_keyword', keyword: '', keyword2: '', targetCol: 'Dato Extraído', caseSensitive: false });
+  recomputeAll();
+};
+$('presetAfter').onclick=()=>{
+  const defSrc = RAW.names.length ? Math.max(0, S.idx.desc) : 0;
+  globalRules.push({ id: nextRuleId++, srcCol: defSrc, type: 'after_keyword', keyword: '', keyword2: '', targetCol: 'Dato extraído', caseSensitive: false });
+  recomputeAll();
+};
+$('presetFolio').onclick=()=>{
+  const defSrc = RAW.names.length ? 0 : 0;
+  globalRules.push({ id: nextRuleId++, srcCol: defSrc, type: 'folio_number', keyword: '', keyword2: '', targetCol: 'Folio', caseSensitive: false });
+  recomputeAll();
+};
+$('presetGlosa').onclick=()=>{
+  const defSrc = RAW.names.length ? 0 : 0;
+  globalRules.push({ id: nextRuleId++, srcCol: defSrc, type: 'glosa_text', keyword: '', keyword2: '', targetCol: 'Glosa', caseSensitive: false });
+  recomputeAll();
+};
+$('presetMedidas').onclick=()=>{
+  const defSrc = RAW.names.length ? Math.max(0, S.idx.desc) : 0;
+  globalRules.push({ id: nextRuleId++, srcCol: defSrc, type: 'measures_all', keyword: '', keyword2: '', targetCol: 'Medidas', caseSensitive: false });
+  recomputeAll();
+};
+$('globalRulesList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-del-rule]');
+  if(!btn) return;
+  const rid = +btn.dataset.delRule;
+  globalRules = globalRules.filter(r => r.id !== rid);
   recomputeAll();
 });
+$('globalRulesList').addEventListener('input', e => {
+  const card = e.target.closest('[data-rid]');
+  const field = e.target.dataset.rk;
+  if(!card || !field) return;
+  const rule = globalRules.find(r => r.id === +card.dataset.rid);
+  if(!rule) return;
+  rule[field] = field === 'srcCol' ? +e.target.value : e.target.value;
+  if(field === 'type') renderGlobalRules();
+  runGlobalExtraction();
+  const sampleVals = RAW.rows.slice(0, 3).map(r => {
+    const ex = applySingleExtractionRule(r[rule.srcCol], rule);
+    return ex.extracted ? `<span class="sample-pill">${esc(ex.extracted)}</span>` : '<span class="hint">—</span>';
+  }).join(' ');
+  const prevBox = card.querySelector('.rule-preview-box');
+  if(prevBox) prevBox.innerHTML = `<strong>Muestra detectada:</strong> ${RAW.rows.length ? sampleVals : '<span class="hint">Sube una planilla o carga un ejemplo para ver valores.</span>'}`;
+});
+$('globalRulesList').addEventListener('change', e => {
+  const card = e.target.closest('[data-rid]');
+  const field = e.target.dataset.rk;
+  if(!card || !field) return;
+  const rule = globalRules.find(r => r.id === +card.dataset.rid);
+  if(!rule) return;
+  rule[field] = field === 'srcCol' ? +e.target.value : e.target.value;
+  recomputeAll();
+});
+['g_keepOriginal','g_removeExtracted','g_cleanSpaces'].forEach(id=>$(id).onchange=runGlobalExtraction);
 
 // Diccionario visual eventos
 $('addAbbrBtn').onclick=()=>{
@@ -1793,15 +2432,15 @@ $('abbrList').onclick=e=>{
 };
 $('catList').onclick=e=>{
   const b=e.target.closest('[data-del-cat]'); if(!b) return;
-  const lines=catsText.split(/\r?\n/); lines.splice(+b.dataset.del_cat,1);
+  const lines=catsText.split(/\r?\n/); lines.splice(+b.dataset.delCat,1);
   catsText=lines.join('\n'); saveDicts();
 };
 $('filterAbbr').oninput=renderVisualDicts;
 $('filterCat').oninput=renderVisualDicts;
 $('toggleRawDict').onclick=()=>$('dictText').hidden=!$('dictText').hidden;
 $('toggleRawCat').onclick=()=>$('catsText').hidden=!$('catsText').hidden;
-$('dictText').oninput=()=>{dictText=$('dictText').value; saveDicts();};
-$('catsText').oninput=()=>{catsText=$('catsText').value; saveDicts();};
+$('dictText').oninput=debounce(()=>{dictText=$('dictText').value; saveDicts();},400);
+$('catsText').oninput=debounce(()=>{catsText=$('catsText').value; saveDicts();},400);
 $('dictReset').onclick=()=>{dictText=DEFAULT_DICT; saveDicts();};
 $('catsReset').onclick=()=>{catsText=DEFAULT_CATS; saveDicts();};
 $('addTagBtn').onclick=()=>{
@@ -1818,7 +2457,7 @@ $('tagList').onclick=e=>{
 };
 $('filterTag').oninput=renderVisualDicts;
 $('toggleRawTag').onclick=()=>$('tagsText').hidden=!$('tagsText').hidden;
-$('tagsText').oninput=()=>{tagRulesText=$('tagsText').value; saveDicts();};
+$('tagsText').oninput=debounce(()=>{tagRulesText=$('tagsText').value; saveDicts();},400);
 $('tagsReset').onclick=()=>{tagRulesText=DEFAULT_TAG_RULES; saveDicts();};
 $('addCompBtn').onclick=()=>{
   const k=$('newCompK').value.trim().toUpperCase(), v=$('newCompV').value.trim().toUpperCase();
@@ -1834,7 +2473,7 @@ $('compList').onclick=e=>{
 };
 $('filterComp').oninput=renderVisualDicts;
 $('toggleRawComp').onclick=()=>$('compsText').hidden=!$('compsText').hidden;
-$('compsText').oninput=()=>{compRulesText=$('compsText').value; saveDicts();};
+$('compsText').oninput=debounce(()=>{compRulesText=$('compsText').value; saveDicts();},400);
 $('compsReset').onclick=()=>{compRulesText=DEFAULT_COMP_RULES; saveDicts();};
 
 // Tabla catálogo eventos
@@ -1844,13 +2483,14 @@ $('tabs').onclick=e=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   renderTable();
 };
-$('searchBox').oninput=e=>{S.search=e.target.value; renderTable();};
+const searchSoon=debounce(()=>renderTable(),150);
+$('searchBox').oninput=e=>{S.search=e.target.value; searchSoon();};
 $('more').onclick=()=>{S.limit+=300; renderTable();};
 $('tbody').onchange=e=>{
   const inp=e.target.closest('input[data-f]'); if(!inp) return;
   const tr=inp.closest('tr'), row=S.rows[+tr.dataset.i];
   row.ov[inp.dataset.f]=inp.value.trim();
-  recomputeCatalog();
+  setTimeout(recomputeCatalog,0);
 };
 $('unresChips').onclick=e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -1859,8 +2499,9 @@ $('unresChips').onclick=e=>{
 };
 
 // Controles catálogo
-['descCol','mfCol','intCol','provCol','caseMode','cuadMode','optClean','optKeepPrefix','optExpand','optAccents','optStripBrand','optMeas','optGroup','optGnSingle','optRubro','recMed','recCat','recRubro','recGrp'].forEach(id=>$(id).onchange=recomputeCatalog);
-['brands','defBrand','minCat'].forEach(id=>$(id).oninput=recomputeCatalog);
+['descCol','mfCol','intCol','provCol','caseMode','cuadMode','optClean','optGnCode','optKeepPrefix','optExpand','optAccents','optStripBrand','optMeas','optGroup','optGnSingle','optRubro','recMed','recCat','recRubro','recGrp'].forEach(id=>$(id).onchange=recomputeCatalog);
+const recomputeSoon=debounce(recomputeCatalog,250);
+['brands','defBrand','minCat','gnOmit'].forEach(id=>$(id).oninput=recomputeSoon);
 
 // Controles limpieza libre
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
@@ -1868,23 +2509,161 @@ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
   const card=b.closest('.tool'); card.classList.toggle('on',on); card.querySelector('.tl-body').hidden=!on;
   runCleanPipeline();
 });
+function mvUpdate(e,isChange){
+  const card=e.target.closest('[data-mid]'), f=e.target.dataset.mf; if(!card||!f) return;
+  const r=moveRules.find(x=>x.id===+card.dataset.mid); if(!r) return;
+  if(f==='srcs') r.srcs=[...card.querySelectorAll('input[data-mf="srcs"]:checked')].map(i=>i.value);
+  else if(e.target.type==='checkbox') r[f]=e.target.checked;
+  else r[f]=e.target.value;
+  if(isChange && ['dest','newName','names','src','conflict'].includes(f)) renderMoveRules();
+}
+$('moveRules').addEventListener('input',e=>mvUpdate(e,false));
+$('moveRules').addEventListener('change',e=>mvUpdate(e,true));
+$('moveRules').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mv-del]'); if(!b) return;
+  moveRules=moveRules.filter(r=>r.id!==+b.dataset.mvDel); renderMoveRules(); runCleanPipeline();
+});
+const mvAdd=r=>{ moveRules.push(Object.assign({id:mvId++},r)); renderMoveRules(); runCleanPipeline(); };
+$('mvAddMove').onclick=()=>mvAdd({op:'move',src:'0',dest:'new',newName:'',mode:'move',conflict:'replace',sep:' '});
+$('mvAddJoin').onclick=()=>mvAdd({op:'join',srcs:[],sep:' ',newName:'',removeOrig:false});
+$('mvAddSplit').onclick=()=>mvAdd({op:'split',src:'0',sep:'',names:'Parte 1, Parte 2',removeOrig:false});
+$('colsTool').onclick=e=>{
+  const b=e.target.closest('button[data-mv]'); if(!b) return;
+  const ord=colsCfg.order.filter(id=>PRE.ids.includes(id)); PRE.ids.forEach(id=>{if(!ord.includes(id)) ord.push(id);});
+  const i=+b.dataset.mv, j=i+(+b.dataset.dir); if(j<0||j>=ord.length) return;
+  [ord[i],ord[j]]=[ord[j],ord[i]]; colsCfg.order=ord; runCleanPipeline();
+};
 $('toolList').onchange=e=>{
   const pk=e.target.closest('.pick');
   if(pk) TS[pk.dataset.tool].cols=new Set([...pk.querySelectorAll('input:checked')].map(i=>+i.value));
   if(e.target.dataset.ci!==undefined) colsCfg.inc[e.target.dataset.ci]=e.target.checked;
-  runCleanPipeline();
+  runCleanPipeline({skipCols:e.target.dataset.cn!==undefined});
 };
+const runCleanSoon=debounce(o=>runCleanPipeline(o),150);
 $('toolList').oninput=e=>{
   if(e.target.dataset.cn!==undefined) colsCfg.names[e.target.dataset.cn]=e.target.value;
-  runCleanPipeline();
+  runCleanSoon({skipCols:e.target.dataset.cn!==undefined});
 };
 
 $('dlXlsx').onclick=()=>download('xlsx');
 $('dlCsv').onclick=()=>download('csv');
 
+/* ================= ANTES DE UN NÚMERO + PLANTILLAS ================= */
+$('presetBeforeNum').onclick=()=>{
+  const defSrc = RAW.names.length ? Math.max(0, S.idx.desc) : 0;
+  globalRules.push({ id: nextRuleId++, srcCol: defSrc, type: 'before_number', keyword: '', keyword2: '', targetCol: 'Nombre', textCase: 'none', caseSensitive: false });
+  recomputeAll();
+};
+
+let PENDING_TPL=null;
+const TPL_KEY='op3_templates_v1';
+const TPL_CAT_IDS=['caseMode','cuadMode','optClean','optGnCode','optKeepPrefix','optExpand','optAccents','optStripBrand','optMeas','optGroup','optGnSingle','optRubro','recMed','recCat','recRubro','recGrp','brands','defBrand','minCat','gnOmit','imgPattern','logoVal','colorVal','optInstr'];
+const TPL_COLSEL=['c_src','s_col'];
+const tplLoad=()=>{ try{ return JSON.parse(localStorage.getItem(TPL_KEY)||'[]'); }catch(e){ return []; } };
+const tplStore=a=>{ try{ localStorage.setItem(TPL_KEY,JSON.stringify(a)); return true; }catch(e){ return false; } };
+const hdrName=i=>RAW.names[+i]!==undefined?RAW.names[+i]:null;
+const hdrIdx=(name,fb)=>{ const i=name==null?-1:RAW.names.findIndex(n=>n===name); return i>=0?i:fb; };
+const isIdx=v=>/^\d+$/.test(String(v));
+
+function tplCapture(kind){
+  if(kind==='catalog'){
+    const vals={}; TPL_CAT_IDS.forEach(id=>{ const el=$(id); if(el) vals[id]=el.type==='checkbox'?el.checked:el.value; });
+    return { vals, dicts:{ dictText, catsText, tagRulesText, compRulesText } };
+  }
+  const st={ tools:{}, vals:{}, ts:{}, rules:[], move:[] };
+  document.querySelectorAll('#toolList .tool[data-id]').forEach(t=>{ st.tools[t.dataset.id]=t.querySelector('.sw').getAttribute('aria-checked')==='true'; });
+  document.querySelectorAll('#viewClean input[id],#viewClean select[id],#viewClean textarea[id]').forEach(el=>{
+    if(el.type==='file') return;
+    const v=el.type==='checkbox'?el.checked:el.value;
+    st.vals[el.id]=TPL_COLSEL.includes(el.id)?{ name:hdrName(v), idx:v }:v;
+  });
+  Object.keys(TS).forEach(id=>{ st.ts[id]=[...TS[id].cols].map(i=>({name:hdrName(i),idx:i})); });
+  st.rules=globalRules.map(r=>Object.assign({},r,{ srcName:hdrName(r.srcCol) }));
+  st.move=moveRules.map(r=>{
+    const c=Object.assign({},r);
+    if(r.op==='join') c.srcNames=(r.srcs||[]).map(x=>isIdx(x)?hdrName(x):null);
+    else { c.srcName=isIdx(r.src)?hdrName(r.src):null; c.destName=isIdx(r.dest)?hdrName(r.dest):null; }
+    return c;
+  });
+  return st;
+}
+function tplInfo(kind,st){
+  if(kind==='catalog') return 'Ajustes y diccionarios del catálogo';
+  const n=Object.values(st.tools).filter(Boolean).length;
+  return `${n} herramienta${n===1?'':'s'} activa${n===1?'':'s'} · ${st.rules.length} regla${st.rules.length===1?'':'s'} de extracción`;
+}
+function tplRestore(t){
+  const st=t.state;
+  if(t.kind==='catalog'){
+    setMode('catalog',true);
+    Object.keys(st.vals||{}).forEach(id=>{ const el=$(id); if(!el) return; if(el.type==='checkbox') el.checked=!!st.vals[id]; else el.value=st.vals[id]; });
+    if(st.dicts){ dictText=st.dicts.dictText; catsText=st.dicts.catsText; tagRulesText=st.dicts.tagRulesText; compRulesText=st.dicts.compRulesText; saveDicts(); }
+    else recomputeAll();
+  } else {
+    setMode('free',true);
+    Object.keys(st.ts||{}).forEach(id=>{ if(!TS[id]) return; TS[id].cols=new Set(st.ts[id].map(o=>hdrIdx(o.name,o.idx)).filter(i=>i>=0&&i<RAW.names.length)); });
+    renderPickers();
+    Object.keys(st.vals||{}).forEach(id=>{
+      const el=$(id); if(!el) return; const v=st.vals[id];
+      if(TPL_COLSEL.includes(id)){ el.value=String(hdrIdx(v.name,+v.idx)); }
+      else if(el.type==='checkbox') el.checked=!!v; else el.value=v;
+    });
+    globalRules=(st.rules||[]).map(r=>Object.assign({},r,{ id:nextRuleId++, srcCol:Math.min(hdrIdx(r.srcName,r.srcCol),Math.max(0,RAW.names.length-1)) }));
+    moveRules=(st.move||[]).map(r=>{
+      const c=Object.assign({},r,{ id:mvId++ });
+      if(c.op==='join') c.srcs=(r.srcs||[]).map((x,k)=>isIdx(x)?String(hdrIdx(r.srcNames&&r.srcNames[k],+x)):x);
+      else { if(isIdx(r.src)) c.src=String(hdrIdx(r.srcName,+r.src)); if(isIdx(r.dest)) c.dest=String(hdrIdx(r.destName,+r.dest)); }
+      return c;
+    });
+    Object.keys(st.tools||{}).forEach(id=>setToolOn(id,!!st.tools[id]));
+    renderGlobalRules(); renderMoveRules(); runCleanPipeline();
+  }
+  S.tplId=t.id; refreshModeCards();
+}
+function tplRender(){
+  const grid=$('modeGrid'); grid.querySelectorAll('.tpl-card').forEach(n=>n.remove());
+  tplLoad().forEach(t=>{
+    const d=document.createElement('div');
+    d.className='mode-card tpl-card'+(S.tplId===t.id?' active':''); d.setAttribute('role','button'); d.tabIndex=0; d.dataset.tpl=t.id;
+    d.innerHTML=`<span class="mc-top"><span class="mc-title">${ICO(t.kind==='catalog'?'cart':'sliders')}${esc(t.name)}</span><button type="button" class="del-btn" data-tpl-del="${esc(t.id)}" title="Eliminar plantilla" aria-label="Eliminar plantilla">${ICO('x')}</button></span><span class="mc-desc">${esc(t.info||'')}</span><span class="mc-badge">Plantilla · ${t.kind==='catalog'?'Catálogo':'Uso libre'}</span>`;
+    grid.appendChild(d);
+  });
+}
+function tplApply(id){
+  const t=tplLoad().find(x=>x.id===id); if(!t) return;
+  if(!RAW.names.length){
+    PENDING_TPL=t; setMode(t.kind==='catalog'?'catalog':'free',true); S.tplId=t.id; refreshModeCards();
+    setToast($('tplMsg'),`Plantilla «${t.name}» seleccionada: se aplicará cuando cargues la planilla.`);
+    return;
+  }
+  tplRestore(t); setToast($('tplMsg'),`Plantilla «${t.name}» aplicada.`,'good');
+}
+$('tplSave').onclick=()=>{
+  const list=tplLoad(), kind=S.mode==='catalog'?'catalog':'free';
+  const name=$('tplName').value.trim()||('Plantilla '+(list.length+1));
+  const state=tplCapture(kind);
+  const ex=list.find(x=>x.name===name&&x.kind===kind);
+  const rec={ id:ex?ex.id:Date.now().toString(36), name, kind, state, info:tplInfo(kind,state) };
+  const next=ex?list.map(x=>x.id===ex.id?rec:x):list.concat(rec);
+  if(!tplStore(next)){ setToast($('tplMsg'),'No se pudo guardar la plantilla en este navegador.','err'); return; }
+  S.tplId=rec.id; $('tplName').value=''; tplRender(); refreshModeCards();
+  setToast($('tplMsg'),`Plantilla «${name}» guardada.`,'good');
+};
+$('modeGrid').addEventListener('click',e=>{
+  const del=e.target.closest('[data-tpl-del]');
+  if(del){ e.stopPropagation(); const id=del.dataset.tplDel; tplStore(tplLoad().filter(x=>x.id!==id)); if(S.tplId===id) S.tplId=null; tplRender(); refreshModeCards(); setToast($('tplMsg'),'Plantilla eliminada.'); return; }
+  const card=e.target.closest('.tpl-card'); if(card) tplApply(card.dataset.tpl);
+});
+$('modeGrid').addEventListener('keydown',e=>{
+  if(e.key!=='Enter' && e.key!==' ') return;
+  const card=e.target.closest('.tpl-card'); if(card && e.target===card){ e.preventDefault(); tplApply(card.dataset.tpl); }
+});
+
 // Init
 $('dictText').value=dictText; $('catsText').value=catsText; $('tagsText').value=tagRulesText; $('compsText').value=compRulesText;
 renderVisualDicts();
+renderGlobalRules();
+tplRender();
 </script>
 </body>
 </html>
