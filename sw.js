@@ -1,9 +1,13 @@
 /* Service worker: permite instalar la página y usarla sin conexión una vez cargada. */
 const CACHE = 'ordenador-planillas-v3.1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg'];
+const CORE = ['./', './index.html', './manifest.webmanifest'];
+const EXTRA = ['./icon/icon-192.png', './icon/icon-512.png', './icon/icon-maskable-512.png', './icon/icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(CORE);                                   // lo esencial
+    await Promise.allSettled(EXTRA.map(u => c.add(u)));     // los iconos no bloquean la instalación
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
