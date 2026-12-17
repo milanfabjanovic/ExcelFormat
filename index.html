@@ -191,8 +191,8 @@ details.box[open]>summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1
 <div class="wrap">
   <header class="topbar">
     <div>
-      <h1>Ordenador de Planillas <span class="badge-ver">v3.1 Uso libre</span></h1>
-      <p class="lead">Funciona con cualquier planilla Excel o CSV: catálogos de productos, pagarés, folios, glosas o listados libres. Detecta la estructura automáticamente y te permite crear reglas exactas de extracción indicando columna/celda, palabra o patrón disparador y columna destino.</p>
+      <h1>Ordenador de Planillas <span class="badge-ver">v3.1 Open Source</span></h1>
+      <p class="lead">Carga tu Excel o CSV.</p>
     </div>
     <div class="actions">
       <button type="button" class="sm" id="btnSample" title="Cargar ejemplo de catálogo"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg>Ejemplo Catálogo</button>
@@ -502,11 +502,12 @@ details.box[open]>summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1
 
         <section class="tool" data-id="sort">
           <div class="tl-head"><button type="button" class="sw" role="switch" aria-checked="false" id="sw_sort"></button>
-            <div><h3>Ordenar filas</h3><p class="hint">Orden alfabético o numérico natural.</p></div></div>
+            <div><h3>Ordenar filas</h3><p class="hint">Ordena por una o varias columnas: primero por una y, si hay empates, por la siguiente. Alfabético o numérico natural.</p></div></div>
           <div class="tl-body" hidden>
-            <div class="grid">
-              <label class="f">Ordenar por<select id="s_col" data-colsel></select></label>
-              <label class="f">Dirección<select id="s_dir"><option value="asc">Ascendente (A-Z / 1-9)</option><option value="desc">Descendente (Z-A / 9-1)</option></select></label>
+            <div id="sortLevels" style="display:flex;flex-direction:column;gap:8px"></div>
+            <div class="actions">
+              <button type="button" class="sm" id="sortAdd"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Agregar criterio</button>
+              <label class="ck"><input type="checkbox" id="s_blanklast" checked><span>Dejar las celdas vacías al final</span></label>
             </div>
             <div class="toast" id="res_sort"></div>
           </div>
@@ -1524,6 +1525,7 @@ const TS={}; TOOL_IDS.forEach(id=>TS[id]={cols:new Set()});
 let OUT={names:[],rows:[]}, PRE={ids:[],names:[]};
 const colsCfg={order:[],names:{},inc:{}};
 let moveRules=[], mvId=1;
+let sortLevels=[{id:1,col:'0',dir:'asc'}], slId=2, SORT_OPTS=null, SORT_SIG='';
 
 let globalRules = [];
 let nextRuleId = 1;
@@ -2120,13 +2122,23 @@ function runCleanPipeline(o){
     T.rows=keep.map(i=>T.rows[i]);
     $('res_dedupe').textContent=`${dup} filas duplicadas procesadas.`;
   }
+  SORT_OPTS=T.ids.map((id,j)=>({id:String(id),label:str(T.names[j])||('Columna '+(j+1))}));
+  const sig=JSON.stringify(SORT_OPTS)+'|'+sortLevels.length;
+  if(sig!==SORT_SIG){ SORT_SIG=sig; renderSortLevels(); }
   if(toolOn('sort')){
-    const p=T.ids.indexOf(+$('s_col').value);
-    if(p>=0){
-      const dir=$('s_dir').value==='desc'?-1:1, col=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
-      T.rows.sort((a,b)=>col.compare(str(a[p]),str(b[p]))*dir);
-      $('res_sort').textContent='Filas ordenadas.';
-    }
+    const lv=sortLevels.map(l=>({p:T.ids.findIndex(x=>String(x)===String(l.col)),dir:l.dir==='desc'?-1:1})).filter(l=>l.p>=0);
+    if(lv.length){
+      const col=new Intl.Collator('es',{numeric:true,sensitivity:'base'}), blankLast=$('s_blanklast').checked;
+      T.rows.sort((a,b)=>{
+        for(const l of lv){
+          const x=str(a[l.p]), y=str(b[l.p]);
+          if(blankLast && (!x || !y)){ if(!x && !y) continue; return !x ? 1 : -1; }
+          const c=col.compare(x,y)*l.dir; if(c) return c;
+        }
+        return 0;
+      });
+      $('res_sort').textContent=`Filas ordenadas por ${lv.length} criterio${lv.length>1?'s':''}.`;
+    } else $('res_sort').textContent='';
   }
   PRE={ids:T.ids.slice(),names:T.names.slice()};
   if(toolOn('columns')){
@@ -2189,7 +2201,7 @@ function loadMatrix(all, fileName){
   RAW.names=headers; RAW.rows=rows; RAW.fileName=fileName;
   S.headers=headers; S.fileName=fileName; S.limit=200; S.view='all';
   S.rows=rows.map(r=>({src:r, r:null, ov:{}}));
-  colsCfg.order=[]; colsCfg.names={}; colsCfg.inc={}; moveRules=[];
+  colsCfg.order=[]; colsCfg.names={}; colsCfg.inc={}; moveRules=[]; sortLevels=[{id:slId++,col:'0',dir:'asc'}]; SORT_SIG='';
   document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'));
   S.idx=detectCols(headers);
 
@@ -2509,6 +2521,28 @@ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
   const card=b.closest('.tool'); card.classList.toggle('on',on); card.querySelector('.tl-body').hidden=!on;
   runCleanPipeline();
 });
+function renderSortLevels(){
+  const host=$('sortLevels'); if(!host) return;
+  const opts=SORT_OPTS||RAW.names.map((n,i)=>({id:String(i),label:label(n,i)}));
+  host.innerHTML=sortLevels.map((l,i)=>`<div class="col" data-sid="${l.id}" style="grid-template-columns:none">
+    <span class="hint" style="min-width:64px">${i===0?'Ordenar por':'Luego por'}</span>
+    <select data-sf="col" aria-label="Columna">${opts.map(o=>`<option value="${esc(o.id)}"${String(o.id)===String(l.col)?' selected':''}>${esc(o.label)}</option>`).join('')}</select>
+    <select data-sf="dir" aria-label="Dirección" style="max-width:200px"><option value="asc"${l.dir!=='desc'?' selected':''}>Ascendente (A-Z / 1-9)</option><option value="desc"${l.dir==='desc'?' selected':''}>Descendente (Z-A / 9-1)</option></select>
+    ${sortLevels.length>1?`<button type="button" class="ibtn danger" data-sort-del="${l.id}" title="Quitar criterio" aria-label="Quitar criterio">${ICO('x')}</button>`:''}</div>`).join('');
+}
+$('sortLevels').addEventListener('change',e=>{
+  const row=e.target.closest('[data-sid]'), f=e.target.dataset.sf; if(!row||!f) return;
+  const l=sortLevels.find(x=>x.id===+row.dataset.sid); if(l) l[f]=e.target.value;
+});
+$('sortLevels').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sort-del]'); if(!b) return;
+  sortLevels=sortLevels.filter(l=>l.id!==+b.dataset.sortDel); SORT_SIG=''; runCleanPipeline();
+});
+$('sortAdd').onclick=()=>{
+  const used=new Set(sortLevels.map(l=>String(l.col))), opts=SORT_OPTS||[];
+  const next=opts.find(o=>!used.has(o.id));
+  sortLevels.push({id:slId++,col:next?next.id:'0',dir:'asc'}); SORT_SIG=''; runCleanPipeline();
+};
 function mvUpdate(e,isChange){
   const card=e.target.closest('[data-mid]'), f=e.target.dataset.mf; if(!card||!f) return;
   const r=moveRules.find(x=>x.id===+card.dataset.mid); if(!r) return;
@@ -2558,7 +2592,7 @@ $('presetBeforeNum').onclick=()=>{
 let PENDING_TPL=null;
 const TPL_KEY='op3_templates_v1';
 const TPL_CAT_IDS=['caseMode','cuadMode','optClean','optGnCode','optKeepPrefix','optExpand','optAccents','optStripBrand','optMeas','optGroup','optGnSingle','optRubro','recMed','recCat','recRubro','recGrp','brands','defBrand','minCat','gnOmit','imgPattern','logoVal','colorVal','optInstr'];
-const TPL_COLSEL=['c_src','s_col'];
+const TPL_COLSEL=['c_src'];
 const tplLoad=()=>{ try{ return JSON.parse(localStorage.getItem(TPL_KEY)||'[]'); }catch(e){ return []; } };
 const tplStore=a=>{ try{ localStorage.setItem(TPL_KEY,JSON.stringify(a)); return true; }catch(e){ return false; } };
 const hdrName=i=>RAW.names[+i]!==undefined?RAW.names[+i]:null;
@@ -2579,6 +2613,7 @@ function tplCapture(kind){
   });
   Object.keys(TS).forEach(id=>{ st.ts[id]=[...TS[id].cols].map(i=>({name:hdrName(i),idx:i})); });
   st.rules=globalRules.map(r=>Object.assign({},r,{ srcName:hdrName(r.srcCol) }));
+  st.sort=sortLevels.map(l=>Object.assign({},l,{ colName:isIdx(l.col)?hdrName(l.col):null }));
   st.move=moveRules.map(r=>{
     const c=Object.assign({},r);
     if(r.op==='join') c.srcNames=(r.srcs||[]).map(x=>isIdx(x)?hdrName(x):null);
@@ -2615,6 +2650,8 @@ function tplRestore(t){
       else { if(isIdx(r.src)) c.src=String(hdrIdx(r.srcName,+r.src)); if(isIdx(r.dest)) c.dest=String(hdrIdx(r.destName,+r.dest)); }
       return c;
     });
+    if(st.sort&&st.sort.length) sortLevels=st.sort.map(l=>({ id:slId++, dir:l.dir, col:isIdx(l.col)?String(hdrIdx(l.colName,+l.col)):l.col }));
+    SORT_SIG='';
     Object.keys(st.tools||{}).forEach(id=>setToolOn(id,!!st.tools[id]));
     renderGlobalRules(); renderMoveRules(); runCleanPipeline();
   }
