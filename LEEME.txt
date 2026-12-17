@@ -1,0 +1,31 @@
+ORDENADOR DE PLANILLAS - INSTALAR COMO APLICACIÓN
+=================================================
+
+Contenido de la carpeta (deben quedar TODOS juntos):
+  index.html               La aplicación
+  manifest.webmanifest     Nombre e iconos de la aplicación
+  sw.js                    Permite instalar y usar sin conexión
+  icon-192.png, icon-512.png, icon-maskable-512.png, icon.svg, apple-touch-icon.png   Iconos
+
+POR QUÉ ANTES NO APARECÍA EL ICONO DE INSTALAR
+  Chrome y Edge solo muestran el icono de instalar cuando la página se abre desde
+  una dirección web (https://... o http://localhost), no cuando se abre el archivo
+  directamente desde el disco (file:///...).
+
+OPCIÓN A - Probar en tu computador (sin internet)
+  1. Abre una terminal dentro de esta carpeta.
+  2. Escribe:  python -m http.server 8080
+  3. Abre en Chrome o Edge:  http://localhost:8080
+  4. Verás el botón azul "Instalar" arriba a la derecha y el icono de instalar
+     en la barra de direcciones.
+
+OPCIÓN B - Publicar gratis para usarla en cualquier equipo
+  Sube la carpeta completa a GitHub Pages, Netlify (Drop) o Cloudflare Pages.
+  Abre la dirección https que te entreguen y pulsa "Instalar".
+
+CELULAR
+  Android (Chrome): abre la dirección https y pulsa "Instalar".
+  iPhone (Safari): Compartir > Añadir a pantalla de inicio (usa el icono incluido).
+
+Si cambias algo en index.html y ya habías instalado la app, cierra y vuelve a abrir
+la aplicación dos veces para que tome la versión nueva.
